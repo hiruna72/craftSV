@@ -1,0 +1,84 @@
+# craftSV multi-type example — all currently supported mechanisms
+#
+# Demonstrates a realistic mixed-SV config combining all mechanism types
+# that craftSV supports. Stub mechanisms (L1, SVA, NAHR, tandem repeats) are
+# included with reduced counts — they will produce warnings but not errors,
+# and their counts will pass through optimistically until those mechanisms
+# are fully implemented.
+#
+# NOTE: Only retrotransposition_alu is fully implemented in v0.1.
+#       All other types are stubs: they will be accepted by the config
+#       parser and feasibility checker but cannot yet produce sequences.
+#       See `craftsv list-mechanisms` for current status.
+#
+# Usage:
+#   craftsv validate multi_type.yaml
+#   craftsv run     multi_type.yaml
+
+genome:
+  path: /path/to/reference.fa
+  build: GRCh38
+  index_dir: /path/to/index_dir
+
+output_dir: ./output/multi_type
+
+seed: 1234
+
+# Minimum distance (bp) between any two SVs on the same haplotype.
+# Default is 10,000. Set to 0 to disable (not recommended for real data).
+min_sv_distance: 10000
+
+on_capacity_exceeded: reduce
+
+svs:
+  # --- TPRT (target-primed reverse transcription) ---
+  # All three TPRT types share the same pool of EN cleavage sites.
+  # The feasibility checker budgets them jointly.
+
+  - type: retrotransposition_alu
+    count: 80
+    haplotype: random
+    subfamily: AluYa5      # most common young Alu subfamily
+
+  - type: retrotransposition_alu
+    count: 20
+    haplotype: random
+    subfamily: AluYb8      # mix of subfamilies for realism
+
+  # stub — implemented in Cycle 8
+  - type: retrotransposition_l1
+    count: 20
+    haplotype: random
+    subfamily: L1HS
+
+  # stub — implemented in Cycle 9
+  - type: retrotransposition_sva
+    count: 5
+    haplotype: random
+
+  # --- NAHR (non-allelic homologous recombination) ---
+  # Requires pairs of segmental duplications; stub until Cycle 10.
+
+  - type: nahr_deletion
+    count: 10
+    haplotype: random
+
+  - type: nahr_inversion
+    count: 5
+    haplotype: random
+
+  - type: nahr_duplication
+    count: 5
+    haplotype: random
+
+  # Translocations reserve two intervals atomically (one per chromosome).
+  - type: nahr_translocation
+    count: 2
+    haplotype: random
+
+  # --- Tandem repeat expansion ---
+  # STR/VNTR expansions; stub until Cycle 11.
+
+  - type: tandem_repeat_expansion
+    count: 10
+    haplotype: random

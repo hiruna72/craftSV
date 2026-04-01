@@ -1,0 +1,109 @@
+"""
+Operation registry — maps operation names (as used in mechanism YAML files)
+to callable Python functions.
+
+Usage:
+    registry = OperationRegistry.build_default()
+    fn = registry.get("scan_motif")
+
+For testing, build an empty registry and inject mocks:
+    registry = OperationRegistry()
+    registry.register("scan_motif", my_mock_scan)
+    registry.register("load_consensus", my_mock_load)
+"""
+
+from __future__ import annotations
+
+from typing import Callable
+
+
+class OperationRegistry:
+
+    def __init__(self) -> None:
+        self._ops: dict[str, Callable] = {}
+
+    def register(self, name: str, fn: Callable) -> None:
+        """Register a callable under the given operation name."""
+        self._ops[name] = fn
+
+    def get(self, name: str) -> Callable:
+        """Return the callable for ``name``.
+
+        Raises KeyError with a clear message if the name is not registered.
+        """
+        if name not in self._ops:
+            raise KeyError(
+                f"Operation '{name}' is not registered. "
+                f"Registered: {sorted(self._ops.keys())}"
+            )
+        return self._ops[name]
+
+    def __contains__(self, name: str) -> bool:
+        return name in self._ops
+
+    @classmethod
+    def build_default(cls) -> OperationRegistry:
+        """Build a registry populated with all standard primitives.
+
+        Genome-dependent operations (scan_motif, extract_at_site,
+        scan_element_pairs, select_repeat_locus, load_consensus) are
+        registered as their current stubs — they raise NotImplementedError
+        until Cycle 3 provides real implementations.
+
+        Note: 'conditional' is intentionally absent — it is control flow
+        handled directly by the MechanismExecutor, not a registry operation.
+        """
+        from craftsv.mechanisms.primitives.construction import (
+            define_deletion,
+            identity,
+            insert_at_locus,
+            select_crossover,
+        )
+        from craftsv.mechanisms.primitives.genome_scanning import (
+            scan_element_pairs,
+            scan_motif,
+            select_repeat_locus,
+        )
+        from craftsv.mechanisms.primitives.sequence_ops import (
+            concatenate,
+            extract_at_site,
+            invert_5prime_segment,
+            load_consensus,
+            repeat_base,
+            replicate_with_errors,
+            reverse_complement,
+            truncate_5prime,
+        )
+        from craftsv.mechanisms.primitives.stochastic import (
+            sample_float,
+            sample_integer,
+        )
+
+        reg = cls()
+
+        # Sequence operations
+        reg.register("concatenate",           concatenate)
+        reg.register("extract_at_site",       extract_at_site)
+        reg.register("invert_5prime_segment", invert_5prime_segment)
+        reg.register("load_consensus",        load_consensus)
+        reg.register("repeat_base",           repeat_base)
+        reg.register("replicate_with_errors", replicate_with_errors)
+        reg.register("reverse_complement",    reverse_complement)
+        reg.register("truncate_5prime",       truncate_5prime)
+
+        # Stochastic operations
+        reg.register("sample_integer",        sample_integer)
+        reg.register("sample_float",          sample_float)
+
+        # Construction operations
+        reg.register("define_deletion",       define_deletion)
+        reg.register("identity",              identity)
+        reg.register("insert_at_locus",       insert_at_locus)
+        reg.register("select_crossover",      select_crossover)
+
+        # Genome scanning operations (stubs until Cycle 3)
+        reg.register("scan_motif",            scan_motif)
+        reg.register("scan_element_pairs",    scan_element_pairs)
+        reg.register("select_repeat_locus",   select_repeat_locus)
+
+        return reg

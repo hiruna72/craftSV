@@ -1,1 +1,195 @@
 # craftSV
+
+Mechanism-driven structural variant simulator. Constructs each SV with its full biological hallmarks — TSDs, poly-A tails, NAHR crossover junctions, truncation state — enabling benchmarking of annotation, MEI-calling, and clinical interpretation tools that depend on structural realism.
+
+## Why craftSV?
+
+Most SV simulators parameterise SVs by size and position. craftSV instead models the underlying biological *mechanism*, so every insertion carries the hallmarks that a real caller must detect: target site duplications flanking a retrotransposon insertion, poly-A tails, correct element orientation, and EN-site sequence context. This makes simulated SVs indistinguishable in structure from real ones, improving the validity of benchmarks.
+
+## Installation
+
+**Requirements:** Python 3.11+
+
+```bash
+# Clone the repo
+git clone <repo-url>
+cd craftSV
+
+# Create and activate a virtual environment
+python -m venv .venv
+source .venv/bin/activate        # Linux / macOS
+# .venv\Scripts\activate         # Windows
+
+# Install craftSV and all dependencies (runtime + dev)
+pip install -e ".[dev]"
+```
+
+Verify the install:
+
+```bash
+craftsv --version
+craftsv list-mechanisms
+```
+
+## Quick start
+
+### 1. Get a reference genome
+
+craftSV requires a reference FASTA. GRCh38 and T2T-CHM13 are both supported.
+
+```bash
+# Example: download GRCh38 from NCBI (adjust URL for your preferred source)
+# Plain or bgzip-compressed FASTA both work.
+```
+
+### 2. Write a config
+
+Copy `examples/minimal_alu.yaml` and edit the `genome.path` and `index_dir` fields:
+
+```yaml
+genome:
+  path: /data/refs/GRCh38.fa
+  build: GRCh38
+  index_dir: /data/refs/craftsv_index
+
+output_dir: ./my_simulation
+seed: 42
+
+svs:
+  - type: retrotransposition_alu
+    count: 50
+    haplotype: random
+    subfamily: AluYa5
+```
+
+### 3. Validate before running (recommended)
+
+```bash
+craftsv validate my_config.yaml
+```
+
+Prints a feasibility report — shows how many SVs can be placed given the available candidate sites — without performing any placement. Useful before submitting long cluster jobs.
+
+### 4. Run the simulation
+
+```bash
+craftsv run my_config.yaml
+```
+
+Example stderr output:
+
+```
+Loading config ... done (0.03s)
+Loading genome  /data/refs/GRCh38.fa ... done (1.21s)
+Building genome index → /data/refs/craftsv_index ... done (42.3s)
+Feasibility check ... done (0.02s)
+Loading mechanism definitions ... done (0.01s)
+Placing 50 SVs ... done (0.45s)
+  placed: 50  failed: 0  success rate: 100.0%
+JSON  → ./my_simulation/craftsv_output.json ... done (0.01s)
+VCF   → ./my_simulation/truth.vcf ... done (0.02s)
+BED   → ./my_simulation/truth.h1.bed  ./my_simulation/truth.h2.bed ... done (0.00s)
+Total: 44.1s
+```
+
+The genome index is built once and reused on all subsequent runs against the same reference.
+
+## Output files
+
+| File | Description |
+|------|-------------|
+| `craftsv_output.json` | Source of truth. All requested SVs — placed and failed — with full sequence, metadata, and failure reasons. |
+| `truth.vcf` | Placed SVs in VCF 4.2 format. Phased genotypes (`1\|0` haplotype 1, `0\|1` haplotype 2). |
+| `truth.h1.bed` | Placed SVs on haplotype 1 in VISOR BED format (1-based closed). |
+| `truth.h2.bed` | Placed SVs on haplotype 2 in VISOR BED format (1-based closed). |
+
+All formats are derived from the JSON. You can regenerate VCF or BED independently:
+
+```bash
+craftsv generate-vcf -i craftsv_output.json -o truth.vcf --vcf-version 4.3
+craftsv generate-bed -i craftsv_output.json -o truth
+```
+
+## Available mechanisms
+
+```
+craftsv list-mechanisms
+```
+
+| Mechanism | Status | Required params |
+|-----------|--------|-----------------|
+| `retrotransposition_alu` | **live** | `subfamily` |
+| `retrotransposition_l1` | stub (Cycle 8) | `subfamily` |
+| `retrotransposition_sva` | stub (Cycle 9) | — |
+| `nahr_deletion` | stub (Cycle 10) | — |
+| `nahr_inversion` | stub (Cycle 10) | — |
+| `nahr_duplication` | stub (Cycle 10) | — |
+| `nahr_translocation` | stub (Cycle 10) | — |
+| `tandem_repeat_expansion` | stub (Cycle 11) | — |
+
+Alu subfamilies available: `AluYa5`, `AluYb8`, `AluY`, `AluSx`, `AluJb`
+
+## CLI reference
+
+```
+craftsv --version
+craftsv run         <config.yaml> [--vcf-version 4.2|4.3] [--reindex]
+craftsv validate    <config.yaml>
+craftsv index       <fasta> --index-dir <dir> [--max-degeneracy N] [--force]
+craftsv expand      <config.yaml> [-o output.yaml]
+craftsv list-mechanisms
+craftsv generate-vcf  -i craftsv_output.json -o truth.vcf [--vcf-version 4.2|4.3]
+craftsv generate-bed  -i craftsv_output.json -o truth
+```
+
+**`craftsv index`** is useful on HPC clusters where the reference genome is shared: build the index once, point all config files at the same `index_dir`.
+
+**`craftsv expand`** converts a compact config (with `count:`) into a fully explicit per-SV YAML, which can be hand-edited and re-run.
+
+## Config reference
+
+```yaml
+genome:
+  path: /path/to/reference.fa   # required
+  build: GRCh38                  # GRCh38 | T2T-CHM13 | unknown
+  index_dir: /path/to/idx        # required
+
+output_dir: ./output             # required
+seed: 42                         # integer, default 42
+min_sv_distance: 10000           # minimum bp between any two SVs on same haplotype
+on_capacity_exceeded: reduce     # reduce | relax | degrade | fail
+
+svs:
+  - type: retrotransposition_alu
+    count: 50                    # expand into 50 explicit entries
+    haplotype: random            # random | 1 | 2
+    subfamily: AluYa5            # mechanism-specific param
+```
+
+See `examples/` for complete annotated configs.
+
+## Running tests
+
+```bash
+# All tests
+pytest
+
+# A specific module
+pytest tests/unit/primitives/test_sequence_ops.py -v
+
+# With coverage
+pytest --cov=craftsv --cov-report=term-missing
+```
+
+## Downstream tools
+
+craftSV output is designed for use with:
+
+- **[VISOR](https://github.com/davidlaewen/VISOR)** — genome modification using the `.h1.bed` / `.h2.bed` files
+- **[insilicoSV](https://github.com/PopicLab/insilicoSV)** — genome modification using `truth.vcf` (VCF input mode)
+
+## Acknowledgements
+
+The research gap that craftSV addresses — the absence of mechanism-aware SV simulation — was identified with assistance from [Claude Code](https://claude.ai/code) (Anthropic). The overall architecture and all key design decisions (mechanism engine design, genome scanning model, coordinated placement strategy, output format hierarchy) were made by the author. Claude Code was used extensively in the implementation: writing code, tests, and documentation across all development cycles.
+
+*This acknowledgement section was written by Claude Code.*

@@ -1,0 +1,14 @@
+genome:
+  path: SIMPLE_FA_PLACEHOLDER   # replaced in tests via tmp_path
+  build: unknown
+  index_dir: /tmp/craftsv_idx_placeholder
+
+output_dir: /tmp/craftsv_out_placeholder
+seed: 42
+on_capacity_exceeded: reduce
+
+svs:
+  - type: retrotransposition_alu
+    count: 3
+    haplotype: random
+    subfamily: AluYa5

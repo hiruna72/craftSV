@@ -1,0 +1,247 @@
+"""
+Pre-placement feasibility assessment.
+
+Reads the genome index (en_sites.tsv and future element_pairs/repeat_loci
+TSVs) and compares available candidate site counts against requested SV
+counts per mechanism class.  Returns a FeasibilityReport and, depending on
+the on_capacity_exceeded policy, either adjusts counts or raises.
+
+Site budget pooling
+-------------------
+All TPRT mechanisms (retrotransposition_alu, retrotransposition_l1,
+retrotransposition_sva) share one EN site pool — they compete for the same
+EN cleavage sites in biology and must do so here too.
+
+Policies
+--------
+reduce  — silently cap the count at available sites; log the reduction.
+relax   — not yet implemented; falls back to reduce with a warning.
+degrade — not yet implemented; falls back to reduce with a warning.
+fail    — raise FeasibilityError immediately if any class is over capacity.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from craftsv.config.schema import (
+    ExplicitEntry,
+    MechanismType,
+    OnCapacityExceeded,
+)
+from craftsv.genome.indexer import load_en_sites
+from craftsv.validation.types import Severity, ValidationResult
+
+
+# ---------------------------------------------------------------------------
+# TPRT pool — mechanisms that share the EN site budget
+# ---------------------------------------------------------------------------
+
+_TPRT_TYPES = frozenset({
+    MechanismType.RETROTRANSPOSITION_ALU,
+    MechanismType.RETROTRANSPOSITION_L1,
+    MechanismType.RETROTRANSPOSITION_SVA,
+})
+
+
+# ---------------------------------------------------------------------------
+# Result types
+# ---------------------------------------------------------------------------
+
+@dataclass
+class ClassCapacity:
+    """Capacity summary for one mechanism class (or the pooled TPRT group)."""
+    label:      str        # human-readable group name
+    requested:  int        # total SVs requested
+    available:  int        # candidate sites in the index
+    adjusted:   int        # count after policy applied (≤ requested)
+
+    @property
+    def is_over_capacity(self) -> bool:
+        return self.requested > self.available
+
+    @property
+    def reduction(self) -> int:
+        return max(0, self.requested - self.available)
+
+
+@dataclass
+class FeasibilityReport:
+    """Aggregate result of the feasibility check."""
+    classes:      list[ClassCapacity] = field(default_factory=list)
+    issues:       ValidationResult    = field(default_factory=ValidationResult)
+
+    @property
+    def has_errors(self) -> bool:
+        return self.issues.has_errors
+
+    def adjusted_count(self, mtype: MechanismType) -> int:
+        """Return the adjusted (post-policy) count for a mechanism type.
+
+        For TPRT types the shared pool reduction is distributed
+        proportionally across the constituent types.
+        """
+        for cap in self.classes:
+            if cap.label == mtype.value:
+                return cap.adjusted
+        # TPRT types are stored under the pool label; look up proportionally.
+        if mtype in _TPRT_TYPES:
+            return self._tprt_adjusted(mtype)
+        return 0
+
+    def _tprt_adjusted(self, mtype: MechanismType) -> int:
+        pool = next((c for c in self.classes if c.label == "tprt_pool"), None)
+        if pool is None:
+            return 0
+        # Retrieve per-type requested counts stored during assessment.
+        per_type = getattr(pool, "_per_type_requested", {})
+        total_requested = pool.requested
+        if total_requested == 0:
+            return 0
+        type_requested = per_type.get(mtype, 0)
+        # Scale proportionally to the adjustment.
+        ratio = pool.adjusted / total_requested if total_requested else 1.0
+        return round(type_requested * ratio)
+
+
+class FeasibilityError(Exception):
+    """Raised when policy=fail and requested > available."""
+
+
+# ---------------------------------------------------------------------------
+# Public API
+# ---------------------------------------------------------------------------
+
+def assess_feasibility(
+    entries:              list[ExplicitEntry],
+    index_dir:            str | Path,
+    on_capacity_exceeded: OnCapacityExceeded = OnCapacityExceeded.REDUCE,
+) -> FeasibilityReport:
+    """Check candidate site availability against requested SV counts.
+
+    Parameters
+    ----------
+    entries:
+        Fully-expanded list of ExplicitEntry objects from expand_config().
+    index_dir:
+        Path to a built genome index directory (from build_index()).
+    on_capacity_exceeded:
+        Policy to apply when requested > available.
+
+    Returns
+    -------
+    FeasibilityReport
+        Contains per-class capacity info and any validation issues.
+        Call .has_errors to check whether placement should proceed.
+
+    Raises
+    ------
+    FeasibilityError
+        If policy is FAIL and any class is over capacity.
+    """
+    index_dir = Path(index_dir)
+    report    = FeasibilityReport()
+
+    # Count available sites from the index.
+    en_available  = _count_en_sites(index_dir)
+
+    # Count requested SVs per mechanism type.
+    requested_by_type: dict[MechanismType, int] = {}
+    for entry in entries:
+        requested_by_type[entry.type] = requested_by_type.get(entry.type, 0) + 1
+
+    # --- TPRT pool ---
+    tprt_requested = sum(
+        requested_by_type.get(t, 0) for t in _TPRT_TYPES
+    )
+    if tprt_requested > 0:
+        cap = _apply_policy(
+            label="tprt_pool",
+            requested=tprt_requested,
+            available=en_available,
+            policy=on_capacity_exceeded,
+            report=report,
+        )
+        # Stash per-type breakdown for proportional adjustment lookups.
+        cap._per_type_requested = {
+            t: requested_by_type.get(t, 0) for t in _TPRT_TYPES
+        }
+        report.classes.append(cap)
+
+    # --- Other mechanism types (stubs — index not yet built) ---
+    other_types = [
+        t for t in requested_by_type
+        if t not in _TPRT_TYPES
+    ]
+    for mtype in other_types:
+        n = requested_by_type[mtype]
+        # Index stubs produce 0 available sites — always warn, never block.
+        report.issues.add(
+            Severity.WARNING,
+            "index_stub",
+            f"No index available for '{mtype.value}' (stub). "
+            f"Feasibility check skipped — {n} SV(s) will attempt placement "
+            f"but may all fail if no candidate sites are found at runtime."
+        )
+        report.classes.append(ClassCapacity(
+            label=mtype.value,
+            requested=n,
+            available=0,
+            adjusted=n,   # optimistic — let placement decide
+        ))
+
+    return report
+
+
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
+
+def _count_en_sites(index_dir: Path) -> int:
+    """Return the number of EN candidate sites in the index."""
+    try:
+        sites = load_en_sites(index_dir)
+        return len(sites)
+    except FileNotFoundError:
+        return 0
+
+
+def _apply_policy(
+    label:     str,
+    requested: int,
+    available: int,
+    policy:    OnCapacityExceeded,
+    report:    FeasibilityReport,
+) -> ClassCapacity:
+    """Apply the on_capacity_exceeded policy to one group."""
+    if requested <= available:
+        return ClassCapacity(label=label, requested=requested,
+                             available=available, adjusted=requested)
+
+    excess = requested - available
+
+    if policy == OnCapacityExceeded.FAIL:
+        raise FeasibilityError(
+            f"Capacity exceeded for '{label}': requested {requested}, "
+            f"available {available}. Set on_capacity_exceeded: reduce to "
+            f"automatically cap the count."
+        )
+
+    if policy in (OnCapacityExceeded.RELAX, OnCapacityExceeded.DEGRADE):
+        report.issues.add(
+            Severity.WARNING,
+            "policy_not_implemented",
+            f"on_capacity_exceeded='{policy.value}' is not yet implemented "
+            f"for '{label}'. Falling back to 'reduce'."
+        )
+
+    # reduce (and fallback from relax/degrade)
+    report.issues.add(
+        Severity.WARNING,
+        "capacity_reduced",
+        f"'{label}': requested {requested} SVs but only {available} candidate "
+        f"sites available. Count reduced by {excess} to {available}."
+    )
+    return ClassCapacity(label=label, requested=requested,
+                         available=available, adjusted=available)

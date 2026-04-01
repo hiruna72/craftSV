@@ -1,0 +1,235 @@
+"""
+craftSV configuration schema — Pydantic v2 models.
+
+The config has two modes that share the same internal representation:
+
+  Simple mode
+  -----------
+  Each SV class is specified once with a count. The parser expands
+  these into explicit entries, assigning stable IDs.
+
+      svs:
+        - type: retrotransposition_alu
+          count: 80
+          haplotype: random
+          subfamily: AluYa5
+
+  Explicit entries mode
+  ---------------------
+  Each SV is fully specified with a pre-assigned ID. Machine-generated
+  (by `craftsv expand`) or hand-written.
+
+      svs:
+        - id: craftSV.TPRT.INS.001
+          type: retrotransposition_alu
+          haplotype: 1
+          subfamily: AluYa5
+
+Both modes share the same top-level structure — only the SV list differs.
+After parsing, all entries are in explicit form (SimpleEntry → list of
+ExplicitEntry).
+"""
+
+from __future__ import annotations
+
+from enum import Enum
+from pathlib import Path
+from typing import Any, Union
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+from craftsv.genome.loader import GenomeBuild
+
+
+# ---------------------------------------------------------------------------
+# Enumerations
+# ---------------------------------------------------------------------------
+
+class OnCapacityExceeded(str, Enum):
+    REDUCE  = "reduce"   # place as many as fit; log reduction
+    RELAX   = "relax"    # widen candidate search (e.g. raise degeneracy)
+    DEGRADE = "degrade"  # fall back to a simpler mechanism
+    FAIL    = "fail"     # raise an error immediately
+
+
+class HaplotypeSpec(str, Enum):
+    ONE    = "1"
+    TWO    = "2"
+    RANDOM = "random"
+
+
+# Known mechanism types — must match the YAML definition filenames under
+# craftsv/mechanisms/definitions/.
+class MechanismType(str, Enum):
+    RETROTRANSPOSITION_ALU  = "retrotransposition_alu"
+    RETROTRANSPOSITION_L1   = "retrotransposition_l1"
+    RETROTRANSPOSITION_SVA  = "retrotransposition_sva"
+    NAHR_DELETION           = "nahr_deletion"
+    NAHR_INVERSION          = "nahr_inversion"
+    NAHR_DUPLICATION        = "nahr_duplication"
+    NAHR_TRANSLOCATION      = "nahr_translocation"
+    TANDEM_REPEAT_EXPANSION = "tandem_repeat_expansion"
+
+
+# ---------------------------------------------------------------------------
+# Genome block
+# ---------------------------------------------------------------------------
+
+class GenomeConfig(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    path:      Path
+    build:     GenomeBuild = GenomeBuild.UNKNOWN
+    index_dir: Path
+
+    @field_validator("path")
+    @classmethod
+    def path_must_exist(cls, v: Path) -> Path:
+        if not v.exists():
+            raise ValueError(f"genome.path does not exist: {v}")
+        return v
+
+
+# ---------------------------------------------------------------------------
+# SV entries
+# ---------------------------------------------------------------------------
+
+class SimpleEntry(BaseModel):
+    """A single SV class specification in simple mode.
+
+    The parser expands this into `count` ExplicitEntry objects.
+    """
+    model_config = ConfigDict(frozen=True)
+
+    type:      MechanismType
+    count:     int = Field(ge=1)
+    haplotype: HaplotypeSpec = HaplotypeSpec.RANDOM
+
+    # Mechanism-specific parameters — passed through to the mechanism executor.
+    # Validated against the mechanism YAML in ConfigValidator.
+    params:    dict[str, Any] = Field(default_factory=dict)
+
+    @model_validator(mode="before")
+    @classmethod
+    def collect_extra_as_params(cls, data: Any) -> Any:
+        """Any key that is not a SimpleEntry field is treated as a mechanism
+        parameter and moved into `params`. This lets users write:
+
+            - type: retrotransposition_alu
+              count: 80
+              subfamily: AluYa5   ← mechanism param, not a schema field
+
+        rather than the more verbose:
+
+            - type: retrotransposition_alu
+              count: 80
+              params:
+                subfamily: AluYa5
+        """
+        if not isinstance(data, dict):
+            return data
+        known = {"type", "count", "haplotype", "params"}
+        extra = {k: v for k, v in data.items() if k not in known}
+        params = dict(data.get("params") or {})
+        params.update(extra)
+        cleaned = {k: v for k, v in data.items() if k in known}
+        cleaned["params"] = params
+        return cleaned
+
+
+class ExplicitEntry(BaseModel):
+    """A single fully-specified SV entry with a stable ID.
+
+    Produced by the parser after expanding SimpleEntry objects, or written
+    directly in explicit entries mode (e.g. by `craftsv expand`).
+    """
+    model_config = ConfigDict(frozen=True)
+
+    id:        str            # craftSV.TPRT.INS.001
+    type:      MechanismType
+    haplotype: int            # 1 or 2 — random resolved at expansion time
+    params:    dict[str, Any] = Field(default_factory=dict)
+
+    @field_validator("haplotype")
+    @classmethod
+    def haplotype_must_be_1_or_2(cls, v: int) -> int:
+        if v not in (1, 2):
+            raise ValueError(f"haplotype must be 1 or 2, got {v}")
+        return v
+
+    @field_validator("id")
+    @classmethod
+    def id_format(cls, v: str) -> str:
+        parts = v.split(".")
+        if len(parts) != 4 or parts[0] != "craftSV":
+            raise ValueError(
+                f"SV id must follow craftSV.<MECHANISM>.<SVTYPE>.<NUMBER>, got {v!r}"
+            )
+        return v
+
+    @model_validator(mode="before")
+    @classmethod
+    def collect_extra_as_params(cls, data: Any) -> Any:
+        """Same flat-params convenience as SimpleEntry."""
+        if not isinstance(data, dict):
+            return data
+        known = {"id", "type", "haplotype", "params"}
+        extra = {k: v for k, v in data.items() if k not in known}
+        params = dict(data.get("params") or {})
+        params.update(extra)
+        cleaned = {k: v for k, v in data.items() if k in known}
+        cleaned["params"] = params
+        return cleaned
+
+
+# ---------------------------------------------------------------------------
+# Top-level config
+# ---------------------------------------------------------------------------
+
+class CraftSVConfig(BaseModel):
+    """Top-level configuration model — validated immediately after YAML load."""
+    model_config = ConfigDict(frozen=True)
+
+    genome:               GenomeConfig
+    output_dir:           Path
+    seed:                 int = 42
+    on_capacity_exceeded: OnCapacityExceeded = OnCapacityExceeded.REDUCE
+    min_sv_distance:      int = Field(default=10_000, ge=0)  # bp between any two SVs on same haplotype
+
+    # Mixed list: simple and/or explicit entries.
+    svs: list[Union[SimpleEntry, ExplicitEntry]] = Field(default_factory=list)
+
+    @field_validator("svs", mode="before")
+    @classmethod
+    def discriminate_sv_entries(cls, raw: Any) -> list:
+        """Route each SV dict to SimpleEntry or ExplicitEntry based on whether
+        an 'id' key is present.  Pydantic's Union without a discriminator would
+        try SimpleEntry first and swallow ExplicitEntry-specific errors.
+        """
+        if not isinstance(raw, list):
+            return raw
+        result = []
+        for item in raw:
+            if not isinstance(item, dict):
+                result.append(item)
+            elif "id" in item:
+                result.append(ExplicitEntry(**item) if not isinstance(item, ExplicitEntry) else item)
+            else:
+                result.append(SimpleEntry(**item) if not isinstance(item, SimpleEntry) else item)
+        return result
+
+    @model_validator(mode="after")
+    def no_duplicate_explicit_ids(self) -> "CraftSVConfig":
+        ids = [e.id for e in self.svs if isinstance(e, ExplicitEntry)]
+        seen: set[str] = set()
+        for sv_id in ids:
+            if sv_id in seen:
+                raise ValueError(f"Duplicate SV id: {sv_id!r}")
+            seen.add(sv_id)
+        return self
+
+    @model_validator(mode="after")
+    def svs_not_empty(self) -> "CraftSVConfig":
+        if not self.svs:
+            raise ValueError("'svs' must contain at least one entry")
+        return self

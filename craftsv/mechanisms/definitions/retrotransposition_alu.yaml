@@ -1,0 +1,102 @@
+mechanism: retrotransposition_alu
+version: "1.0"
+description: >
+  L1-mediated target-primed reverse transcription of an Alu element.
+  Alu elements are non-autonomous SINEs that rely on the L1 enzymatic
+  machinery for retrotransposition. The process involves bottom-strand
+  nicking at the L1 EN consensus site, reverse transcription of the
+  Alu RNA, and gap fill producing a target site duplication.
+
+references:
+  - "Dewannieux et al. 2003. LINE-mediated retrotransposition of marked Alu sequences. Nature Genetics."
+  - "Jurka 1997. Sequence patterns indicate an enzymatic involvement in integration of mammalian retroposons."
+  - "Mills et al. 2007. Which transposable elements are active in the human genome?"
+
+parameters:
+  subfamily:
+    type: enum
+    values: [AluYa5, AluYb8, AluY, AluSx, AluJb]
+    description: Source Alu subfamily
+  poly_a_length:
+    type: distribution
+    family: normal
+    mean: 25
+    sd: 8
+    min: 10
+    max: 80
+    description: >
+      Poly-A tail length. Alu elements carry a genomically encoded A-tail
+      that is often extended post-transcriptionally.
+  tsd_length:
+    type: distribution
+    family: uniform
+    min: 7
+    max: 20
+    description: >
+      Target site duplication length, determined by the distance between
+      the EN nick on the bottom strand and the top-strand nick during TPRT.
+
+source_element:
+  operation: load_consensus
+  database: dfam
+  family: SINE/Alu
+  subfamily: ${parameters.subfamily}
+
+steps:
+  - name: target_site
+    operation: scan_motif
+    motif: "TTTTAA"
+    allow_degeneracy: 2
+    strand: minus
+    score_by: match_quality
+    description: >
+      L1 endonuclease preferentially nicks at TTTTAA and degenerate
+      variants on the bottom (minus) strand.
+
+  - name: tsd_length
+    operation: sample_integer
+    spec: ${parameters.tsd_length}
+    description: Sample the TSD length from the empirical distribution.
+
+  - name: tsd_sequence
+    operation: extract_at_site
+    site: ${target_site}
+    length: ${tsd_length}
+    direction: downstream
+    description: >
+      Extract the genomic sequence at the target site that will be
+      duplicated during gap fill.
+
+  - name: poly_a_tail
+    operation: repeat_base
+    base: A
+    length:
+      sample_from: ${parameters.poly_a_length}
+    description: Generate the poly-A tail appended to the 3' end of the element.
+
+  - name: inserted_sequence
+    operation: concatenate
+    sequences:
+      - ${tsd_sequence}
+      - ${source_element.sequence}
+      - ${poly_a_tail}
+      - ${tsd_sequence}
+    description: >
+      Assemble the complete insertion: 5'TSD + element + poly-A + 3'TSD.
+      The TSD is present at both ends because staggered nicks are filled
+      during repair.
+
+output:
+  type: insertion
+  chrom: ${target_site.chrom}
+  position: ${target_site.position}
+  sequence: ${inserted_sequence}
+  metadata:
+    mechanism: retrotransposition
+    element_family: SINE/Alu
+    subfamily: ${parameters.subfamily}
+    tsd_sequence: ${tsd_sequence}
+    tsd_length: ${tsd_length}
+    poly_a_length: ${poly_a_tail.length}
+    truncation: false
+    en_site_quality: ${target_site.score}
