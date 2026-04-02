@@ -61,11 +61,11 @@ class MechanismExecutor:
 
     def __init__(
         self,
-        registry: OperationRegistry,
-        dfam_db:  object = None,
+        registry:   OperationRegistry,
+        element_db: object = None,
     ) -> None:
-        self.registry = registry
-        self.dfam_db  = dfam_db   # injected into load_consensus calls
+        self.registry   = registry
+        self.element_db = element_db   # path injected into load_consensus calls
 
     # ------------------------------------------------------------------
     # Public API
@@ -378,7 +378,7 @@ class MechanismExecutor:
         if "rng"      in sig.parameters:
             result["rng"]      = rng
         if "database" in sig.parameters:
-            result["database"] = self.dfam_db
+            result["database"] = self.element_db
         return result
 
     # ------------------------------------------------------------------

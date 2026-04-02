@@ -311,10 +311,82 @@ class TestReplicateWithErrors:
 # Stubs raise NotImplementedError
 # ---------------------------------------------------------------------------
 
-class TestStubs:
-    def test_load_consensus_raises(self):
-        with pytest.raises(NotImplementedError, match="Cycle 3"):
-            load_consensus(object(), "SINE/Alu", "AluYa5")
+ELEMENT_DB = Path(__file__).parent.parent.parent.parent / "craftsv" / "data" / "element_db"
+
+
+class TestLoadConsensus:
+    def test_none_database_raises(self):
+        with pytest.raises(ValueError, match="element_db"):
+            load_consensus(None, "SINE/Alu", "AluYa5")
+
+    def test_missing_family_file_raises(self, tmp_path):
+        with pytest.raises(ValueError, match="No element database file"):
+            load_consensus(tmp_path, "SINE/Alu", "AluYa5")
+
+    def test_missing_subfamily_raises(self, tmp_path):
+        fa = tmp_path / "SINE_Alu.fa"
+        fa.write_text(">AluY SINE/Alu DF000000002\nACGTACGT\n")
+        with pytest.raises(ValueError, match="AluYa5"):
+            load_consensus(tmp_path, "SINE/Alu", "AluYa5")
+
+    def test_returns_consensus_element(self, tmp_path):
+        fa = tmp_path / "SINE_Alu.fa"
+        fa.write_text(">AluYa5 SINE/Alu DF000000053\nACGTACGT\n")
+        result = load_consensus(tmp_path, "SINE/Alu", "AluYa5")
+        assert isinstance(result, ConsensusElement)
+        assert result.subfamily == "AluYa5"
+        assert result.family    == "SINE/Alu"
+        assert result.sequence  == "ACGTACGT"
+
+    def test_sequence_uppercased(self, tmp_path):
+        fa = tmp_path / "SINE_Alu.fa"
+        fa.write_text(">AluYa5 SINE/Alu DF000000053\nacgtacgt\n")
+        result = load_consensus(tmp_path, "SINE/Alu", "AluYa5")
+        assert result.sequence == "ACGTACGT"
+
+    def test_multiline_sequence(self, tmp_path):
+        fa = tmp_path / "SINE_Alu.fa"
+        fa.write_text(">AluYa5 SINE/Alu DF000000053\nACGT\nACGT\n")
+        result = load_consensus(tmp_path, "SINE/Alu", "AluYa5")
+        assert result.sequence == "ACGTACGT"
+
+    def test_selects_correct_subfamily_from_multi_record_file(self, tmp_path):
+        fa = tmp_path / "SINE_Alu.fa"
+        fa.write_text(
+            ">AluY SINE/Alu DF000000002\nAAAA\n"
+            ">AluYa5 SINE/Alu DF000000053\nCCCC\n"
+            ">AluJb SINE/Alu DF000000007\nGGGG\n"
+        )
+        assert load_consensus(tmp_path, "SINE/Alu", "AluYa5").sequence == "CCCC"
+        assert load_consensus(tmp_path, "SINE/Alu", "AluY").sequence   == "AAAA"
+        assert load_consensus(tmp_path, "SINE/Alu", "AluJb").sequence  == "GGGG"
+
+    def test_slash_family_normalised_to_filename(self, tmp_path):
+        # SINE/Alu → SINE_Alu.fa
+        fa = tmp_path / "SINE_Alu.fa"
+        fa.write_text(">AluYa5 SINE/Alu DF000000053\nACGT\n")
+        result = load_consensus(tmp_path, "SINE/Alu", "AluYa5")
+        assert result.sequence == "ACGT"
+
+    def test_length_property(self, tmp_path):
+        fa = tmp_path / "SINE_Alu.fa"
+        fa.write_text(">AluYa5 SINE/Alu DF000000053\nACGTACGT\n")
+        result = load_consensus(tmp_path, "SINE/Alu", "AluYa5")
+        assert result.length == 8
+
+    # Built-in database sanity checks
+    def test_builtin_db_exists(self):
+        assert (ELEMENT_DB / "SINE_Alu.fa").exists()
+
+    def test_builtin_alu_subfamilies_loadable(self):
+        for subfamily in ("AluYa5", "AluYb8", "AluY", "AluSx", "AluJb"):
+            result = load_consensus(ELEMENT_DB, "SINE/Alu", subfamily)
+            assert len(result.sequence) > 200, f"{subfamily} sequence too short"
+            assert result.subfamily == subfamily
+
+    def test_builtin_sequences_are_dna(self):
+        result = load_consensus(ELEMENT_DB, "SINE/Alu", "AluYa5")
+        assert set(result.sequence) <= set("ACGTN")
 
 
 # ---------------------------------------------------------------------------

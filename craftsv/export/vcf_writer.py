@@ -5,11 +5,18 @@ Writes placed SVs only (status == "placed") in VCF 4.2 (default) or 4.3
 format.  Failed SVs are excluded; the JSON is the authoritative record of
 failures.
 
+ALT alleles for insertions
+--------------------------
+When the inserted sequence is stored in the JSON (all placed SVs), the full
+sequence is written as a non-symbolic ALT: REF_anchor + inserted_sequence.
+The REF anchor is tsd_sequence[0], which is the reference base at the EN
+cleavage site.  Symbolic alleles (<INS>, <INS:ME:ALU>, …) are used only as
+a fallback when no sequence is present.
+
 VCF version differences
 ------------------------
-4.2  — uses <INS> symbolic allele for insertions
-4.3  — uses <INS:ME:ALU> / <INS:ME:LINE1> / <INS:ME:SVA> symbolic alleles
-        for mobile element insertions, understood by MEI-aware tools.
+4.2  — symbolic fallback: <INS>
+4.3  — symbolic fallback: <INS:ME:ALU> / <INS:ME:LINE1> / <INS:ME:SVA>
 
 Custom INFO tags
 ----------------
@@ -21,6 +28,7 @@ Custom INFO tags
   TSD_LEN       TSD length in bp (TPRT only)
   POLY_A_LEN    Poly-A tail length in bp (TPRT only)
   EN_QUAL       EN site match quality score in [0,1] (TPRT only)
+  ME_SUBFAMILY  Mobile element subfamily name (e.g. AluYa5, L1HS)
   TRUNCATED     Flag — present if element is 5'-truncated (L1/SVA only)
 
 Coordinates
@@ -59,10 +67,11 @@ _ME_FAMILY = {
 # ---------------------------------------------------------------------------
 
 def write_vcf(
-    json_path:   str | Path,
-    vcf_path:    str | Path,
-    vcf_version: str = "4.2",
-    sample_name: str = "SAMPLE",
+    json_path:      str | Path,
+    vcf_path:       str | Path,
+    vcf_version:    str = "4.2",
+    sample_name:    str = "SAMPLE",
+    contig_lengths: dict[str, int] | None = None,
 ) -> Path:
     """Write a VCF from a craftsv_output.json file.
 
@@ -76,6 +85,11 @@ def write_vcf(
         "4.2" (default) or "4.3".
     sample_name:
         Sample column header.
+    contig_lengths:
+        Optional dict mapping chromosome name → length.  When provided,
+        ``##contig=<ID=…,length=…>`` lines are written in the header (required
+        by bcftools sort / tabix).  When absent, contig names are derived from
+        the placed records and written without a length field.
 
     Returns
     -------
@@ -93,9 +107,28 @@ def write_vcf(
     records = load_json(json_path)
     placed  = [r for r in records if r["status"] == "placed"]
 
+    # Determine contig order for the header.
+    if contig_lengths is not None:
+        contigs: list[tuple[str, int | None]] = [
+            (c, contig_lengths[c]) for c in contig_lengths
+        ]
+    else:
+        # Derive from placed records (preserving first-seen order).
+        seen: dict[str, None] = {}
+        for rec in placed:
+            chrom = rec.get("chrom") or ""
+            if chrom and chrom not in seen:
+                seen[chrom] = None
+            if rec.get("sv_type") == "translocation":
+                for bp_key in ("breakpoint_a", "breakpoint_b"):
+                    c = (rec.get(bp_key) or {}).get("chrom") or ""
+                    if c and c not in seen:
+                        seen[c] = None
+        contigs = [(c, None) for c in seen]
+
     vcf_path = Path(vcf_path)
     with open(vcf_path, "w", encoding="utf-8") as fh:
-        _write_header(fh, vcf_version, sample_name)
+        _write_header(fh, vcf_version, sample_name, contigs)
         for rec in placed:
             lines = _record_to_vcf_lines(rec, vcf_version)
             for line in lines:
@@ -108,11 +141,21 @@ def write_vcf(
 # Header
 # ---------------------------------------------------------------------------
 
-def _write_header(fh, vcf_version: str, sample_name: str) -> None:
+def _write_header(
+    fh,
+    vcf_version:  str,
+    sample_name:  str,
+    contigs:      list[tuple[str, int | None]],
+) -> None:
     date = datetime.date.today().strftime("%Y%m%d")
     fh.write(f"##fileformat=VCFv{vcf_version}\n")
     fh.write(f"##fileDate={date}\n")
     fh.write("##source=craftSV\n")
+    for chrom, length in contigs:
+        if length is not None:
+            fh.write(f"##contig=<ID={chrom},length={length}>\n")
+        else:
+            fh.write(f"##contig=<ID={chrom}>\n")
     fh.write('##INFO=<ID=SVTYPE,Number=1,Type=String,Description="Type of structural variant">\n')
     fh.write('##INFO=<ID=SVLEN,Number=1,Type=Integer,Description="Difference in length between REF and ALT alleles">\n')
     fh.write('##INFO=<ID=END,Number=1,Type=Integer,Description="End position of the variant (1-based, closed)">\n')
@@ -121,6 +164,7 @@ def _write_header(fh, vcf_version: str, sample_name: str) -> None:
     fh.write('##INFO=<ID=TSD_LEN,Number=1,Type=Integer,Description="Target site duplication length in bp">\n')
     fh.write('##INFO=<ID=POLY_A_LEN,Number=1,Type=Integer,Description="Poly-A tail length in bp">\n')
     fh.write('##INFO=<ID=EN_QUAL,Number=1,Type=Float,Description="EN cleavage site match quality [0,1]">\n')
+    fh.write('##INFO=<ID=ME_SUBFAMILY,Number=1,Type=String,Description="Mobile element subfamily (e.g. AluYa5, L1HS)">\n')
     fh.write('##INFO=<ID=TRUNCATED,Number=0,Type=Flag,Description="Element is 5-prime truncated">\n')
     fh.write('##FORMAT=<ID=GT,Number=1,Type=String,Description="Phased genotype (haplotype 1: 1|0, haplotype 2: 0|1)">\n')
     fh.write(f"#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\t{sample_name}\n")
@@ -147,11 +191,22 @@ def _single_locus_line(rec: dict, vcf_version: str) -> str:
     mtype     = rec["type"]
     meta      = rec.get("metadata") or {}
     haplotype = rec["haplotype"]
+    ref       = "N"
 
     if sv_type == "insertion":
-        svlen = len(rec.get("sequence") or "")
+        seq   = rec.get("sequence") or ""
+        svlen = len(seq)
         end   = vcf_pos
-        alt   = _insertion_alt(mtype, vcf_version)
+        if seq:
+            # Use tsd_sequence[0] as the REF anchor — the TSD is extracted
+            # from the reference at the EN site, so its first base is the
+            # actual reference base at this position.
+            tsd_seq = meta.get("tsd_sequence") or ""
+            ref     = tsd_seq[0] if tsd_seq else "N"
+            alt     = ref + seq
+        else:
+            # No sequence stored — fall back to symbolic allele.
+            alt = _insertion_alt(mtype, vcf_version)
     elif sv_type == "deletion":
         svlen = -length
         end   = vcf_pos + length
@@ -169,7 +224,7 @@ def _single_locus_line(rec: dict, vcf_version: str) -> str:
     gt   = _genotype(haplotype)
 
     return "\t".join([
-        chrom, str(vcf_pos), rec["id"], "N", alt,
+        chrom, str(vcf_pos), rec["id"], ref, alt,
         ".", "PASS", info, "GT", gt,
     ])
 
@@ -222,6 +277,9 @@ def _build_info(sv_type: str, svlen: int, end: int, mtype: str, meta: dict) -> s
         parts.append(f"POLY_A_LEN={meta['poly_a_length']}")
     if "en_site_quality" in meta and meta["en_site_quality"] is not None:
         parts.append(f"EN_QUAL={float(meta['en_site_quality']):.4f}")
+    subfamily = meta.get("subfamily")
+    if subfamily:
+        parts.append(f"ME_SUBFAMILY={subfamily}")
     if meta.get("truncation") is True:
         parts.append("TRUNCATED")
     return ";".join(parts)

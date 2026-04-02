@@ -196,6 +196,18 @@ class CraftSVConfig(BaseModel):
     on_capacity_exceeded: OnCapacityExceeded = OnCapacityExceeded.REDUCE
     min_sv_distance:      int = Field(default=10_000, ge=0)  # bp between any two SVs on same haplotype
 
+    # Path to a directory containing element consensus FASTA files
+    # (e.g. SINE_Alu.fa, LINE_L1.fa). Required for mechanisms that use
+    # load_consensus. Point to craftsv/data/element_db/ to use the built-in.
+    element_db: Path | None = None
+
+    @field_validator("element_db")
+    @classmethod
+    def element_db_must_exist(cls, v: Path | None) -> Path | None:
+        if v is not None and not v.exists():
+            raise ValueError(f"element_db path does not exist: {v}")
+        return v
+
     # Mixed list: simple and/or explicit entries.
     svs: list[Union[SimpleEntry, ExplicitEntry]] = Field(default_factory=list)
 
@@ -217,6 +229,22 @@ class CraftSVConfig(BaseModel):
             else:
                 result.append(SimpleEntry(**item) if not isinstance(item, SimpleEntry) else item)
         return result
+
+    @model_validator(mode="after")
+    def element_db_required_for_tprt(self) -> "CraftSVConfig":
+        _tprt = {
+            MechanismType.RETROTRANSPOSITION_ALU,
+            MechanismType.RETROTRANSPOSITION_L1,
+            MechanismType.RETROTRANSPOSITION_SVA,
+        }
+        needs_db = any(e.type in _tprt for e in self.svs)
+        if needs_db and self.element_db is None:
+            raise ValueError(
+                "element_db is required when using TPRT mechanisms "
+                "(retrotransposition_alu / retrotransposition_l1 / retrotransposition_sva). "
+                "Set element_db: craftsv/data/element_db to use the built-in database."
+            )
+        return self
 
     @model_validator(mode="after")
     def no_duplicate_explicit_ids(self) -> "CraftSVConfig":

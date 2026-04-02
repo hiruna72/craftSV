@@ -35,7 +35,8 @@ from craftsv.placement.coordinator import place_svs
 from craftsv.placement.feasibility import assess_feasibility
 
 FIXTURES = Path(__file__).parent.parent / "fixtures"
-SIMPLE   = FIXTURES / "simple_test.fa"
+SIMPLE      = FIXTURES / "simple_test.fa"
+ELEMENT_DB  = Path(__file__).parent.parent.parent / "craftsv" / "data" / "element_db"
 
 
 # ---------------------------------------------------------------------------
@@ -82,6 +83,7 @@ genome:
   path: {fa}
   build: unknown
   index_dir: {idx}
+element_db: {ELEMENT_DB}
 output_dir: {out}
 seed: 42
 on_capacity_exceeded: reduce
@@ -262,7 +264,9 @@ class TestVcfOutput:
             gt = data_lines[0].split("\t")[-1]
             assert gt in ("1|0", "0|1")
 
-    def test_vcf_version_43_me_alt(self, tmp_path):
+    def test_vcf_full_sequence_alt(self, tmp_path):
+        # When a sequence is available (all placed SVs), ALT must be a real
+        # sequence — not a symbolic allele such as <INS:ME:ALU>.
         cfg_path    = _write_config(tmp_path, count=1)
         config      = load_config(cfg_path)
         rng         = random.Random(config.seed)
@@ -281,12 +285,14 @@ class TestVcfOutput:
         out_dir = Path(config.output_dir); out_dir.mkdir(parents=True, exist_ok=True)
         json_path = out_dir / "craftsv_output.json"
         write_json(result, json_path)
-        vcf_path = out_dir / "truth_43.vcf"
-        write_vcf(json_path, vcf_path, vcf_version="4.3")
+        vcf_path = out_dir / "truth.vcf"
+        write_vcf(json_path, vcf_path)
         data_lines = [l for l in vcf_path.read_text().splitlines()
                       if l and not l.startswith("#")]
         if data_lines:
-            assert "<INS:ME:ALU>" in data_lines[0]
+            alt = data_lines[0].split("\t")[4]
+            assert not alt.startswith("<"), f"Expected sequence ALT, got symbolic: {alt}"
+            assert all(c in "ACGTNacgtn" for c in alt), f"ALT is not a DNA sequence: {alt}"
 
 
 # ---------------------------------------------------------------------------
@@ -458,6 +464,7 @@ genome:
   path: {SIMPLE}
   build: unknown
   index_dir: {idx}
+element_db: {ELEMENT_DB}
 output_dir: {out}
 seed: 42
 svs:

@@ -52,6 +52,10 @@ genome:
   build: GRCh38
   index_dir: /data/refs/craftsv_index
 
+# Path to element consensus FASTA directory.
+# Use the built-in (relative to project root after pip install -e .)
+element_db: craftsv/data/element_db
+
 output_dir: ./my_simulation
 seed: 42
 
@@ -82,24 +86,29 @@ Example stderr output:
 Loading config ... done (0.03s)
 Loading genome  /data/refs/GRCh38.fa ... done (1.21s)
 Building genome index → /data/refs/craftsv_index ... done (42.3s)
-Feasibility check ... done (0.02s)
+Loading EN sites ... 34,479,601 EN sites loaded  done (2.15s)
+Feasibility check ... done (0.00s)
 Loading mechanism definitions ... done (0.01s)
-Placing 50 SVs ... done (0.45s)
+Placing 50 SVs ...
+  [ 1/50] craftSV.TPRT.INS.001  chr1:49489173  hap=1  placed  (tried: 1)
+  ...
+  done (0.45s)
   placed: 50  failed: 0  success rate: 100.0%
 JSON  → ./my_simulation/craftsv_output.json ... done (0.01s)
 VCF   → ./my_simulation/truth.vcf ... done (0.02s)
 BED   → ./my_simulation/truth.h1.bed  ./my_simulation/truth.h2.bed ... done (0.00s)
-Total: 44.1s
+Total: 46.4s
 ```
 
-The genome index is built once and reused on all subsequent runs against the same reference.
+The genome index and EN sites cache are built once and reused on all subsequent runs against the same reference — subsequent runs skip directly to feasibility.
+
 
 ## Output files
 
 | File | Description |
 |------|-------------|
 | `craftsv_output.json` | Source of truth. All requested SVs — placed and failed — with full sequence, metadata, and failure reasons. |
-| `truth.vcf` | Placed SVs in VCF 4.2 format. Phased genotypes (`1\|0` haplotype 1, `0\|1` haplotype 2). |
+| `truth.vcf` | Placed SVs in VCF 4.2 format. Full inserted sequences in ALT field. Phased genotypes (`1\|0` haplotype 1, `0\|1` haplotype 2). Compatible with `bcftools sort` / `tabix`. |
 | `truth.h1.bed` | Placed SVs on haplotype 1 in VISOR BED format (1-based closed). |
 | `truth.h2.bed` | Placed SVs on haplotype 2 in VISOR BED format (1-based closed). |
 
@@ -129,6 +138,8 @@ craftsv list-mechanisms
 
 Alu subfamilies available: `AluYa5`, `AluYb8`, `AluY`, `AluSx`, `AluJb`
 
+**Element database format:** one FASTA file per element family (e.g. `SINE_Alu.fa`), with headers `>SubfamilyName Family Accession`. The first whitespace-delimited token is matched. craftSV ships `craftsv/data/element_db/` with built-in Alu consensus sequences sourced from DFAM. To use a custom database (e.g. extracted from a full DFAM download via FamDB), point `element_db:` at a directory with the same naming convention.
+
 ## CLI reference
 
 ```
@@ -153,6 +164,8 @@ genome:
   path: /path/to/reference.fa   # required
   build: GRCh38                  # GRCh38 | T2T-CHM13 | unknown
   index_dir: /path/to/idx        # required
+
+element_db: craftsv/data/element_db  # path to consensus FASTA dir; required for TPRT mechanisms
 
 output_dir: ./output             # required
 seed: 42                         # integer, default 42

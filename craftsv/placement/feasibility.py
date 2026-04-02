@@ -22,8 +22,10 @@ fail    — raise FeasibilityError immediately if any class is over capacity.
 
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
 from craftsv.config.schema import (
     ExplicitEntry,
@@ -32,6 +34,8 @@ from craftsv.config.schema import (
 )
 from craftsv.genome.indexer import load_en_sites
 from craftsv.validation.types import Severity, ValidationResult
+
+_log = logging.getLogger(__name__)
 
 
 # ---------------------------------------------------------------------------
@@ -117,6 +121,8 @@ def assess_feasibility(
     entries:              list[ExplicitEntry],
     index_dir:            str | Path,
     on_capacity_exceeded: OnCapacityExceeded = OnCapacityExceeded.REDUCE,
+    *,
+    en_sites:             list[Any] | None = None,
 ) -> FeasibilityReport:
     """Check candidate site availability against requested SV counts.
 
@@ -128,6 +134,10 @@ def assess_feasibility(
         Path to a built genome index directory (from build_index()).
     on_capacity_exceeded:
         Policy to apply when requested > available.
+    en_sites:
+        Pre-loaded EN sites list (optional).  If provided, the index TSV is
+        not re-read — use this to avoid loading the file twice when the CLI
+        has already loaded it.  If None, the index is loaded from disk.
 
     Returns
     -------
@@ -143,8 +153,8 @@ def assess_feasibility(
     index_dir = Path(index_dir)
     report    = FeasibilityReport()
 
-    # Count available sites from the index.
-    en_available  = _count_en_sites(index_dir)
+    # Count available sites — use pre-loaded list when provided.
+    en_available = _count_en_sites(index_dir, en_sites=en_sites)
 
     # Count requested SVs per mechanism type.
     requested_by_type: dict[MechanismType, int] = {}
@@ -198,11 +208,15 @@ def assess_feasibility(
 # Helpers
 # ---------------------------------------------------------------------------
 
-def _count_en_sites(index_dir: Path) -> int:
-    """Return the number of EN candidate sites in the index."""
+def _count_en_sites(index_dir: Path, *, en_sites: list | None = None) -> int:
+    """Return the number of EN candidate sites in the index.
+
+    If *en_sites* is provided it is used directly (no disk read).
+    """
+    if en_sites is not None:
+        return len(en_sites)
     try:
-        sites = load_en_sites(index_dir)
-        return len(sites)
+        return len(load_en_sites(index_dir))
     except FileNotFoundError:
         return 0
 

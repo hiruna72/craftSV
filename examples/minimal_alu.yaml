@@ -28,6 +28,12 @@ genome:
   # Shared across config files that use the same reference genome.
   index_dir: /path/to/index_dir
 
+# Path to a directory containing element consensus FASTA files.
+# Use the built-in database shipped with craftSV (covers Alu subfamilies).
+# After 'pip install -e .', this path is relative to the project root.
+# For a custom or full DFAM database, point to your own directory instead.
+element_db: craftsv/data/element_db
+
 # Where to write output files (craftsv_output.json, truth.vcf, truth.h*.bed).
 # Created automatically if it does not exist.
 output_dir: ./output/minimal_alu

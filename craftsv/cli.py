@@ -32,6 +32,7 @@ from __future__ import annotations
 import argparse
 import contextlib
 import importlib.metadata
+import logging
 import random
 import sys
 import time
@@ -44,7 +45,7 @@ from craftsv.config.validator import validate_config
 from craftsv.export.bed_writer import write_bed
 from craftsv.export.json_writer import write_json
 from craftsv.export.vcf_writer import write_vcf
-from craftsv.genome.indexer import build_index, index_is_fresh
+from craftsv.genome.indexer import build_index, index_is_fresh, load_en_sites
 from craftsv.genome.loader import load_genome
 from craftsv.mechanisms.executor import MechanismExecutor
 from craftsv.mechanisms.registry import OperationRegistry
@@ -57,23 +58,28 @@ from craftsv.placement.feasibility import FeasibilityError, assess_feasibility
 # ---------------------------------------------------------------------------
 
 @contextlib.contextmanager
-def _stage(label: str):
+def _stage(label: str, *, multiline: bool = False):
     """Context manager that prints label on enter and elapsed time on exit.
 
-    Usage::
-
-        with _stage("Building genome index → /path"):
-            build_index(...)
-
-    Prints to stderr::
-
+    Default (single line):
         Building genome index → /path ... done (1.24s)
+
+    multiline=True — for stages that emit log lines inside the block:
+        Feasibility check ...
+          EN sites available: 34479601
+          done (0.00s)
     """
-    print(f"{label} ...", end="", flush=True, file=sys.stderr)
+    if multiline:
+        print(f"{label} ...", file=sys.stderr)
+    else:
+        print(f"{label} ...", end="", flush=True, file=sys.stderr)
     t0 = time.perf_counter()
     yield
     elapsed = time.perf_counter() - t0
-    print(f" done ({elapsed:.2f}s)", file=sys.stderr)
+    if multiline:
+        print(f"  done ({elapsed:.2f}s)", file=sys.stderr)
+    else:
+        print(f" done ({elapsed:.2f}s)", file=sys.stderr)
 
 
 # ---------------------------------------------------------------------------
@@ -100,10 +106,50 @@ def main(argv: list[str] | None = None) -> int:
 
 
 # ---------------------------------------------------------------------------
+# Logging configuration
+# ---------------------------------------------------------------------------
+
+def _configure_logging(verbosity: int) -> None:
+    """Set up the craftsv logger based on -v count.
+
+    0  →  WARNING  (default — only warnings and errors)
+    1  →  INFO     (per-mechanism placement breakdown)
+    2+ →  DEBUG    (per-SV placement events, live during placement)
+    """
+    levels = {0: logging.WARNING, 1: logging.INFO}
+    level  = levels.get(verbosity, logging.DEBUG)
+
+    craftsv_log = logging.getLogger("craftsv")
+    craftsv_log.setLevel(level)
+    craftsv_log.propagate = False
+
+    if not craftsv_log.handlers:
+        handler = logging.StreamHandler(sys.stderr)
+        handler.setFormatter(logging.Formatter("%(message)s"))
+        craftsv_log.addHandler(handler)
+
+
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
+
+def _entries_to_yaml(entries: list) -> str:
+    """Serialise a list of ExplicitEntry objects to a YAML string."""
+    data = {
+        "svs": [
+            {"id": e.id, "type": e.type.value, "haplotype": e.haplotype, **e.params}
+            for e in entries
+        ]
+    }
+    return yaml.dump(data, sort_keys=False, allow_unicode=True)
+
+
+# ---------------------------------------------------------------------------
 # Subcommand: run
 # ---------------------------------------------------------------------------
 
 def _cmd_run(args: argparse.Namespace) -> int:
+    _configure_logging(args.verbosity)
     # 1. Load and validate config
     try:
         with _stage("Loading config"):
@@ -122,6 +168,13 @@ def _cmd_run(args: argparse.Namespace) -> int:
     for w in validation.warnings:
         print(f"  warning: {w.message}", file=sys.stderr)
 
+    # Write expanded config immediately so the user can inspect it while the run proceeds
+    out_dir = Path(config.output_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    expanded_path = out_dir / "expanded_config.yaml"
+    with _stage(f"Expanded config → {expanded_path}"):
+        expanded_path.write_text(_entries_to_yaml(entries), encoding="utf-8")
+
     # 2. Load genome
     with _stage(f"Loading genome  {config.genome.path}"):
         genome = load_genome(
@@ -139,12 +192,22 @@ def _cmd_run(args: argparse.Namespace) -> int:
     else:
         print(f"Genome index up-to-date: {index_dir}", file=sys.stderr)
 
-    # 4. Feasibility
+    # 4. Load index sites (only pools needed by this config)
+    from craftsv.placement.feasibility import _TPRT_TYPES
+    en_sites: list = []
+    needs_en = any(e.type in _TPRT_TYPES for e in entries)
+    if needs_en:
+        with _stage("Loading EN sites"):
+            en_sites = load_en_sites(index_dir)
+            print(f"  {len(en_sites):,} EN sites loaded ", end="", flush=True, file=sys.stderr)
+
+    # 5. Feasibility
     try:
         with _stage("Feasibility check"):
             feasibility = assess_feasibility(
                 entries, index_dir,
                 on_capacity_exceeded=config.on_capacity_exceeded,
+                en_sites=en_sites if needs_en else None,
             )
     except FeasibilityError as exc:
         print(f"Feasibility error: {exc}", file=sys.stderr)
@@ -152,10 +215,10 @@ def _cmd_run(args: argparse.Namespace) -> int:
     for w in feasibility.issues.warnings:
         print(f"  warning: {w.message}", file=sys.stderr)
 
-    # 5. Load mechanism definitions
+    # 6. Load mechanism definitions
     with _stage("Loading mechanism definitions"):
         registry   = OperationRegistry.build_default()
-        executor   = MechanismExecutor(registry)
+        executor   = MechanismExecutor(registry, element_db=config.element_db)
         mech_dir   = Path(__file__).parent / "mechanisms" / "definitions"
         mechanisms = {}
         for entry in entries:
@@ -164,8 +227,8 @@ def _cmd_run(args: argparse.Namespace) -> int:
                 if yaml_path.exists():
                     mechanisms[entry.type] = executor.load_mechanism(yaml_path)
 
-    # 6. Place SVs
-    with _stage(f"Placing {len(entries)} SVs"):
+    # 7. Place SVs
+    with _stage(f"Placing {len(entries)} SVs", multiline=True):
         result = place_svs(
             entries=entries,
             feasibility=feasibility,
@@ -175,6 +238,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
             index_dir=index_dir,
             rng=rng,
             min_sv_distance=config.min_sv_distance,
+            en_sites=en_sites if needs_en else None,
         )
     print(
         f"  placed: {result.n_placed}  failed: {result.n_failed}  "
@@ -183,16 +247,15 @@ def _cmd_run(args: argparse.Namespace) -> int:
     )
 
     # 7. Export
-    out_dir = Path(config.output_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
-
     json_path = out_dir / "craftsv_output.json"
     with _stage(f"JSON  → {json_path}"):
         write_json(result, json_path)
 
     vcf_path = out_dir / "truth.vcf"
     with _stage(f"VCF   → {vcf_path}"):
-        write_vcf(json_path, vcf_path, vcf_version=args.vcf_version)
+        contig_lengths = {c: genome.chromosome_length(c) for c in genome.chromosomes}
+        write_vcf(json_path, vcf_path, vcf_version=args.vcf_version,
+                  contig_lengths=contig_lengths)
 
     bed_base = out_dir / "truth"
     with _stage(f"BED   → {bed_base}.h1.bed  {bed_base}.h2.bed"):
@@ -215,18 +278,7 @@ def _cmd_expand(args: argparse.Namespace) -> int:
         print(f"Config error: {exc}", file=sys.stderr)
         return 1
 
-    output = {
-        "svs": [
-            {
-                "id":        e.id,
-                "type":      e.type.value,
-                "haplotype": e.haplotype,
-                **e.params,
-            }
-            for e in entries
-        ]
-    }
-    out_yaml = yaml.dump(output, sort_keys=False, allow_unicode=True)
+    out_yaml = _entries_to_yaml(entries)
 
     if args.output:
         Path(args.output).write_text(out_yaml, encoding="utf-8")
@@ -245,6 +297,7 @@ def _cmd_validate(args: argparse.Namespace) -> int:
     """Dry-run: load config, expand, check params, assess feasibility.
     Prints a structured report and exits. No SV placement performed.
     """
+    _configure_logging(args.verbosity)
     # 1. Load and validate config
     try:
         with _stage("Loading config"):
@@ -286,12 +339,22 @@ def _cmd_validate(args: argparse.Namespace) -> int:
     else:
         print(f"Genome index up-to-date: {index_dir}", file=sys.stderr)
 
-    # 4. Feasibility report
+    # 4. Load index sites
+    from craftsv.placement.feasibility import _TPRT_TYPES
+    en_sites: list = []
+    needs_en = any(e.type in _TPRT_TYPES for e in entries)
+    if needs_en:
+        with _stage("Loading EN sites"):
+            en_sites = load_en_sites(index_dir)
+            print(f"  {len(en_sites):,} EN sites loaded ", end="", flush=True, file=sys.stderr)
+
+    # 5. Feasibility report
     try:
         with _stage("Feasibility check"):
             feasibility = assess_feasibility(
                 entries, index_dir,
                 on_capacity_exceeded=config.on_capacity_exceeded,
+                en_sites=en_sites if needs_en else None,
             )
     except FeasibilityError as exc:
         print(f"\nFeasibility error: {exc}", file=sys.stderr)
@@ -445,6 +508,10 @@ def _build_parser() -> argparse.ArgumentParser:
         "--reindex", action="store_true",
         help="Force rebuild of the genome index even if already fresh.",
     )
+    p_run.add_argument(
+        "-v", dest="verbosity", action="count", default=0,
+        help="Increase verbosity (-v: per-mechanism breakdown, -vv: per-SV events).",
+    )
     p_run.set_defaults(func=_cmd_run)
 
     # expand
@@ -460,6 +527,10 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Dry-run: check config and feasibility without placing SVs.",
     )
     p_val.add_argument("config", help="Path to craftSV config YAML.")
+    p_val.add_argument(
+        "-v", dest="verbosity", action="count", default=0,
+        help="Increase verbosity (-v: per-mechanism breakdown, -vv: per-SV events).",
+    )
     p_val.set_defaults(func=_cmd_validate)
 
     # index

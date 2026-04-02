@@ -226,13 +226,78 @@ def replicate_with_errors(
 # ---------------------------------------------------------------------------
 
 def load_consensus(database: object, family: str, subfamily: str) -> ConsensusElement:
-    """Load a mobile element consensus sequence from the DFAM database.
+    """Load a mobile element consensus sequence from the element database.
 
-    Stub — full implementation requires the DFAM accessor built in Cycle 3.
+    Parameters
+    ----------
+    database:
+        Path (str or Path) to the element_db directory containing FASTA files
+        named by family (e.g. ``SINE_Alu.fa``, ``LINE_L1.fa``).
+    family:
+        Element family in DFAM slash notation, e.g. ``"SINE/Alu"``.
+        Slashes are converted to underscores to form the filename.
+    subfamily:
+        Specific subfamily name, e.g. ``"AluYa5"``.  Matched against the
+        first whitespace-delimited token of each FASTA header (``>token ...``).
+
+    Returns
+    -------
+    ConsensusElement
+        Dataclass with ``family``, ``subfamily``, and ``sequence`` fields.
+
+    Raises
+    ------
+    ValueError
+        If ``database`` is None, the family file is not found, or the
+        subfamily record is absent from the file.
     """
-    raise NotImplementedError(
-        f"load_consensus requires the DFAM database layer (Cycle 3). "
-        f"Database: {database!r}. Requested: {family}/{subfamily}"
+    if database is None:
+        raise ValueError(
+            f"load_consensus requires element_db to be set in the config. "
+            f"Requested: {family}/{subfamily}. "
+            f"Set element_db to craftsv/data/element_db/ to use the built-in database."
+        )
+
+    from pathlib import Path as _Path
+
+    db_dir      = _Path(database)
+    family_file = family.replace("/", "_") + ".fa"
+    fasta_path  = db_dir / family_file
+
+    if not fasta_path.exists():
+        raise ValueError(
+            f"No element database file for family '{family}' — "
+            f"expected {fasta_path}"
+        )
+
+    current_name:     str | None     = None
+    current_seq_parts: list[str]     = []
+
+    def _make(name: str, parts: list[str]) -> ConsensusElement:
+        return ConsensusElement(
+            family=family,
+            subfamily=name,
+            sequence="".join(parts).upper(),
+        )
+
+    with open(fasta_path, encoding="utf-8") as fh:
+        for line in fh:
+            line = line.rstrip()
+            if line.startswith(">"):
+                if current_name == subfamily:
+                    return _make(current_name, current_seq_parts)
+                current_name      = line[1:].split()[0]
+                current_seq_parts = []
+            else:
+                current_seq_parts.append(line)
+
+    # Check last record in file
+    if current_name == subfamily:
+        return _make(current_name, current_seq_parts)
+
+    raise ValueError(
+        f"Subfamily '{subfamily}' not found in {fasta_path}. "
+        f"Available: check the '>' headers in that file."
     )
 
 

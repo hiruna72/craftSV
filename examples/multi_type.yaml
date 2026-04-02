@@ -20,6 +20,8 @@ genome:
   build: GRCh38
   index_dir: /path/to/index_dir
 
+element_db: craftsv/data/element_db
+
 output_dir: ./output/multi_type
 
 seed: 1234

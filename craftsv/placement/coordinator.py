@@ -35,13 +35,16 @@ with the reason "candidates_exhausted".  Nothing is silently dropped.
 
 from __future__ import annotations
 
+import logging
 import random
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+_log = logging.getLogger(__name__)
+
 from craftsv.config.schema import ExplicitEntry, MechanismType
-from craftsv.genome.indexer import load_en_sites
+from craftsv.genome.indexer import EnSiteArray, load_en_sites
 from craftsv.genome.loader import FastaGenome
 from craftsv.mechanisms.executor import MechanismExecutor
 from craftsv.models.genomic import MotifSite
@@ -54,22 +57,67 @@ from craftsv.placement.interval_tree import IntervalReservation
 # Candidate selector
 # ---------------------------------------------------------------------------
 
-class RandomSelector:
-    """Shuffles candidates once and pops from the front.
+class _LazyShuffledRange:
+    """On-demand Fisher-Yates shuffle over range(n).
 
-    next() returns None when the list is exhausted — this signals the
-    coordinator to mark the SV as failed.
+    Each draw() returns one random index from the not-yet-drawn pool using
+    O(k) memory for k draws — not O(n).  Statistically equivalent to drawing
+    from a fully pre-shuffled list.
 
-    Replacing this class with a score-weighted implementation requires only
-    overriding __init__ and next(); the coordinator loop is unchanged.
+    Used by RandomSelector when the candidate pool is an EnSiteArray, so
+    that indices are shuffled lazily rather than materialising all 34M+ sites
+    upfront.
     """
 
-    def __init__(self, candidates: list, rng: random.Random) -> None:
-        self._pool = list(candidates)
-        rng.shuffle(self._pool)
-        self._idx = 0
+    def __init__(self, n: int, rng: random.Random) -> None:
+        self._n    = n
+        self._rng  = rng
+        self._seen: dict[int, int] = {}   # tracks virtual swaps
+        self._i    = 0
+
+    def draw(self) -> int | None:
+        if self._i >= self._n:
+            return None
+        # Pick a random position j in [i, n-1] and swap with position i.
+        j  = self._rng.randint(self._i, self._n - 1)
+        vi = self._seen.get(self._i, self._i)
+        vj = self._seen.get(j, j)
+        self._seen[j] = vi   # store the swap; position i is consumed
+        self._i += 1
+        return vj
+
+
+class RandomSelector:
+    """Draws candidates randomly without replacement.
+
+    For EnSiteArray inputs (large numpy-backed pools): uses lazy Fisher-Yates
+    via _LazyShuffledRange — only creates MotifSite objects for actually
+    selected indices, never the full pool.
+
+    For list inputs (tests and future non-array pools): shuffles the list
+    once upfront and pops sequentially.
+
+    next() returns None when the pool is exhausted, signalling the
+    coordinator to mark the SV as failed.
+    """
+
+    def __init__(self, candidates: Any, rng: random.Random) -> None:
+        if isinstance(candidates, EnSiteArray):
+            self._array    = candidates
+            self._shuffler = _LazyShuffledRange(len(candidates), rng)
+            self._lazy     = True
+        else:
+            self._pool: list = list(candidates)
+            rng.shuffle(self._pool)
+            self._idx  = 0
+            self._lazy = False
 
     def next(self) -> Any | None:
+        if self._lazy:
+            idx = self._shuffler.draw()
+            if idx is None:
+                return None
+            return self._array[idx]
         if self._idx >= len(self._pool):
             return None
         site = self._pool[self._idx]
@@ -130,6 +178,8 @@ def place_svs(
     index_dir:        str | Path,
     rng:              random.Random,
     min_sv_distance:  int = 10_000,
+    *,
+    en_sites:         list | None = None,
 ) -> PlacementResult:
     """Run the scarcity-weighted placement walk.
 
@@ -153,6 +203,9 @@ def place_svs(
     min_sv_distance:
         Minimum base-pair gap enforced between any two SVs on the same
         haplotype. Default 10 000 bp.
+    en_sites:
+        Pre-loaded EN sites list (optional).  If provided, the index TSV is
+        not re-read.  If None, sites are loaded from disk.
 
     Returns
     -------
@@ -163,12 +216,13 @@ def place_svs(
     reserved  = IntervalReservation()
 
     # Build one candidate selector per site pool.
-    selectors = _build_selectors(entries, feasibility, index_dir, rng)
+    selectors = _build_selectors(entries, feasibility, index_dir, rng, en_sites=en_sites)
 
     # Sort entries by descending scarcity weight.
     queue = _build_queue(entries, feasibility, rng)
 
-    for entry in queue:
+    total = len(queue)
+    for i, entry in enumerate(queue, 1):
         selector = selectors.get(_pool_key(entry.type))
         if selector is None:
             result.failed.append(FailedPlacement(
@@ -176,6 +230,10 @@ def place_svs(
                 reason="no_index_for_mechanism",
                 candidates_tried=0,
             ))
+            _log.debug(
+                "  [%*d/%d] %-32s  FAILED  no_index_for_mechanism  (tried: 0)",
+                len(str(total)), i, total, entry.id,
+            )
             continue
 
         _place_one(
@@ -188,9 +246,42 @@ def place_svs(
             rng=rng,
             min_sv_distance=min_sv_distance,
             result=result,
+            queue_pos=i,
+            queue_total=total,
         )
 
+    # INFO: per-mechanism breakdown
+    if _log.isEnabledFor(logging.INFO):
+        _log_placement_breakdown(result)
+
     return result
+
+
+# ---------------------------------------------------------------------------
+# Internal: logging helpers
+# ---------------------------------------------------------------------------
+
+def _sv_location(resolved: ResolvedSV) -> str:
+    """One-line location string for a placed SV."""
+    if isinstance(resolved, ResolvedTranslocation):
+        a, b = resolved.breakpoint_a, resolved.breakpoint_b
+        return f"{a.chrom}:{a.position}↔{b.chrom}:{b.position}"
+    return f"{resolved.chrom}:{resolved.position}"  # type: ignore[attr-defined]
+
+
+def _log_placement_breakdown(result: PlacementResult) -> None:
+    placed_by_type: dict[str, int] = {}
+    total_by_type:  dict[str, int] = {}
+    for r in result.placed:
+        k = r.entry.type.value
+        placed_by_type[k] = placed_by_type.get(k, 0) + 1
+        total_by_type[k]  = total_by_type.get(k, 0) + 1
+    for f in result.failed:
+        k = f.entry.type.value
+        total_by_type[k]  = total_by_type.get(k, 0) + 1
+    for mtype, tot in sorted(total_by_type.items()):
+        placed = placed_by_type.get(mtype, 0)
+        _log.info("  %-32s  %d/%d placed", mtype, placed, tot)
 
 
 # ---------------------------------------------------------------------------
@@ -232,16 +323,26 @@ def _build_selectors(
     feasibility: FeasibilityReport,
     index_dir:   Path,
     rng:         random.Random,
+    *,
+    en_sites:    list | None = None,
 ) -> dict[str, RandomSelector]:
-    """Build one RandomSelector per distinct site pool used by entries."""
+    """Build one RandomSelector per distinct site pool used by entries.
+
+    *en_sites* — if provided, used directly for the TPRT pool instead of
+    reading the index from disk.  Pass additional keyword arguments for
+    future pools (element_pairs, repeat_loci) in later cycles.
+    """
     pools_needed = {_pool_key(e.type) for e in entries}
     selectors: dict[str, RandomSelector] = {}
 
     if "tprt_pool" in pools_needed:
-        try:
-            sites = load_en_sites(index_dir)
-        except FileNotFoundError:
-            sites = []
+        if en_sites is not None:
+            sites = en_sites
+        else:
+            try:
+                sites = load_en_sites(index_dir)
+            except FileNotFoundError:
+                sites = []
         selectors["tprt_pool"] = RandomSelector(sites, rng)
 
     # Future pools (element_pairs, repeat_loci) added here.
@@ -270,7 +371,10 @@ def _place_one(
     rng:             random.Random,
     min_sv_distance: int,
     result:          PlacementResult,
+    queue_pos:       int = 0,
+    queue_total:     int = 0,
 ) -> None:
+    _w = len(str(queue_total))   # width for zero-padded position counter
     tried = 0
 
     while True:
@@ -281,6 +385,10 @@ def _place_one(
                 reason="candidates_exhausted",
                 candidates_tried=tried,
             ))
+            _log.debug(
+                "  [%*d/%d] %-32s  FAILED  candidates_exhausted  (tried: %d)",
+                _w, queue_pos, queue_total, entry.id, tried,
+            )
             return
 
         tried += 1
@@ -290,6 +398,16 @@ def _place_one(
             start = max(0, candidate.position - min_sv_distance)
             end   = candidate.position + min_sv_distance
             if reserved.overlaps(candidate.chrom, entry.haplotype, start, end):
+                if _log.isEnabledFor(logging.DEBUG):
+                    blockers = reserved.conflicts(
+                        candidate.chrom, entry.haplotype, start, end
+                    )
+                    _log.debug(
+                        "  [%*d/%d] %-32s  skip  %s:%d  blocked_by: %s",
+                        _w, queue_pos, queue_total, entry.id,
+                        candidate.chrom, candidate.position,
+                        ",".join(blockers) if blockers else "unknown",
+                    )
                 continue
         else:
             # Future: element pair (two-locus) or repeat locus.
@@ -308,11 +426,16 @@ def _place_one(
                 candidate=candidate,
             )
         except Exception as exc:
+            reason = f"execution_error: {exc}"
             result.failed.append(FailedPlacement(
                 entry=entry,
-                reason=f"execution_error: {exc}",
+                reason=reason,
                 candidates_tried=tried,
             ))
+            _log.debug(
+                "  [%*d/%d] %-32s  FAILED  %s  (tried: %d)",
+                _w, queue_pos, queue_total, entry.id, reason, tried,
+            )
             return
 
         # Commit the reservation.
@@ -344,4 +467,9 @@ def _place_one(
             resolved=resolved,
             candidates_tried=tried,
         ))
+        _log.debug(
+            "  [%*d/%d] %-32s  %-24s  hap=%d  placed  (tried: %d)",
+            _w, queue_pos, queue_total, entry.id,
+            _sv_location(resolved), entry.haplotype, tried,
+        )
         return

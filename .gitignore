@@ -26,3 +26,4 @@ docs/claude
 docs/basic
 # __pycache__ folders
 __pycache__/
+tests/realdata_test

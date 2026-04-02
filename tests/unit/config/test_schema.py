@@ -37,10 +37,14 @@ def _genome_cfg(tmp_path: Path) -> dict:
     return {"path": str(fa), "build": "unknown", "index_dir": str(tmp_path / "idx")}
 
 
+_ELEMENT_DB = Path(__file__).parent.parent.parent.parent / "craftsv" / "data" / "element_db"
+
+
 def _minimal_cfg(tmp_path: Path, svs: list) -> dict:
     return {
         "genome": _genome_cfg(tmp_path),
         "output_dir": str(tmp_path / "out"),
+        "element_db": str(_ELEMENT_DB),
         "svs": svs,
     }
 
@@ -226,4 +230,22 @@ class TestCraftSVConfig:
         d = _minimal_cfg(tmp_path, [{"type": "retrotransposition_alu", "count": 1}])
         d["on_capacity_exceeded"] = "explode"
         with pytest.raises(ValidationError):
+            CraftSVConfig(**d)
+
+    def test_tprt_without_element_db_raises(self, tmp_path):
+        d = _minimal_cfg(tmp_path, [{"type": "retrotransposition_alu", "count": 1}])
+        d.pop("element_db")
+        with pytest.raises(ValidationError, match="element_db is required"):
+            CraftSVConfig(**d)
+
+    def test_non_tprt_without_element_db_is_ok(self, tmp_path):
+        d = _minimal_cfg(tmp_path, [{"type": "nahr_deletion", "count": 1}])
+        d.pop("element_db")
+        cfg = CraftSVConfig(**d)
+        assert cfg.element_db is None
+
+    def test_element_db_nonexistent_path_raises(self, tmp_path):
+        d = _minimal_cfg(tmp_path, [{"type": "retrotransposition_alu", "count": 1}])
+        d["element_db"] = str(tmp_path / "no_such_dir")
+        with pytest.raises(ValidationError, match="element_db path does not exist"):
             CraftSVConfig(**d)

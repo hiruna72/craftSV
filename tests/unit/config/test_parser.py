@@ -35,6 +35,9 @@ def _write_config(tmp_path: Path, content: str) -> Path:
     return p
 
 
+_ELEMENT_DB = Path(__file__).parent.parent.parent.parent / "craftsv" / "data" / "element_db"
+
+
 def _minimal_yaml(tmp_path: Path, svs_block: str = "") -> Path:
     fa  = tmp_path / "g.fa"; fa.touch()
     idx = tmp_path / "idx"
@@ -48,6 +51,7 @@ genome:
   path: {fa}
   build: unknown
   index_dir: {idx}
+element_db: {_ELEMENT_DB}
 output_dir: {tmp_path}/out
 seed: 7
 on_capacity_exceeded: reduce
