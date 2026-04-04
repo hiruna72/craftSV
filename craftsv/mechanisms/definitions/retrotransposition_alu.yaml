@@ -1,16 +1,35 @@
 mechanism: retrotransposition_alu
-version: "1.0"
+version: "1.1"
 description: >
   L1-mediated target-primed reverse transcription of an Alu element.
   Alu elements are non-autonomous SINEs that rely on the L1 enzymatic
-  machinery for retrotransposition. The process involves bottom-strand
-  nicking at the L1 EN consensus site, reverse transcription of the
-  Alu RNA, and gap fill producing a target site duplication.
+  machinery for retrotransposition. The process involves nicking at an
+  L1 EN consensus site, reverse transcription of the Alu RNA, and gap
+  fill producing a target site duplication.
+
+  EN site orientation determines insertion orientation:
+    Minus-strand site (TTAAAA on the reference/plus strand): the bottom
+    strand is nicked. RT synthesises the Alu cDNA and the element is
+    inserted in the SENSE orientation. TSD is downstream of the EN site.
+    Novel inserted sequence: TSD + element + poly-A (left-aligned at the
+    EN site; the reference already carries the right TSD copy downstream).
+
+    Plus-strand site (TTTTAA on the reference/plus strand): the top
+    strand is nicked. The element is inserted in the ANTISENSE orientation,
+    appearing as RC(element + poly-A) reading left to right on the plus
+    strand. TSD is upstream of the EN site.
+    Novel inserted sequence: RC(element + poly-A) + TSD (right-aligned at
+    the EN site; the reference already carries the left TSD copy upstream).
+
+  In both cases the VCF POS is the EN site position (0-based position +1),
+  and the novel inserted sequence contains exactly one copy of the TSD.
 
 references:
   - "Dewannieux et al. 2003. LINE-mediated retrotransposition of marked Alu sequences. Nature Genetics."
   - "Jurka 1997. Sequence patterns indicate an enzymatic involvement in integration of mammalian retroposons."
   - "Mills et al. 2007. Which transposable elements are active in the human genome?"
+  - "Bennett et al. 2008. Active Alu retrotransposons in the human genome. Genome Research."
+  - "Cordaux & Batzer 2009. The impact of retrotransposons on human genome evolution. Nature Reviews Genetics."
 
 parameters:
   subfamily:
@@ -23,10 +42,13 @@ parameters:
     mean: 25
     sd: 8
     min: 10
-    max: 80
+    max: 60
     description: >
-      Poly-A tail length. Alu elements carry a genomically encoded A-tail
-      that is often extended post-transcriptionally.
+      Full poly-A tail length added after the element body. The consensus
+      sequences in element_db are stored without their trailing A-runs
+      (trimmed from DFAM source), so this distribution represents the entire
+      3' poly-A tail. Empirical range for de novo Alu insertions: ~10-50 bp
+      (Bennett et al. 2008; Cordaux & Batzer 2009).
   tsd_length:
     type: distribution
     family: uniform
@@ -34,7 +56,8 @@ parameters:
     max: 20
     description: >
       Target site duplication length, determined by the distance between
-      the EN nick on the bottom strand and the top-strand nick during TPRT.
+      the two EN nicks. For minus-strand sites the TSD lies downstream of
+      the EN site; for plus-strand sites it lies upstream.
 
 source_element:
   operation: load_consensus
@@ -47,11 +70,51 @@ steps:
     operation: scan_motif
     motif: "TTTTAA"
     allow_degeneracy: 2
-    strand: minus
+    strand: both
     score_by: match_quality
     description: >
-      L1 endonuclease preferentially nicks at TTTTAA and degenerate
-      variants on the bottom (minus) strand.
+      L1 endonuclease nicks at TTTTAA and degenerate variants on both
+      strands. The placement coordinator pre-selects a candidate from the
+      genome index and pre-populates this step — it is a pass-through.
+
+  - name: nick_offset
+    operation: conditional
+    condition:
+      equals:
+        - ${target_site.strand}
+        - "-"
+    if_true:
+      operation: identity
+      input: 2
+    if_false:
+      operation: identity
+      input: 4
+    description: >
+      Base offset from the motif start to the EN nick position.
+      TTAAAA (minus-strand site): nick at TT|AAAA → offset 2.
+      TTTTAA (plus-strand site):  nick at TTTT|AA → offset 4.
+      Defined once and referenced by both nick_position and tsd_sequence.
+
+  - name: nick_position
+    operation: add_int
+    value: ${target_site.position}
+    addend: ${nick_offset}
+    description: >
+      0-based genomic position of the EN nick (motif start + nick_offset).
+      Used as the insertion position in the output.
+
+  - name: ref_base_at_nick
+    operation: extract_at_site
+    site: ${target_site}
+    length: 1
+    direction: downstream
+    nick_offset: ${nick_offset}
+    description: >
+      The single reference base at the EN nick position (1 bp downstream of nick).
+      Used as the VCF REF anchor for both sense and antisense insertions.
+      For sense: this equals tsd_sequence[0] (nick is at TSD start).
+      For antisense: the TSD is upstream so tsd_sequence[0] is NOT the nick base —
+      this field provides the correct REF independently of TSD direction.
 
   - name: tsd_length
     operation: sample_integer
@@ -59,13 +122,31 @@ steps:
     description: Sample the TSD length from the empirical distribution.
 
   - name: tsd_sequence
-    operation: extract_at_site
-    site: ${target_site}
-    length: ${tsd_length}
-    direction: downstream
+    operation: conditional
+    condition:
+      equals:
+        - ${target_site.strand}
+        - "-"
+    if_true:
+      operation: extract_at_site
+      site: ${target_site}
+      length: ${tsd_length}
+      direction: downstream
+      nick_offset: ${nick_offset}
+    if_false:
+      operation: extract_at_site
+      site: ${target_site}
+      length: ${tsd_length}
+      direction: upstream
+      nick_offset: ${nick_offset}
     description: >
-      Extract the genomic sequence at the target site that will be
-      duplicated during gap fill.
+      Extract the TSD from the reference at the EN nick position.
+      The EN nick is within the 6-bp motif, not at its start:
+        Minus-strand site (TTAAAA on plus strand): nick at TT|AAAA
+          → TSD extracted downstream (AAAA...).
+        Plus-strand site (TTTTAA on plus strand): nick at TTTT|AA
+          → TSD extracted upstream (...TTTT).
+      nick_offset is shared with nick_position — hardcoded in one place only.
 
   - name: poly_a_tail
     operation: repeat_base
@@ -74,22 +155,64 @@ steps:
       sample_from: ${parameters.poly_a_length}
     description: Generate the poly-A tail appended to the 3' end of the element.
 
-  - name: inserted_sequence
+  - name: element_plus_polya
     operation: concatenate
     sequences:
-      - ${tsd_sequence}
       - ${source_element.sequence}
       - ${poly_a_tail}
-      - ${tsd_sequence}
     description: >
-      Assemble the complete insertion: 5'TSD + element + poly-A + 3'TSD.
-      The TSD is present at both ends because staggered nicks are filled
-      during repair.
+      Intermediate: element body with poly-A tail. Used as-is for sense
+      insertions; reverse-complemented for antisense insertions.
+
+  - name: rc_element_plus_polya
+    operation: reverse_complement
+    sequence: ${element_plus_polya}
+    description: >
+      Antisense form: RC(element body + poly-A). Reading the plus strand
+      left to right this appears as poly-T followed by RC of the Alu body.
+
+  - name: inserted_sequence
+    operation: conditional
+    condition:
+      equals:
+        - ${target_site.strand}
+        - "-"
+    if_true:
+      operation: concatenate
+      sequences:
+        - ${tsd_sequence}
+        - ${element_plus_polya}
+    if_false:
+      operation: concatenate
+      sequences:
+        - ${rc_element_plus_polya}
+        - ${tsd_sequence}
+    description: >
+      Assemble the novel inserted sequence (one TSD copy — the reference
+      carries the other at the EN site).
+      Sense (minus-strand site):    TSD + element + poly-A
+      Antisense (plus-strand site): RC(element + poly-A) + TSD
+
+  - name: orientation
+    operation: conditional
+    condition:
+      equals:
+        - ${target_site.strand}
+        - "-"
+    if_true:
+      operation: identity
+      input: "sense"
+    if_false:
+      operation: identity
+      input: "antisense"
+    description: >
+      Record insertion orientation for the VCF writer (sense vs antisense
+      determines REF anchor and how POS relates to the TSD).
 
 output:
   type: insertion
   chrom: ${target_site.chrom}
-  position: ${target_site.position}
+  position: ${nick_position}
   sequence: ${inserted_sequence}
   metadata:
     mechanism: retrotransposition
@@ -100,3 +223,6 @@ output:
     poly_a_length: ${poly_a_tail.length}
     truncation: false
     en_site_quality: ${target_site.score}
+    en_site_strand: ${target_site.strand}
+    orientation: ${orientation}
+    ref_base_at_nick: ${ref_base_at_nick}

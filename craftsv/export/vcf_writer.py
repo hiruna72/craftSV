@@ -198,12 +198,16 @@ def _single_locus_line(rec: dict, vcf_version: str) -> str:
         svlen = len(seq)
         end   = vcf_pos
         if seq:
-            # Use tsd_sequence[0] as the REF anchor — the TSD is extracted
-            # from the reference at the EN site, so its first base is the
-            # actual reference base at this position.
-            tsd_seq = meta.get("tsd_sequence") or ""
-            ref     = tsd_seq[0] if tsd_seq else "N"
-            alt     = ref + seq
+            # Use ref_base_at_nick as the VCF REF anchor.
+            # For sense insertions tsd_sequence[0] equals the nick base, but
+            # for antisense the TSD is upstream so tsd_sequence[0] is wrong.
+            # ref_base_at_nick is always the 1-bp reference base at the nick.
+            ref_base = meta.get("ref_base_at_nick")
+            if not ref_base:
+                tsd_seq  = meta.get("tsd_sequence") or ""
+                ref_base = tsd_seq[0] if tsd_seq else "N"
+            ref = ref_base
+            alt = ref + seq
         else:
             # No sequence stored — fall back to symbolic allele.
             alt = _insertion_alt(mtype, vcf_version)

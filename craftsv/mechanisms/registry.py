@@ -54,6 +54,7 @@ class OperationRegistry:
         handled directly by the MechanismExecutor, not a registry operation.
         """
         from craftsv.mechanisms.primitives.construction import (
+            add_int,
             define_deletion,
             identity,
             insert_at_locus,
@@ -96,6 +97,7 @@ class OperationRegistry:
         reg.register("sample_float",          sample_float)
 
         # Construction operations
+        reg.register("add_int",               add_int)
         reg.register("define_deletion",       define_deletion)
         reg.register("identity",              identity)
         reg.register("insert_at_locus",       insert_at_locus)

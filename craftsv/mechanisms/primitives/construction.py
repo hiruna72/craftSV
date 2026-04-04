@@ -55,3 +55,12 @@ def identity(input: object) -> object:
     element retained, no truncation applied).
     """
     return input
+
+
+def add_int(value: int, addend: int) -> int:
+    """Return value + addend (integer arithmetic).
+
+    Used in mechanism YAML to shift a genomic position by a fixed offset,
+    e.g. computing the EN nick position from the motif start position.
+    """
+    return int(value) + int(addend)

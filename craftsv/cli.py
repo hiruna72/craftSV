@@ -413,7 +413,7 @@ def _cmd_index(args: argparse.Namespace) -> int:
         return 0
 
     with _stage(f"Building genome index → {index_dir}"):
-        build_index(genome, index_dir, en_max_degeneracy=args.max_degeneracy)
+        build_index(genome, index_dir, en_max_degeneracy=args.max_degeneracy, force=True)
 
     # Print a brief summary of what was indexed
     from craftsv.genome.indexer import load_en_sites

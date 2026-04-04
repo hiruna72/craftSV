@@ -252,13 +252,28 @@ class MechanismExecutor:
         genome:  object,
         rng:     random.Random,
     ) -> Any:
-        """Evaluate a probabilistic branch and execute the chosen sub-operation."""
-        from craftsv.mechanisms.primitives.stochastic import conditional
+        """Evaluate a branch condition and execute the chosen sub-operation.
 
-        probability = self._resolve_node(
-            step["condition"]["probability"], context, rng
-        )
-        branch_key = "if_true" if conditional(probability, rng) else "if_false"
+        Supported condition types:
+          probability: <float>   — stochastic branch (P(true) = float)
+          equals: [a, b]         — deterministic equality check (true iff a == b)
+        """
+        condition = step["condition"]
+
+        if "probability" in condition:
+            from craftsv.mechanisms.primitives.stochastic import conditional
+            probability = self._resolve_node(condition["probability"], context, rng)
+            branch_true = conditional(probability, rng)
+        elif "equals" in condition:
+            a, b = [self._resolve_node(v, context, rng) for v in condition["equals"]]
+            branch_true = (a == b)
+        else:
+            raise ValueError(
+                f"Step {step['name']!r}: unknown condition type in {condition!r}. "
+                "Expected 'probability' or 'equals'."
+            )
+
+        branch_key = "if_true" if branch_true else "if_false"
         branch     = step[branch_key]
 
         # Execute the branch as an anonymous sub-step.

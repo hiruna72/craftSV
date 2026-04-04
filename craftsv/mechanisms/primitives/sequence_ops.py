@@ -302,10 +302,11 @@ def load_consensus(database: object, family: str, subfamily: str) -> ConsensusEl
 
 
 def extract_at_site(
-    genome:    object,
-    site:      object,
-    length:    int,
-    direction: str = "downstream",
+    genome:      object,
+    site:        object,
+    length:      int,
+    direction:   str = "downstream",
+    nick_offset: int = 0,
 ) -> str:
     """Extract a genomic sequence window at a candidate site.
 
@@ -319,18 +320,25 @@ def extract_at_site(
     length:
         Number of bases to extract.
     direction:
-        ``"downstream"`` → [position, position+length)
-        ``"upstream"``   → [position-length, position)
+        ``"downstream"`` → [anchor, anchor+length)
+        ``"upstream"``   → [anchor-length, anchor)
+    nick_offset:
+        Shift the anchor by this many bases into the motif before
+        computing the window.  Used to align TSD extraction to the
+        EN nick position rather than the motif start.
+        E.g. for TTAAAA (minus-strand site) the nick is at TT|AAAA
+        so nick_offset=2; for TTTTAA (plus-strand site) the nick is
+        at TTTT|AA so nick_offset=4.
 
     Returns uppercase sequence; delegates bounds checking to FastaGenome.fetch.
     """
-    chrom    = site.chrom
-    position = site.position
+    chrom  = site.chrom
+    anchor = site.position + nick_offset
 
     if direction == "downstream":
-        start, end = position, position + length
+        start, end = anchor, anchor + length
     elif direction == "upstream":
-        start, end = position - length, position
+        start, end = anchor - length, anchor
     else:
         raise ValueError(
             f"direction must be 'downstream' or 'upstream', got {direction!r}"
