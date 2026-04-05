@@ -58,6 +58,7 @@ class OperationRegistry:
             define_deletion,
             identity,
             insert_at_locus,
+            scale_int,
             select_crossover,
         )
         from craftsv.mechanisms.primitives.genome_scanning import (
@@ -100,6 +101,7 @@ class OperationRegistry:
         reg.register("add_int",               add_int)
         reg.register("define_deletion",       define_deletion)
         reg.register("identity",              identity)
+        reg.register("scale_int",             scale_int)
         reg.register("insert_at_locus",       insert_at_locus)
         reg.register("select_crossover",      select_crossover)
 

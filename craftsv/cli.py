@@ -431,7 +431,7 @@ def _cmd_index(args: argparse.Namespace) -> int:
 # Status table: mechanism type → (status_label, required_user_params)
 _MECHANISM_STATUS: dict[str, tuple[str, list[str]]] = {
     "retrotransposition_alu":  ("live",  ["subfamily"]),
-    "retrotransposition_l1":   ("stub",  ["subfamily"]),
+    "retrotransposition_l1":   ("live",  ["subfamily"]),
     "retrotransposition_sva":  ("stub",  []),
     "nahr_deletion":           ("stub",  []),
     "nahr_inversion":          ("stub",  []),

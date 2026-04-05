@@ -128,7 +128,7 @@ craftsv list-mechanisms
 | Mechanism | Status | Required params |
 |-----------|--------|-----------------|
 | `retrotransposition_alu` | **live** | `subfamily` |
-| `retrotransposition_l1` | stub (Cycle 8) | `subfamily` |
+| `retrotransposition_l1` | **live** | `subfamily` |
 | `retrotransposition_sva` | stub (Cycle 9) | — |
 | `nahr_deletion` | stub (Cycle 10) | — |
 | `nahr_inversion` | stub (Cycle 10) | — |
@@ -138,13 +138,19 @@ craftsv list-mechanisms
 
 Alu subfamilies available: `AluYa5`, `AluYb8`, `AluY`, `AluSx`, `AluJb`
 
-The Alu mechanism models both strand orientations:
+L1 subfamilies available: `L1HS`, `L1PA2`, `L1PA3`, `L1PA4`, `L1PA8`
+
+Both mechanisms model both strand orientations:
 - **Sense** (EN nick on minus strand, TTAAAA motif): `TSD + element + poly-A`
 - **Antisense** (EN nick on plus strand, TTTTAA motif): `RC(element + poly-A) + TSD`
 
 Insertion position, TSD direction, and VCF REF anchor all follow from the nick position within the EN motif.
 
-**Element database format:** one FASTA file per element family (e.g. `SINE_Alu.fa`), with headers `>SubfamilyName Family Accession`. The first whitespace-delimited token is matched. craftSV ships `craftsv/data/element_db/` with built-in Alu consensus sequences sourced from DFAM. To use a custom database (e.g. extracted from a full DFAM download via FamDB), point `element_db:` at a directory with the same naming convention.
+The L1 mechanism additionally models **5' truncation**: ~85% of L1 insertions are 5'-truncated due to incomplete reverse transcription. When truncated, a random fraction of the element is retained from the 3' end (`Uniform[0.01, 0.99]`). The `truncation`, `truncated_length`, and `full_length` metadata fields capture this per-insertion.
+
+**L1 sequence database note:** The built-in `LINE_L1.fa` ships with the full ~6 kb L1HS consensus (RepBase). For L1PA2–L1PA8, only the ~900 bp 3'-end fragment is available in freely redistributable databases (DFAM). This is a database availability limitation — craftSV itself imposes no length restriction. Users with institutional access to RepBase or L1Base2 can replace the relevant entries in `element_db/LINE_L1.fa` with full-length sequences to improve simulation fidelity.
+
+**Element database format:** one FASTA file per element family (e.g. `SINE_Alu.fa`), with headers `>SubfamilyName Family Accession`. The first whitespace-delimited token is matched. craftSV ships `craftsv/data/element_db/` with built-in consensus sequences sourced from DFAM and RepBase. To use a custom database (e.g. extracted from a full DFAM download via FamDB), point `element_db:` at a directory with the same naming convention.
 
 ## CLI reference
 

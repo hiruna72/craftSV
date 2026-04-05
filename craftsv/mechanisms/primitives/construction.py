@@ -64,3 +64,13 @@ def add_int(value: int, addend: int) -> int:
     e.g. computing the EN nick position from the motif start position.
     """
     return int(value) + int(addend)
+
+
+def scale_int(value: int, factor: float) -> int:
+    """Return max(1, int(value * factor)).
+
+    Used in mechanism YAML to compute a retained element length from a
+    full-length sequence and a sampled retention fraction.  The floor of 1
+    ensures at least one base is retained even for very small factors.
+    """
+    return max(1, int(int(value) * float(factor)))
