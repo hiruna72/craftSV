@@ -1,26 +1,28 @@
 """
 VISOR BED export — derived from craftsv_output.json.
 
-Writes placed SVs only in VISOR BED format for direct use with the VISOR
-genome modifier (bypassing insilicoSV).
+Writes placed SVs only in VISOR BED format for direct use with VISOR HACK
+(bypassing insilicoSV).
 
 VISOR BED format
 ----------------
-Tab-separated, no header.  Columns:
+Tab-separated, no header.  Six columns:
 
-  CHROM  START  END  TYPE  INFO
+  CHROM  START  END  TYPE  INFO  NTI_LEN
 
 Coordinates are 1-based, fully-closed (VISOR convention).
 
+Column 6 (NTI_LEN) is the length of random non-template sequence to insert
+at the start breakpoint.  craftSV always writes 0 (no NTI added).
+
 TYPE and INFO by SV class
 -------------------------
-  Insertion  →  TYPE=INS   INFO=<inserted sequence>
-  Deletion   →  TYPE=DEL   INFO=None
-  Inversion  →  TYPE=INV   INFO=None
-  Duplication→  TYPE=DUP   INFO=<copy number>  (always 1 extra copy here)
+  Insertion    →  TYPE=insertion          INFO=<inserted sequence>
+  Deletion     →  TYPE=deletion           INFO=None
+  Inversion    →  TYPE=inversion          INFO=None
+  Duplication  →  TYPE=tandem duplication INFO=<copy number>  (always 2 here)
 
-Translocations are not currently supported in VISOR BED and are skipped
-with a comment line so the user knows they were omitted.
+Translocations are not currently supported in VISOR BED and are skipped.
 
 One file per haplotype
 ----------------------
@@ -106,28 +108,28 @@ def _insertion_line(rec: dict) -> str:
     # VISOR BED is 1-based closed; insertion point: pos+1 (same position, just 1-based)
     pos_1    = rec["position"] + 1
     sequence = rec.get("sequence") or ""
-    return f"{chrom}\t{pos_1}\t{pos_1}\tINS\t{sequence}"
+    return f"{chrom}\t{pos_1}\t{pos_1}\tinsertion\t{sequence}\t0"
 
 
 def _deletion_line(rec: dict) -> str:
     chrom  = rec["chrom"]
     start  = rec["position"] + 1               # 0-based → 1-based
     end    = rec["position"] + rec["length"]   # half-open end → closed end
-    return f"{chrom}\t{start}\t{end}\tDEL\tNone"
+    return f"{chrom}\t{start}\t{end}\tdeletion\tNone\t0"
 
 
 def _inversion_line(rec: dict) -> str:
     chrom  = rec["chrom"]
     start  = rec["position"] + 1
     end    = rec["position"] + rec["length"]
-    return f"{chrom}\t{start}\t{end}\tINV\tNone"
+    return f"{chrom}\t{start}\t{end}\tinversion\tNone\t0"
 
 
 def _duplication_line(rec: dict) -> str:
     chrom  = rec["chrom"]
     start  = rec["position"] + 1
     end    = rec["position"] + rec["length"]
-    return f"{chrom}\t{start}\t{end}\tDUP\t2"   # original + 1 copy
+    return f"{chrom}\t{start}\t{end}\ttandem duplication\t2\t0"
 
 
 # ---------------------------------------------------------------------------

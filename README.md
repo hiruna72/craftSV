@@ -109,8 +109,8 @@ The genome index and EN sites cache are built once and reused on all subsequent 
 |------|-------------|
 | `craftsv_output.json` | Source of truth. All requested SVs — placed and failed — with full sequence, metadata, and failure reasons. |
 | `truth.vcf` | Placed SVs in VCF 4.2 format. Full inserted sequences in ALT field. Phased genotypes (`1\|0` haplotype 1, `0\|1` haplotype 2). Compatible with `bcftools sort` / `tabix`. |
-| `truth.h1.bed` | Placed SVs on haplotype 1 in VISOR BED format (1-based closed). |
-| `truth.h2.bed` | Placed SVs on haplotype 2 in VISOR BED format (1-based closed). |
+| `truth.h1.bed` | Placed SVs on haplotype 1 in VISOR HACK BED format (6 columns, 1-based closed). |
+| `truth.h2.bed` | Placed SVs on haplotype 2 in VISOR HACK BED format (6 columns, 1-based closed). |
 
 All formats are derived from the JSON. You can regenerate VCF or BED independently:
 
@@ -138,20 +138,28 @@ craftsv list-mechanisms
 
 Alu subfamilies available: `AluYa5`, `AluYb8`, `AluY`, `AluSx`, `AluJb`
 
+The Alu mechanism models both strand orientations:
+- **Sense** (EN nick on minus strand, TTAAAA motif): `TSD + element + poly-A`
+- **Antisense** (EN nick on plus strand, TTTTAA motif): `RC(element + poly-A) + TSD`
+
+Insertion position, TSD direction, and VCF REF anchor all follow from the nick position within the EN motif.
+
 **Element database format:** one FASTA file per element family (e.g. `SINE_Alu.fa`), with headers `>SubfamilyName Family Accession`. The first whitespace-delimited token is matched. craftSV ships `craftsv/data/element_db/` with built-in Alu consensus sequences sourced from DFAM. To use a custom database (e.g. extracted from a full DFAM download via FamDB), point `element_db:` at a directory with the same naming convention.
 
 ## CLI reference
 
 ```
 craftsv --version
-craftsv run         <config.yaml> [--vcf-version 4.2|4.3] [--reindex]
-craftsv validate    <config.yaml>
+craftsv run         <config.yaml> [--vcf-version 4.2|4.3] [--reindex] [-v|-vv]
+craftsv validate    <config.yaml> [-v|-vv]
 craftsv index       <fasta> --index-dir <dir> [--max-degeneracy N] [--force]
 craftsv expand      <config.yaml> [-o output.yaml]
 craftsv list-mechanisms
 craftsv generate-vcf  -i craftsv_output.json -o truth.vcf [--vcf-version 4.2|4.3]
 craftsv generate-bed  -i craftsv_output.json -o truth
 ```
+
+**`-v` / `-vv`** controls log verbosity: `-v` shows per-SV placement progress; `-vv` adds debug detail including skip reasons when a candidate site is blocked.
 
 **`craftsv index`** is useful on HPC clusters where the reference genome is shared: build the index once, point all config files at the same `index_dir`.
 

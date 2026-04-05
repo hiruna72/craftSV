@@ -316,12 +316,12 @@ class TestBedOutput:
         h2_lines = [l for l in h2.read_text().splitlines() if l.strip()]
         assert len(h2_lines) == n_h2
 
-    def test_bed_line_has_five_columns(self, tmp_path):
+    def test_bed_line_has_six_columns(self, tmp_path):
         _, json_path, _, h1, _ = _run_pipeline(tmp_path, count=2)
         records = load_json(json_path)
         if any(r["status"] == "placed" and r["haplotype"] == 1 for r in records):
             first = [l for l in h1.read_text().splitlines() if l.strip()][0]
-            assert len(first.split("\t")) == 5
+            assert len(first.split("\t")) == 6
 
     def test_bed_ins_type_column(self, tmp_path):
         _, json_path, _, h1, h2 = _run_pipeline(tmp_path, count=2)
@@ -329,7 +329,14 @@ class TestBedOutput:
         for path in (h1, h2):
             for line in path.read_text().splitlines():
                 if line.strip():
-                    assert line.split("\t")[3] == "INS"
+                    assert line.split("\t")[3] == "insertion"
+
+    def test_bed_nti_column_is_zero(self, tmp_path):
+        _, json_path, _, h1, h2 = _run_pipeline(tmp_path, count=2)
+        for path in (h1, h2):
+            for line in path.read_text().splitlines():
+                if line.strip():
+                    assert line.split("\t")[5] == "0"
 
 
 # ---------------------------------------------------------------------------
