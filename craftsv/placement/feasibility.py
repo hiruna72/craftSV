@@ -123,6 +123,7 @@ def assess_feasibility(
     on_capacity_exceeded: OnCapacityExceeded = OnCapacityExceeded.REDUCE,
     *,
     en_sites:             list[Any] | None = None,
+    allowed_chroms:       list[str] | None = None,
 ) -> FeasibilityReport:
     """Check candidate site availability against requested SV counts.
 
@@ -138,6 +139,9 @@ def assess_feasibility(
         Pre-loaded EN sites list (optional).  If provided, the index TSV is
         not re-read — use this to avoid loading the file twice when the CLI
         has already loaded it.  If None, the index is loaded from disk.
+    allowed_chroms:
+        If provided, only sites on these chromosomes count toward capacity.
+        Must be consistent with the filtering applied when loading en_sites.
 
     Returns
     -------
@@ -154,7 +158,9 @@ def assess_feasibility(
     report    = FeasibilityReport()
 
     # Count available sites — use pre-loaded list when provided.
-    en_available = _count_en_sites(index_dir, en_sites=en_sites)
+    en_available = _count_en_sites(
+        index_dir, en_sites=en_sites, allowed_chroms=allowed_chroms
+    )
 
     # Count requested SVs per mechanism type.
     requested_by_type: dict[MechanismType, int] = {}
@@ -208,15 +214,22 @@ def assess_feasibility(
 # Helpers
 # ---------------------------------------------------------------------------
 
-def _count_en_sites(index_dir: Path, *, en_sites: list | None = None) -> int:
+def _count_en_sites(
+    index_dir: Path,
+    *,
+    en_sites:       list | None      = None,
+    allowed_chroms: list[str] | None = None,
+) -> int:
     """Return the number of EN candidate sites in the index.
 
     If *en_sites* is provided it is used directly (no disk read).
+    *allowed_chroms* is forwarded to load_en_sites() only when loading from
+    disk; when en_sites is pre-loaded it is assumed to already be filtered.
     """
     if en_sites is not None:
         return len(en_sites)
     try:
-        return len(load_en_sites(index_dir))
+        return len(load_en_sites(index_dir, allowed_chroms=allowed_chroms))
     except FileNotFoundError:
         return 0
 

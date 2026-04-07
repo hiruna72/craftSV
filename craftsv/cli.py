@@ -45,7 +45,13 @@ from craftsv.config.validator import validate_config
 from craftsv.export.bed_writer import write_bed
 from craftsv.export.json_writer import write_json
 from craftsv.export.vcf_writer import write_vcf
-from craftsv.genome.indexer import build_index, index_is_fresh, load_en_sites
+from craftsv.genome.indexer import (
+    build_index,
+    index_has_data,
+    index_is_fresh,
+    index_stored_genome_path,
+    load_en_sites,
+)
 from craftsv.genome.loader import load_genome
 from craftsv.mechanisms.executor import MechanismExecutor
 from craftsv.mechanisms.registry import OperationRegistry
@@ -186,20 +192,37 @@ def _cmd_run(args: argparse.Namespace) -> int:
 
     # 3. Build / verify genome index
     index_dir = Path(config.genome.index_dir)
-    if not index_is_fresh(genome, index_dir) or args.reindex:
+    if args.reindex:
+        with _stage(f"Building genome index → {index_dir}"):
+            build_index(genome, index_dir, force=True)
+    elif index_is_fresh(genome, index_dir):
+        print(f"Genome index up-to-date: {index_dir}", file=sys.stderr)
+    elif index_has_data(index_dir):
+        stored = index_stored_genome_path(index_dir) or "unknown"
+        print(
+            f"  warning: index was built for a different genome "
+            f"({stored}) — proceeding with existing index. "
+            f"Use --reindex to rebuild.",
+            file=sys.stderr,
+        )
+    else:
         with _stage(f"Building genome index → {index_dir}"):
             build_index(genome, index_dir)
-    else:
-        print(f"Genome index up-to-date: {index_dir}", file=sys.stderr)
 
     # 4. Load index sites (only pools needed by this config)
     from craftsv.placement.feasibility import _TPRT_TYPES
     en_sites: list = []
     needs_en = any(e.type in _TPRT_TYPES for e in entries)
+    allowed_chroms = config.allowed_chromosomes  # None = genome-wide
     if needs_en:
         with _stage("Loading EN sites"):
-            en_sites = load_en_sites(index_dir)
-            print(f"  {len(en_sites):,} EN sites loaded ", end="", flush=True, file=sys.stderr)
+            en_sites = load_en_sites(index_dir, allowed_chroms=allowed_chroms)
+            suffix = (
+                f" (filtered to {len(allowed_chroms)} chrom(s))"
+                if allowed_chroms else ""
+            )
+            print(f"  {len(en_sites):,} EN sites loaded{suffix} ",
+                  end="", flush=True, file=sys.stderr)
 
     # 5. Feasibility
     try:
@@ -208,6 +231,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
                 entries, index_dir,
                 on_capacity_exceeded=config.on_capacity_exceeded,
                 en_sites=en_sites if needs_en else None,
+                allowed_chroms=allowed_chroms,
             )
     except FeasibilityError as exc:
         print(f"Feasibility error: {exc}", file=sys.stderr)
@@ -239,6 +263,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
             rng=rng,
             min_sv_distance=config.min_sv_distance,
             en_sites=en_sites if needs_en else None,
+            allowed_chroms=allowed_chroms,
         )
     print(
         f"  placed: {result.n_placed}  failed: {result.n_failed}  "
@@ -333,20 +358,34 @@ def _cmd_validate(args: argparse.Namespace) -> int:
 
     # 3. Build / verify index
     index_dir = Path(config.genome.index_dir)
-    if not index_is_fresh(genome, index_dir):
+    if index_is_fresh(genome, index_dir):
+        print(f"Genome index up-to-date: {index_dir}", file=sys.stderr)
+    elif index_has_data(index_dir):
+        stored = index_stored_genome_path(index_dir) or "unknown"
+        print(
+            f"  warning: index was built for a different genome "
+            f"({stored}) — proceeding with existing index. "
+            f"Use 'craftsv index --force' to rebuild.",
+            file=sys.stderr,
+        )
+    else:
         with _stage(f"Building genome index → {index_dir}"):
             build_index(genome, index_dir)
-    else:
-        print(f"Genome index up-to-date: {index_dir}", file=sys.stderr)
 
     # 4. Load index sites
     from craftsv.placement.feasibility import _TPRT_TYPES
     en_sites: list = []
     needs_en = any(e.type in _TPRT_TYPES for e in entries)
+    allowed_chroms = config.allowed_chromosomes
     if needs_en:
         with _stage("Loading EN sites"):
-            en_sites = load_en_sites(index_dir)
-            print(f"  {len(en_sites):,} EN sites loaded ", end="", flush=True, file=sys.stderr)
+            en_sites = load_en_sites(index_dir, allowed_chroms=allowed_chroms)
+            suffix = (
+                f" (filtered to {len(allowed_chroms)} chrom(s))"
+                if allowed_chroms else ""
+            )
+            print(f"  {len(en_sites):,} EN sites loaded{suffix} ",
+                  end="", flush=True, file=sys.stderr)
 
     # 5. Feasibility report
     try:
@@ -355,6 +394,7 @@ def _cmd_validate(args: argparse.Namespace) -> int:
                 entries, index_dir,
                 on_capacity_exceeded=config.on_capacity_exceeded,
                 en_sites=en_sites if needs_en else None,
+                allowed_chroms=allowed_chroms,
             )
     except FeasibilityError as exc:
         print(f"\nFeasibility error: {exc}", file=sys.stderr)

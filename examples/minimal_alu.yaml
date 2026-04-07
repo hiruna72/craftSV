@@ -45,6 +45,12 @@ seed: 42
 # Options: reduce (default) | fail | relax | degrade
 on_capacity_exceeded: reduce
 
+# Restrict placement to specific chromosomes (optional).
+# When set, only candidate sites on these chromosomes are used.
+# Names must match the FASTA sequence headers exactly (e.g. chr1, chrX).
+# Remove this line (or set to null) for genome-wide placement.
+# allowed_chromosomes: [chr1, chr2, chr3]
+
 svs:
   # Simulate 10 Alu retrotranspositions.
   #

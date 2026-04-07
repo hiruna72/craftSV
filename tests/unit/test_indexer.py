@@ -348,3 +348,50 @@ class TestLoadEnSites:
     def test_missing_file_raises(self, tmp_path):
         with pytest.raises(FileNotFoundError):
             load_en_sites(tmp_path / "nonexistent")
+
+    def test_allowed_chroms_none_returns_all_sites(self, tmp_path):
+        idx = tmp_path / "idx"
+        build_index(FastaGenome(TWO_CHROM), idx, en_max_degeneracy=0)
+        all_sites  = load_en_sites(idx)
+        none_sites = load_en_sites(idx, allowed_chroms=None)
+        assert len(all_sites) == len(none_sites)
+
+    def test_allowed_chroms_single_chrom_filters(self, tmp_path):
+        idx = tmp_path / "idx"
+        build_index(FastaGenome(TWO_CHROM), idx, en_max_degeneracy=0)
+        sites = load_en_sites(idx, allowed_chroms=["chr1"])
+        assert all(s.chrom == "chr1" for s in sites)
+        assert len(sites) > 0
+
+    def test_allowed_chroms_excludes_other_chrom(self, tmp_path):
+        idx = tmp_path / "idx"
+        build_index(FastaGenome(TWO_CHROM), idx, en_max_degeneracy=0)
+        sites = load_en_sites(idx, allowed_chroms=["chr1"])
+        assert not any(s.chrom == "chr2" for s in sites)
+
+    def test_allowed_chroms_multiple_chroms(self, tmp_path):
+        idx = tmp_path / "idx"
+        build_index(FastaGenome(TWO_CHROM), idx, en_max_degeneracy=0)
+        all_sites      = load_en_sites(idx)
+        filtered_sites = load_en_sites(idx, allowed_chroms=["chr1", "chr2"])
+        assert len(filtered_sites) == len(all_sites)
+
+    def test_allowed_chroms_unknown_chrom_gives_zero_sites(self, tmp_path):
+        idx = tmp_path / "idx"
+        build_index(FastaGenome(TWO_CHROM), idx, en_max_degeneracy=0)
+        sites = load_en_sites(idx, allowed_chroms=["chrZ"])
+        assert len(sites) == 0
+
+    def test_filtered_array_integer_indexing(self, tmp_path):
+        from craftsv.models.genomic import MotifSite
+        idx = tmp_path / "idx"
+        build_index(FastaGenome(TWO_CHROM), idx, en_max_degeneracy=0)
+        sites = load_en_sites(idx, allowed_chroms=["chr1"])
+        assert isinstance(sites[0], MotifSite)
+
+    def test_filtered_array_index_out_of_range(self, tmp_path):
+        idx = tmp_path / "idx"
+        build_index(FastaGenome(TWO_CHROM), idx, en_max_degeneracy=0)
+        sites = load_en_sites(idx, allowed_chroms=["chr1"])
+        with pytest.raises(IndexError):
+            _ = sites[len(sites)]

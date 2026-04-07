@@ -28,15 +28,16 @@ description: >
   element is retained from the 3' end (Uniform[0.01, 0.99] of full length).
 
   Sequence database note:
-    The element database (LINE_L1.fa) contains the full ~6 kb L1HS consensus
-    sequence from RepBase. For older subfamilies (L1PA2, L1PA3, L1PA4, L1PA8),
-    only the ~900 bp 3'-end fragment is available in freely redistributable
-    databases (DFAM). Full-length consensus sequences for these subfamilies
-    are not publicly available without institutional access to RepBase or
-    L1Base2. This is a database availability limitation — craftSV itself
-    imposes no length restriction. Users with access to RepBase or L1Base2
-    can replace the entries in element_db/LINE_L1.fa with full-length
-    sequences to improve simulation fidelity for these subfamilies.
+    All sequences in LINE_L1.fa are sourced from RepBase and have their
+    trailing poly-A runs removed at the TATAAT endpoint (the canonical 3'
+    boundary of the L1 consensus before the poly-A run). The poly_a_length
+    distribution above represents the full 3' poly-A tail.
+
+    L1HS: full ~6 kb consensus directly from RepBase (~6020 bp).
+    L1PA2, L1PA3, L1PA4, L1PA8: reconstructed from the RepBase primate L1
+    consensus (5' backbone, ~5403 bp, accession "L1") merged with the
+    corresponding RepBase 3'-end fragment at the documented 150 bp overlap
+    point (~6140-6160 bp total). These are near-full-length sequences.
 
 references:
   - "Lander et al. 2001. Initial sequencing and analysis of the human genome. Nature."
@@ -52,8 +53,8 @@ parameters:
     type: enum
     values: [L1HS, L1PA2, L1PA3, L1PA4, L1PA8]
     description: >
-      Source L1 subfamily. L1HS uses the full ~6 kb consensus (RepBase).
-      L1PA2-L1PA8 use the ~900 bp 3'-end fragment only (see database note above).
+      Source L1 subfamily. All are near-full-length (~6 kb) sourced from
+      RepBase with poly-A removed (see database note above).
   poly_a_length:
     type: distribution
     family: normal

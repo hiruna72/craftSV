@@ -34,8 +34,9 @@ from craftsv.models.resolved_sv import ResolvedSingleLocusSV, SVType
 from craftsv.placement.coordinator import place_svs
 from craftsv.placement.feasibility import assess_feasibility
 
-FIXTURES = Path(__file__).parent.parent / "fixtures"
-SIMPLE      = FIXTURES / "simple_test.fa"
+FIXTURES  = Path(__file__).parent.parent / "fixtures"
+SIMPLE    = FIXTURES / "simple_test.fa"
+TWO_CHROM = FIXTURES / "two_chrom_test.fa"
 ELEMENT_DB  = Path(__file__).parent.parent.parent / "craftsv" / "data" / "element_db"
 
 
@@ -585,3 +586,75 @@ class TestExamples:
         types_in_example = {sv["type"] for sv in data["svs"]}
         all_types = {m.value for m in MechanismType}
         assert all_types == types_in_example
+
+
+# ---------------------------------------------------------------------------
+# allowed_chromosomes — config field parsed and respected end-to-end
+# ---------------------------------------------------------------------------
+
+class TestAllowedChromosomes:
+    def _write_config_with_chroms(
+        self, tmp_path: Path, allowed_chromosomes: list[str] | None
+    ) -> Path:
+        fa  = TWO_CHROM
+        idx = tmp_path / "idx"
+        out = tmp_path / "out"
+        cfg = tmp_path / "config.yaml"
+        chrom_field = (
+            f"allowed_chromosomes: [{', '.join(allowed_chromosomes)}]\n"
+            if allowed_chromosomes is not None else ""
+        )
+        cfg.write_text(f"""\
+genome:
+  path: {fa}
+  build: unknown
+  index_dir: {idx}
+element_db: {ELEMENT_DB}
+output_dir: {out}
+seed: 42
+on_capacity_exceeded: reduce
+{chrom_field}svs:
+  - type: retrotransposition_alu
+    count: 1
+    haplotype: "1"
+    subfamily: AluYa5
+""", encoding="utf-8")
+        return cfg
+
+    def test_allowed_chromosomes_parsed_from_yaml(self, tmp_path):
+        cfg_path = self._write_config_with_chroms(tmp_path, ["chr1"])
+        config   = load_config(cfg_path)
+        assert config.allowed_chromosomes == ["chr1"]
+
+    def test_no_allowed_chromosomes_is_none(self, tmp_path):
+        cfg_path = self._write_config_with_chroms(tmp_path, None)
+        config   = load_config(cfg_path)
+        assert config.allowed_chromosomes is None
+
+    def test_placed_sv_respects_allowed_chromosomes(self, tmp_path):
+        """SVs placed with allowed_chromosomes=["chr1"] must land on chr1."""
+        from craftsv.genome.indexer import load_en_sites
+        from craftsv.config.schema import MechanismType
+
+        cfg_path = self._write_config_with_chroms(tmp_path, ["chr1"])
+        config   = load_config(cfg_path)
+        entries  = expand_config(config, rng=random.Random(config.seed))
+        genome   = FastaGenome(TWO_CHROM)
+        idx      = Path(config.genome.index_dir)
+        build_index(genome, idx, en_max_degeneracy=0)
+
+        allowed  = config.allowed_chromosomes
+        en_sites = load_en_sites(idx, allowed_chroms=allowed)
+        feas     = assess_feasibility(entries, idx, en_sites=en_sites,
+                                      allowed_chroms=allowed)
+        executor = _mock_executor()
+        mechs    = {MechanismType.RETROTRANSPOSITION_ALU:
+                    {"mechanism": "retrotransposition_alu"}}
+        result   = place_svs(
+            entries=entries, feasibility=feas, genome=genome,
+            executor=executor, mechanisms=mechs,
+            index_dir=idx, rng=random.Random(config.seed),
+            min_sv_distance=0, allowed_chroms=allowed,
+        )
+        assert result.n_placed == 1
+        assert result.placed[0].resolved.chrom == "chr1"

@@ -148,7 +148,7 @@ Insertion position, TSD direction, and VCF REF anchor all follow from the nick p
 
 The L1 mechanism additionally models **5' truncation**: ~85% of L1 insertions are 5'-truncated due to incomplete reverse transcription. When truncated, a random fraction of the element is retained from the 3' end (`Uniform[0.01, 0.99]`). The `truncation`, `truncated_length`, and `full_length` metadata fields capture this per-insertion.
 
-**L1 sequence database note:** The built-in `LINE_L1.fa` ships with the full ~6 kb L1HS consensus (RepBase). For L1PA2–L1PA8, only the ~900 bp 3'-end fragment is available in freely redistributable databases (DFAM). This is a database availability limitation — craftSV itself imposes no length restriction. Users with institutional access to RepBase or L1Base2 can replace the relevant entries in `element_db/LINE_L1.fa` with full-length sequences to improve simulation fidelity.
+**L1 sequence database note:** All entries in `LINE_L1.fa` are near-full-length (~6 kb) sourced from RepBase with poly-A tails removed at the TATAAT endpoint. L1PA2–L1PA8 are reconstructed from the RepBase primate L1 5' consensus merged with the corresponding RepBase 3'-end fragment at the 150 bp overlap point.
 
 **Element database format:** one FASTA file per element family (e.g. `SINE_Alu.fa`), with headers `>SubfamilyName Family Accession`. The first whitespace-delimited token is matched. craftSV ships `craftsv/data/element_db/` with built-in consensus sequences sourced from DFAM and RepBase. To use a custom database (e.g. extracted from a full DFAM download via FamDB), point `element_db:` at a directory with the same naming convention.
 
@@ -185,6 +185,7 @@ output_dir: ./output             # required
 seed: 42                         # integer, default 42
 min_sv_distance: 10000           # minimum bp between any two SVs on same haplotype
 on_capacity_exceeded: reduce     # reduce | relax | degrade | fail
+allowed_chromosomes: [chr1, chrX]  # optional; restrict all SVs to these chromosomes
 
 svs:
   - type: retrotransposition_alu

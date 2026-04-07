@@ -30,8 +30,9 @@ from craftsv.placement.coordinator import (
 )
 from craftsv.placement.feasibility import assess_feasibility
 
-FIXTURES = Path(__file__).parent.parent.parent / "fixtures"
-SIMPLE   = FIXTURES / "simple_test.fa"
+FIXTURES  = Path(__file__).parent.parent.parent / "fixtures"
+SIMPLE    = FIXTURES / "simple_test.fa"
+TWO_CHROM = FIXTURES / "two_chrom_test.fa"
 
 
 # ---------------------------------------------------------------------------
@@ -88,10 +89,11 @@ def _run(
     max_deg:         int = 2,    # enough candidates for small tests
     min_sv_distance: int = 0,
     seed:            int = 42,
+    allowed_chroms:  list[str] | None = None,
 ) -> PlacementResult:
     idx    = _build_idx(tmp_path, max_deg)
     genome = FastaGenome(SIMPLE)
-    feas   = assess_feasibility(entries, idx)
+    feas   = assess_feasibility(entries, idx, allowed_chroms=allowed_chroms)
     mechs  = {MechanismType.RETROTRANSPOSITION_ALU: _mock_mech()}
     exe    = executor or _mock_executor_passthrough()
     return place_svs(
@@ -99,6 +101,33 @@ def _run(
         executor=exe, mechanisms=mechs,
         index_dir=idx, rng=random.Random(seed),
         min_sv_distance=min_sv_distance,
+        allowed_chroms=allowed_chroms,
+    )
+
+
+def _build_idx_two(tmp_path: Path) -> Path:
+    idx = tmp_path / "idx"
+    build_index(FastaGenome(TWO_CHROM), idx, en_max_degeneracy=0)
+    return idx
+
+
+def _run_two(
+    entries:        list[ExplicitEntry],
+    tmp_path:       Path,
+    allowed_chroms: list[str] | None = None,
+    seed:           int = 42,
+) -> PlacementResult:
+    idx    = _build_idx_two(tmp_path)
+    genome = FastaGenome(TWO_CHROM)
+    feas   = assess_feasibility(entries, idx, allowed_chroms=allowed_chroms)
+    mechs  = {MechanismType.RETROTRANSPOSITION_ALU: _mock_mech()}
+    exe    = _mock_executor_passthrough()
+    return place_svs(
+        entries=entries, feasibility=feas, genome=genome,
+        executor=exe, mechanisms=mechs,
+        index_dir=idx, rng=random.Random(seed),
+        min_sv_distance=0,
+        allowed_chroms=allowed_chroms,
     )
 
 
@@ -356,3 +385,36 @@ class TestReproducibility:
         # We just check both runs completed without error
         assert r1.n_placed + r1.n_failed == 5
         assert r2.n_placed + r2.n_failed == 5
+
+
+# ---------------------------------------------------------------------------
+# allowed_chroms filtering
+# ---------------------------------------------------------------------------
+
+class TestAllowedChroms:
+    def test_placed_sv_is_on_allowed_chrom(self, tmp_path):
+        """When restricted to chr1, the placed SV must be on chr1."""
+        result = _run_two(
+            [_alu("craftSV.TPRT.INS.001")], tmp_path,
+            allowed_chroms=["chr1"],
+        )
+        assert result.n_placed == 1
+        assert result.placed[0].resolved.chrom == "chr1"
+
+    def test_unknown_chrom_fails_placement(self, tmp_path):
+        """No candidate sites on chrZ → SV fails to place."""
+        result = _run_two(
+            [_alu("craftSV.TPRT.INS.001")], tmp_path,
+            allowed_chroms=["chrZ"],
+        )
+        assert result.n_placed == 0
+        assert result.n_failed == 1
+
+    def test_no_filter_places_on_any_chrom(self, tmp_path):
+        """Without filtering, SVs can land on any chromosome."""
+        entries = [_alu(f"craftSV.TPRT.INS.{i:03d}") for i in range(1, 3)]
+        result  = _run_two(entries, tmp_path, allowed_chroms=None)
+        chroms  = {r.resolved.chrom for r in result.placed}
+        # Both chr1 and chr2 are eligible; at least one must appear
+        assert chroms.issubset({"chr1", "chr2"})
+        assert result.n_placed + result.n_failed == 2

@@ -201,6 +201,12 @@ class CraftSVConfig(BaseModel):
     # load_consensus. Point to craftsv/data/element_db/ to use the built-in.
     element_db: Path | None = None
 
+    # Restrict SV placement to these chromosomes only. When set, candidate
+    # sites on all other chromosomes are excluded before feasibility assessment
+    # and placement. Names must match the FASTA sequence headers exactly
+    # (e.g. "chr1", "chrX"). None means genome-wide placement (default).
+    allowed_chromosomes: list[str] | None = None
+
     @field_validator("element_db")
     @classmethod
     def element_db_must_exist(cls, v: Path | None) -> Path | None:

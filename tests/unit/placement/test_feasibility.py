@@ -22,6 +22,7 @@ from craftsv.placement.feasibility import (
 
 FIXTURES  = Path(__file__).parent.parent.parent / "fixtures"
 SIMPLE    = FIXTURES / "simple_test.fa"
+TWO_CHROM = FIXTURES / "two_chrom_test.fa"
 
 
 # ---------------------------------------------------------------------------
@@ -41,6 +42,12 @@ def _nahr_del(sv_id: str, haplotype: int = 1) -> ExplicitEntry:
 def _build(tmp_path: Path, max_deg: int = 0) -> Path:
     idx = tmp_path / "idx"
     build_index(FastaGenome(SIMPLE), idx, en_max_degeneracy=max_deg)
+    return idx
+
+
+def _build_two(tmp_path: Path) -> Path:
+    idx = tmp_path / "idx"
+    build_index(FastaGenome(TWO_CHROM), idx, en_max_degeneracy=0)
     return idx
 
 
@@ -203,3 +210,51 @@ class TestEmptyEntries:
         report = assess_feasibility([], idx)
         assert not report.has_errors
         assert report.classes == []
+
+
+# ---------------------------------------------------------------------------
+# allowed_chroms filtering
+# ---------------------------------------------------------------------------
+
+class TestAllowedChroms:
+    def test_no_filter_uses_all_sites(self, tmp_path):
+        idx     = _build_two(tmp_path)
+        report  = assess_feasibility([_alu("craftSV.TPRT.INS.001")], idx)
+        cap     = next(c for c in report.classes if c.label == "tprt_pool")
+        unfiltered_available = cap.available
+        assert unfiltered_available > 0
+
+    def test_single_chrom_reduces_available_count(self, tmp_path):
+        from craftsv.genome.indexer import load_en_sites
+        idx      = _build_two(tmp_path)
+        all_n    = len(load_en_sites(idx))
+        chr1_n   = len(load_en_sites(idx, allowed_chroms=["chr1"]))
+        report   = assess_feasibility(
+            [_alu("craftSV.TPRT.INS.001")], idx,
+            allowed_chroms=["chr1"],
+        )
+        cap = next(c for c in report.classes if c.label == "tprt_pool")
+        assert cap.available == chr1_n
+        assert cap.available < all_n
+
+    def test_unknown_chrom_gives_zero_available(self, tmp_path):
+        idx    = _build_two(tmp_path)
+        report = assess_feasibility(
+            [_alu("craftSV.TPRT.INS.001")], idx,
+            allowed_chroms=["chrZ"],
+        )
+        cap = next(c for c in report.classes if c.label == "tprt_pool")
+        assert cap.available == 0
+
+    def test_pre_loaded_sites_used_directly(self, tmp_path):
+        """When en_sites is pre-loaded (already filtered), allowed_chroms
+        does not re-filter — the pre-loaded count is used as-is."""
+        from craftsv.genome.indexer import load_en_sites
+        idx      = _build_two(tmp_path)
+        chr1_sites = load_en_sites(idx, allowed_chroms=["chr1"])
+        report   = assess_feasibility(
+            [_alu("craftSV.TPRT.INS.001")], idx,
+            en_sites=chr1_sites,
+        )
+        cap = next(c for c in report.classes if c.label == "tprt_pool")
+        assert cap.available == len(chr1_sites)

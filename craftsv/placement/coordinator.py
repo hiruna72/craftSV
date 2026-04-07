@@ -179,7 +179,8 @@ def place_svs(
     rng:              random.Random,
     min_sv_distance:  int = 10_000,
     *,
-    en_sites:         list | None = None,
+    en_sites:         list | None      = None,
+    allowed_chroms:   list[str] | None = None,
 ) -> PlacementResult:
     """Run the scarcity-weighted placement walk.
 
@@ -206,6 +207,9 @@ def place_svs(
     en_sites:
         Pre-loaded EN sites list (optional).  If provided, the index TSV is
         not re-read.  If None, sites are loaded from disk.
+    allowed_chroms:
+        If provided, only sites on these chromosomes are used for placement.
+        Forwarded to load_en_sites() when en_sites is not pre-loaded.
 
     Returns
     -------
@@ -216,7 +220,10 @@ def place_svs(
     reserved  = IntervalReservation()
 
     # Build one candidate selector per site pool.
-    selectors = _build_selectors(entries, feasibility, index_dir, rng, en_sites=en_sites)
+    selectors = _build_selectors(
+        entries, feasibility, index_dir, rng,
+        en_sites=en_sites, allowed_chroms=allowed_chroms,
+    )
 
     # Sort entries by descending scarcity weight.
     queue = _build_queue(entries, feasibility, rng)
@@ -324,13 +331,15 @@ def _build_selectors(
     index_dir:   Path,
     rng:         random.Random,
     *,
-    en_sites:    list | None = None,
+    en_sites:       list | None      = None,
+    allowed_chroms: list[str] | None = None,
 ) -> dict[str, RandomSelector]:
     """Build one RandomSelector per distinct site pool used by entries.
 
     *en_sites* — if provided, used directly for the TPRT pool instead of
-    reading the index from disk.  Pass additional keyword arguments for
-    future pools (element_pairs, repeat_loci) in later cycles.
+    reading the index from disk.  *allowed_chroms* is forwarded to
+    load_en_sites() only when loading from disk; when en_sites is pre-loaded
+    it is assumed to already be filtered.
     """
     pools_needed = {_pool_key(e.type) for e in entries}
     selectors: dict[str, RandomSelector] = {}
@@ -340,7 +349,7 @@ def _build_selectors(
             sites = en_sites
         else:
             try:
-                sites = load_en_sites(index_dir)
+                sites = load_en_sites(index_dir, allowed_chroms=allowed_chroms)
             except FileNotFoundError:
                 sites = []
         selectors["tprt_pool"] = RandomSelector(sites, rng)

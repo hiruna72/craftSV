@@ -115,6 +115,51 @@ class EnSiteArray:
             score       = float(self._score[idx]),
         )
 
+    def __iter__(self):
+        for i in range(self._n):
+            yield self[i]
+
+
+class FilteredEnSiteArray:
+    """A chromosome-filtered view of an EnSiteArray.
+
+    Filters are applied once at construction time using numpy operations on
+    the underlying integer arrays — no MotifSite objects are materialised
+    during filtering.  The resulting view behaves identically to EnSiteArray
+    for len(), integer indexing, and iteration.
+
+    Used when ``allowed_chromosomes`` is set in the config to restrict SV
+    placement to a subset of chromosomes.
+    """
+
+    def __init__(self, base: EnSiteArray, allowed_chroms: frozenset[str]) -> None:
+        self._base = base
+        # Map allowed chromosome names to their integer chrom_idx values.
+        allowed_idx = np.array(
+            [i for i, c in enumerate(base._chroms) if c in allowed_chroms],
+            dtype=np.uint16,
+        )
+        if len(allowed_idx) == 0:
+            self._valid = np.array([], dtype=np.intp)
+        else:
+            mask = np.isin(base._chrom_idx, allowed_idx)
+            self._valid = np.where(mask)[0]
+        self._n = len(self._valid)
+
+    def __len__(self) -> int:
+        return self._n
+
+    def __getitem__(self, idx: int) -> MotifSite:
+        if idx < 0 or idx >= self._n:
+            raise IndexError(
+                f"FilteredEnSiteArray index {idx} out of range [0, {self._n})"
+            )
+        return self._base[int(self._valid[idx])]
+
+    def __iter__(self):
+        for i in range(self._n):
+            yield self[i]
+
 
 # ---------------------------------------------------------------------------
 # Public API
@@ -208,12 +253,49 @@ def index_is_fresh(genome: FastaGenome, index_dir: str | Path) -> bool:
     return True
 
 
-def load_en_sites(index_dir: str | Path) -> EnSiteArray:
+def index_has_data(index_dir: str | Path) -> bool:
+    """Return True if *index_dir* contains an index (regardless of freshness).
+
+    Used to decide whether to warn-and-proceed vs. build from scratch when
+    the genome path recorded in the manifest does not match the current config.
+    """
+    index_dir = Path(index_dir)
+    return (
+        (index_dir / _MANIFEST_FILE).exists()
+        and (index_dir / _EN_SITES_FILE).exists()
+    )
+
+
+def index_stored_genome_path(index_dir: str | Path) -> str | None:
+    """Return the genome path stored in the index manifest, or None."""
+    try:
+        manifest = json.loads(
+            (Path(index_dir) / _MANIFEST_FILE).read_text(encoding="utf-8")
+        )
+        return manifest.get("genome_path")
+    except (json.JSONDecodeError, OSError):
+        return None
+
+
+def load_en_sites(
+    index_dir: str | Path,
+    *,
+    allowed_chroms: list[str] | None = None,
+) -> "EnSiteArray | FilteredEnSiteArray":
     """Load EN candidate sites from a pre-built index directory.
 
-    Returns an EnSiteArray backed by en_sites.npz.  If the npz is absent or
-    older than the TSV it is regenerated automatically (one-time operation,
-    logged at WARNING level).
+    Returns an EnSiteArray (or FilteredEnSiteArray when *allowed_chroms* is
+    set) backed by en_sites.npz.  If the npz is absent or older than the TSV
+    it is regenerated automatically (one-time operation, logged at WARNING).
+
+    Parameters
+    ----------
+    index_dir:
+        Path to a built genome index directory.
+    allowed_chroms:
+        If provided, only sites on these chromosomes are included.  Names
+        must match the FASTA sequence headers exactly (e.g. ``"chr1"``).
+        ``None`` returns all sites (genome-wide, default behaviour).
     """
     index_dir = Path(index_dir)
     tsv_path  = index_dir / _EN_SITES_FILE
@@ -237,7 +319,10 @@ def load_en_sites(index_dir: str | Path) -> EnSiteArray:
         )
         _tsv_to_npz(tsv_path, npz_path)
 
-    return EnSiteArray(index_dir)
+    array = EnSiteArray(index_dir)
+    if allowed_chroms is not None:
+        return FilteredEnSiteArray(array, frozenset(allowed_chroms))
+    return array
 
 
 # ---------------------------------------------------------------------------

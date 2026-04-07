@@ -249,3 +249,21 @@ class TestCraftSVConfig:
         d["element_db"] = str(tmp_path / "no_such_dir")
         with pytest.raises(ValidationError, match="element_db path does not exist"):
             CraftSVConfig(**d)
+
+    def test_allowed_chromosomes_defaults_to_none(self, tmp_path):
+        cfg = CraftSVConfig(**_minimal_cfg(tmp_path, [
+            {"type": "nahr_deletion", "count": 1}
+        ]))
+        assert cfg.allowed_chromosomes is None
+
+    def test_allowed_chromosomes_accepts_list(self, tmp_path):
+        d = _minimal_cfg(tmp_path, [{"type": "nahr_deletion", "count": 1}])
+        d["allowed_chromosomes"] = ["chr1", "chrX"]
+        cfg = CraftSVConfig(**d)
+        assert cfg.allowed_chromosomes == ["chr1", "chrX"]
+
+    def test_allowed_chromosomes_accepts_single_entry(self, tmp_path):
+        d = _minimal_cfg(tmp_path, [{"type": "nahr_deletion", "count": 1}])
+        d["allowed_chromosomes"] = ["chr1"]
+        cfg = CraftSVConfig(**d)
+        assert cfg.allowed_chromosomes == ["chr1"]

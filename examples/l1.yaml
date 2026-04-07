@@ -1,0 +1,59 @@
+# craftSV minimal example — Alu retrotransposition only
+#
+# This is the simplest possible craftSV config. It simulates 10 Alu insertions
+# on a human genome. Use it to verify your installation and understand the
+# output files before building more complex configs.
+#
+# Usage:
+#   craftsv validate minimal_alu.yaml          # dry-run, check feasibility
+#   craftsv run     minimal_alu.yaml           # run and produce output files
+#
+# Requirements:
+#   - A reference genome FASTA (GRCh38 or T2T-CHM13 recommended)
+#   - The FASTA must be bgzip-compressed + indexed with samtools faidx, OR
+#     plain (uncompressed) FASTA — pyfaidx handles both
+
+genome:
+  # Replace with the path to your reference genome FASTA.
+  # GRCh38:    https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000001405.40/
+  # T2T-CHM13: https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009914755.1/
+  path: /path/to/reference.fa
+
+  # Genome build — used for validation checks (chromosome naming, genome size).
+  # Options: GRCh38 | T2T-CHM13 | unknown
+  build: GRCh38
+
+  # Directory where craftSV stores the genome index (EN sites, etc.).
+  # Built automatically on first run; reused on subsequent runs.
+  # Shared across config files that use the same reference genome.
+  index_dir: /path/to/index_dir
+
+# Path to a directory containing element consensus FASTA files.
+# Use the built-in database shipped with craftSV (covers Alu subfamilies).
+# After 'pip install -e .', this path is relative to the project root.
+# For a custom or full DFAM database, point to your own directory instead.
+element_db: craftsv/data/element_db
+
+# Where to write output files (craftsv_output.json, truth.vcf, truth.h*.bed).
+# Created automatically if it does not exist.
+output_dir: ./output/minimal_alu
+
+# Random seed for reproducibility. Change to get a different draw.
+seed: 42
+
+# What to do if more SVs are requested than there are candidate sites.
+# Options: reduce (default) | fail | relax | degrade
+on_capacity_exceeded: reduce
+
+svs:
+  # Simulate 10 l1 retrotranspositions.
+  #
+  # 'haplotype: random' assigns each SV independently to haplotype 1 or 2.
+  # Use 'haplotype: 1' or 'haplotype: 2' to pin all to a specific haplotype.
+  #
+  # 'subfamily' selects which L1 subfamily to use as the source element.
+  # Available: L1HS | L1PA1 | L1PA2 | L1PA3 | L1PA4 | L1PA8
+  - type: retrotransposition_l1
+    count: 10
+    haplotype: random
+    subfamily: L1HS
