@@ -34,8 +34,14 @@ references:
 parameters:
   subfamily:
     type: enum
-    values: [AluYa5, AluYb8, AluY, AluSx, AluJb]
-    description: Source Alu subfamily
+    values: [AluYa5, AluYb8, AluY, AluSx, AluJb, AluYb9, AluYa8, AluSp, AluSq2, AluSg]
+    description: >
+      Source Alu subfamily. Young active subfamilies (AluYa5, AluYb8, AluYb9,
+      AluYa8, AluY) are appropriate for de novo insertion simulation. High-copy
+      background subfamilies (AluSx, AluSp, AluSq2, AluSg) reflect the
+      predominant Alu landscape in human genomes. AluJb is the oldest and
+      rarely mobile. All sequences are sourced from DFAM with poly-A tails
+      removed (accession suffix _polyA_trimmed).
   poly_a_length:
     type: distribution
     family: normal

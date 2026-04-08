@@ -207,6 +207,11 @@ class CraftSVConfig(BaseModel):
     # (e.g. "chr1", "chrX"). None means genome-wide placement (default).
     allowed_chromosomes: list[str] | None = None
 
+    # Minimum EN site quality score for TPRT placement [0.0, 1.0].
+    # Score = 1 - mismatches/6: perfect TTTTAA = 1.0, one mismatch ≈ 0.833,
+    # two mismatches ≈ 0.667. None means no quality filter (default).
+    min_en_site_quality: float | None = Field(default=None, ge=0.0, le=1.0)
+
     @field_validator("element_db")
     @classmethod
     def element_db_must_exist(cls, v: Path | None) -> Path | None:

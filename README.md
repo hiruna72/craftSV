@@ -12,7 +12,7 @@ Most SV simulators parameterise SVs by size and position. craftSV instead models
 
 ```bash
 # Clone the repo
-git clone <repo-url>
+git clone https://github.com/hiruna72/craftSV.git
 cd craftSV
 
 # Create and activate a virtual environment
@@ -136,9 +136,30 @@ craftsv list-mechanisms
 | `nahr_translocation` | stub (Cycle 10) | — |
 | `tandem_repeat_expansion` | stub (Cycle 11) | — |
 
-Alu subfamilies available: `AluYa5`, `AluYb8`, `AluY`, `AluSx`, `AluJb`
+**Alu subfamilies available:**
 
-L1 subfamilies available: `L1HS`, `L1PA2`, `L1PA3`, `L1PA4`, `L1PA8`
+| Subfamily | Age | Notes |
+|-----------|-----|-------|
+| `AluYa5`  | ~5 Mya  | Most common young active subfamily |
+| `AluYb8`  | ~5 Mya  | Second most active; frequently detected de novo |
+| `AluYb9`  | ~5 Mya  | One mutation from AluYb8; highly active |
+| `AluYa8`  | ~5 Mya  | Derived from AluYa5 |
+| `AluY`    | ~10 Mya | Active ancestral Y lineage |
+| `AluSx`   | ~30 Mya | High-copy background; most common Alu in genome |
+| `AluSp`   | ~30 Mya | High-copy background |
+| `AluSq2`  | ~25 Mya | High-copy background |
+| `AluSg`   | ~30 Mya | High-copy background |
+| `AluJb`   | ~65 Mya | Oldest subfamily; rarely mobile |
+
+**L1 subfamilies available:**
+
+| Subfamily | Length  | Notes |
+|-----------|---------|-------|
+| `L1HS`    | ~6020 bp | Full-length human-specific; most active |
+| `L1PA2`   | ~6142 bp | Near-full-length; reconstructed from RepBase |
+| `L1PA3`   | ~6148 bp | Near-full-length; reconstructed from RepBase |
+| `L1PA4`   | ~6145 bp | Near-full-length; reconstructed from RepBase |
+| `L1PA8`   | ~6159 bp | Near-full-length; reconstructed from RepBase |
 
 Both mechanisms model both strand orientations:
 - **Sense** (EN nick on minus strand, TTAAAA motif): `TSD + element + poly-A`
@@ -186,6 +207,7 @@ seed: 42                         # integer, default 42
 min_sv_distance: 10000           # minimum bp between any two SVs on same haplotype
 on_capacity_exceeded: reduce     # reduce | relax | degrade | fail
 allowed_chromosomes: [chr1, chrX]  # optional; restrict all SVs to these chromosomes
+min_en_site_quality: 0.833       # optional; minimum EN site score [0.0–1.0]; 1.0=perfect TTTTAA, 0.833≈1 mismatch
 
 svs:
   - type: retrotransposition_alu

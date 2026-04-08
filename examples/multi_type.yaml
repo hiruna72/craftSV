@@ -1,14 +1,13 @@
 # craftSV multi-type example — all currently supported mechanisms
 #
 # Demonstrates a realistic mixed-SV config combining all mechanism types
-# that craftSV supports. Stub mechanisms (L1, SVA, NAHR, tandem repeats) are
+# that craftSV supports. Stub mechanisms (SVA, NAHR, tandem repeats) are
 # included with reduced counts — they will produce warnings but not errors,
 # and their counts will pass through optimistically until those mechanisms
 # are fully implemented.
 #
-# NOTE: Only retrotransposition_alu is fully implemented in v0.1.
-#       All other types are stubs: they will be accepted by the config
-#       parser and feasibility checker but cannot yet produce sequences.
+# NOTE: retrotransposition_alu and retrotransposition_l1 are fully implemented.
+#       SVA, NAHR, and tandem repeat types are stubs.
 #       See `craftsv list-mechanisms` for current status.
 #
 # Usage:
@@ -32,26 +31,35 @@ min_sv_distance: 10000
 
 on_capacity_exceeded: reduce
 
+# Restrict placement to a subset of chromosomes (optional).
+# allowed_chromosomes: [chr1, chr2, chr3]
+
+# Require high-confidence EN sites (optional).
+# 1.0 = perfect TTTTAA only; 0.833 = allow 1 mismatch; omit for no filter.
+# min_en_site_quality: 1.0
+
 svs:
   # --- TPRT (target-primed reverse transcription) ---
-  # All three TPRT types share the same pool of EN cleavage sites.
-  # The feasibility checker budgets them jointly.
+  # Alu, L1, and SVA share the same EN site pool; feasibility is budgeted jointly.
 
+  # Alu — young active subfamilies for de novo insertion simulation
+  # Available: AluYa5 | AluYb8 | AluYb9 | AluYa8 | AluY | AluSx | AluSp | AluSq2 | AluSg | AluJb
   - type: retrotransposition_alu
     count: 80
     haplotype: random
-    subfamily: AluYa5      # most common young Alu subfamily
+    subfamily: AluYa5      # most common young active subfamily
 
   - type: retrotransposition_alu
     count: 20
     haplotype: random
-    subfamily: AluYb8      # mix of subfamilies for realism
+    subfamily: AluYb9      # highly active; one mutation from AluYb8
 
-  # stub — implemented in Cycle 8
+  # L1 — fully implemented; ~85% of insertions are 5'-truncated
+  # Available: L1HS | L1PA2 | L1PA3 | L1PA4 | L1PA8
   - type: retrotransposition_l1
     count: 20
     haplotype: random
-    subfamily: L1HS
+    subfamily: L1HS        # most active human-specific subfamily
 
   # stub — implemented in Cycle 9
   - type: retrotransposition_sva

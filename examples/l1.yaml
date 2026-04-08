@@ -1,8 +1,8 @@
-# craftSV minimal example — Alu retrotransposition only
+# craftSV L1 retrotransposition example
 #
-# This is the simplest possible craftSV config. It simulates 10 Alu insertions
-# on a human genome. Use it to verify your installation and understand the
-# output files before building more complex configs.
+# Simulates L1 (LINE-1) insertions on a human genome. L1 is the only
+# autonomous retrotransposon in the human genome and uses the same TPRT
+# mechanism as Alu, with the addition of 5'-truncation (~85% of insertions).
 #
 # Usage:
 #   craftsv validate minimal_alu.yaml          # dry-run, check feasibility
@@ -46,13 +46,22 @@ seed: 42
 on_capacity_exceeded: reduce
 
 svs:
-  # Simulate 10 l1 retrotranspositions.
+  # Simulate 10 L1 retrotranspositions.
   #
   # 'haplotype: random' assigns each SV independently to haplotype 1 or 2.
   # Use 'haplotype: 1' or 'haplotype: 2' to pin all to a specific haplotype.
   #
   # 'subfamily' selects which L1 subfamily to use as the source element.
-  # Available: L1HS | L1PA1 | L1PA2 | L1PA3 | L1PA4 | L1PA8
+  # All sequences are near-full-length (~6 kb), sourced from RepBase with
+  # poly-A tails removed at the TATAAT endpoint.
+  #   L1HS  — full-length human-specific; most active (~6020 bp)
+  #   L1PA2 — near-full-length (~6142 bp)
+  #   L1PA3 — near-full-length (~6148 bp)
+  #   L1PA4 — near-full-length (~6145 bp)
+  #   L1PA8 — near-full-length (~6159 bp)
+  #
+  # ~85% of insertions are 5'-truncated (modelled stochastically).
+  # Metadata fields: truncation (bool), truncated_length, full_length.
   - type: retrotransposition_l1
     count: 10
     haplotype: random

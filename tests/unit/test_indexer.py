@@ -395,3 +395,32 @@ class TestLoadEnSites:
         sites = load_en_sites(idx, allowed_chroms=["chr1"])
         with pytest.raises(IndexError):
             _ = sites[len(sites)]
+
+    # --- min_quality filter ---
+
+    def test_min_quality_10_excludes_degenerate(self, tmp_path):
+        # Build index with degeneracy=2 (includes imperfect sites with score<1.0).
+        # min_quality=1.0 should keep only perfect-match sites (degeneracy=0).
+        idx = tmp_path / "idx"
+        build_index(FastaGenome(TWO_CHROM), idx, en_max_degeneracy=2)
+        all_sites  = load_en_sites(idx)
+        high_sites = load_en_sites(idx, min_quality=1.0)
+        # Perfect sites have score==1.0; imperfect sites score<1.0.
+        assert len(high_sites) <= len(all_sites)
+        for s in high_sites:
+            assert s.score == pytest.approx(1.0)
+
+    def test_min_quality_zero_returns_all(self, tmp_path):
+        idx = tmp_path / "idx"
+        build_index(FastaGenome(TWO_CHROM), idx, en_max_degeneracy=2)
+        all_sites      = load_en_sites(idx)
+        filtered_sites = load_en_sites(idx, min_quality=0.0)
+        assert len(filtered_sites) == len(all_sites)
+
+    def test_min_quality_combined_with_allowed_chroms(self, tmp_path):
+        idx = tmp_path / "idx"
+        build_index(FastaGenome(TWO_CHROM), idx, en_max_degeneracy=2)
+        sites = load_en_sites(idx, allowed_chroms=["chr1"], min_quality=1.0)
+        for s in sites:
+            assert s.chrom == "chr1"
+            assert s.score == pytest.approx(1.0)

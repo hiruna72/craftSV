@@ -213,14 +213,21 @@ def _cmd_run(args: argparse.Namespace) -> int:
     from craftsv.placement.feasibility import _TPRT_TYPES
     en_sites: list = []
     needs_en = any(e.type in _TPRT_TYPES for e in entries)
-    allowed_chroms = config.allowed_chromosomes  # None = genome-wide
+    allowed_chroms  = config.allowed_chromosomes   # None = genome-wide
+    min_en_quality  = config.min_en_site_quality   # None = no quality filter
     if needs_en:
         with _stage("Loading EN sites"):
-            en_sites = load_en_sites(index_dir, allowed_chroms=allowed_chroms)
-            suffix = (
-                f" (filtered to {len(allowed_chroms)} chrom(s))"
-                if allowed_chroms else ""
+            en_sites = load_en_sites(
+                index_dir,
+                allowed_chroms=allowed_chroms,
+                min_quality=min_en_quality,
             )
+            parts = []
+            if allowed_chroms:
+                parts.append(f"{len(allowed_chroms)} chrom(s)")
+            if min_en_quality is not None:
+                parts.append(f"quality≥{min_en_quality}")
+            suffix = f" (filtered: {', '.join(parts)})" if parts else ""
             print(f"  {len(en_sites):,} EN sites loaded{suffix} ",
                   end="", flush=True, file=sys.stderr)
 
@@ -377,13 +384,20 @@ def _cmd_validate(args: argparse.Namespace) -> int:
     en_sites: list = []
     needs_en = any(e.type in _TPRT_TYPES for e in entries)
     allowed_chroms = config.allowed_chromosomes
+    min_en_quality = config.min_en_site_quality
     if needs_en:
         with _stage("Loading EN sites"):
-            en_sites = load_en_sites(index_dir, allowed_chroms=allowed_chroms)
-            suffix = (
-                f" (filtered to {len(allowed_chroms)} chrom(s))"
-                if allowed_chroms else ""
+            en_sites = load_en_sites(
+                index_dir,
+                allowed_chroms=allowed_chroms,
+                min_quality=min_en_quality,
             )
+            parts = []
+            if allowed_chroms:
+                parts.append(f"{len(allowed_chroms)} chrom(s)")
+            if min_en_quality is not None:
+                parts.append(f"quality≥{min_en_quality}")
+            suffix = f" (filtered: {', '.join(parts)})" if parts else ""
             print(f"  {len(en_sites):,} EN sites loaded{suffix} ",
                   end="", flush=True, file=sys.stderr)
 

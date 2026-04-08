@@ -121,30 +121,22 @@ class EnSiteArray:
 
 
 class FilteredEnSiteArray:
-    """A chromosome-filtered view of an EnSiteArray.
+    """A filtered view of an EnSiteArray.
 
-    Filters are applied once at construction time using numpy operations on
-    the underlying integer arrays — no MotifSite objects are materialised
-    during filtering.  The resulting view behaves identically to EnSiteArray
-    for len(), integer indexing, and iteration.
+    Accepts a pre-computed array of valid positions (indices into the base
+    EnSiteArray) so that any combination of filters (chromosome whitelist,
+    minimum quality score, etc.) can be composed in ``load_en_sites`` using
+    numpy boolean masks before a single ``np.where`` call.
 
-    Used when ``allowed_chromosomes`` is set in the config to restrict SV
-    placement to a subset of chromosomes.
+    No MotifSite objects are materialised during filtering.  The resulting
+    view behaves identically to EnSiteArray for len(), integer indexing,
+    and iteration.
     """
 
-    def __init__(self, base: EnSiteArray, allowed_chroms: frozenset[str]) -> None:
-        self._base = base
-        # Map allowed chromosome names to their integer chrom_idx values.
-        allowed_idx = np.array(
-            [i for i, c in enumerate(base._chroms) if c in allowed_chroms],
-            dtype=np.uint16,
-        )
-        if len(allowed_idx) == 0:
-            self._valid = np.array([], dtype=np.intp)
-        else:
-            mask = np.isin(base._chrom_idx, allowed_idx)
-            self._valid = np.where(mask)[0]
-        self._n = len(self._valid)
+    def __init__(self, base: EnSiteArray, valid: np.ndarray) -> None:
+        self._base  = base
+        self._valid = valid          # dtype intp, indices into base
+        self._n     = len(valid)
 
     def __len__(self) -> int:
         return self._n
@@ -281,12 +273,13 @@ def load_en_sites(
     index_dir: str | Path,
     *,
     allowed_chroms: list[str] | None = None,
+    min_quality: float | None = None,
 ) -> "EnSiteArray | FilteredEnSiteArray":
     """Load EN candidate sites from a pre-built index directory.
 
-    Returns an EnSiteArray (or FilteredEnSiteArray when *allowed_chroms* is
-    set) backed by en_sites.npz.  If the npz is absent or older than the TSV
-    it is regenerated automatically (one-time operation, logged at WARNING).
+    Returns an EnSiteArray (or FilteredEnSiteArray when any filter is active)
+    backed by en_sites.npz.  If the npz is absent or older than the TSV it is
+    regenerated automatically (one-time operation, logged at WARNING).
 
     Parameters
     ----------
@@ -295,7 +288,12 @@ def load_en_sites(
     allowed_chroms:
         If provided, only sites on these chromosomes are included.  Names
         must match the FASTA sequence headers exactly (e.g. ``"chr1"``).
-        ``None`` returns all sites (genome-wide, default behaviour).
+        ``None`` includes all chromosomes.
+    min_quality:
+        Minimum EN site quality score [0.0, 1.0].  Score is computed as
+        ``1 - degeneracy / motif_length`` (perfect TTTTAA = 1.0, one
+        mismatch ≈ 0.833, two mismatches ≈ 0.667).  ``None`` includes all
+        sites regardless of score.
     """
     index_dir = Path(index_dir)
     tsv_path  = index_dir / _EN_SITES_FILE
@@ -320,9 +318,28 @@ def load_en_sites(
         _tsv_to_npz(tsv_path, npz_path)
 
     array = EnSiteArray(index_dir)
+
+    if allowed_chroms is None and min_quality is None:
+        return array
+
+    # Build a combined boolean mask then materialise valid indices once.
+    mask = np.ones(len(array._positions), dtype=bool)
+
     if allowed_chroms is not None:
-        return FilteredEnSiteArray(array, frozenset(allowed_chroms))
-    return array
+        allowed_set = frozenset(allowed_chroms)
+        allowed_idx = np.array(
+            [i for i, c in enumerate(array._chroms) if c in allowed_set],
+            dtype=np.uint16,
+        )
+        if len(allowed_idx) == 0:
+            mask[:] = False
+        else:
+            mask &= np.isin(array._chrom_idx, allowed_idx)
+
+    if min_quality is not None:
+        mask &= array._score >= min_quality
+
+    return FilteredEnSiteArray(array, np.where(mask)[0])
 
 
 # ---------------------------------------------------------------------------

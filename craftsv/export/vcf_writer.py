@@ -266,9 +266,17 @@ def _insertion_alt(mtype: str, vcf_version: str) -> str:
     return "<INS>"
 
 
+_VCF_SVTYPE: dict[str, str] = {
+    "insertion":   "INS",
+    "deletion":    "DEL",
+    "inversion":   "INV",
+    "duplication": "DUP",
+}
+
+
 def _build_info(sv_type: str, svlen: int, end: int, mtype: str, meta: dict) -> str:
     parts = [
-        f"SVTYPE={sv_type.upper()}",
+        f"SVTYPE={_VCF_SVTYPE.get(sv_type, sv_type.upper())}",
         f"SVLEN={svlen}",
         f"END={end}",
         f"MECHANISM={mtype}",

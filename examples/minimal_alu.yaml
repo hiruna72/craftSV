@@ -51,6 +51,13 @@ on_capacity_exceeded: reduce
 # Remove this line (or set to null) for genome-wide placement.
 # allowed_chromosomes: [chr1, chr2, chr3]
 
+# Minimum EN site quality score for TPRT placement (optional).
+# Score = 1 - mismatches/6 from the TTTTAA consensus:
+#   1.0   = perfect match (TTTTAA / TTAAAA only)
+#   0.833 = at most 1 mismatch
+#   0.667 = at most 2 mismatches (default: no filter)
+# min_en_site_quality: 1.0
+
 svs:
   # Simulate 10 Alu retrotranspositions.
   #
@@ -58,7 +65,9 @@ svs:
   # Use 'haplotype: 1' or 'haplotype: 2' to pin all to a specific haplotype.
   #
   # 'subfamily' selects which Alu subfamily to use as the source element.
-  # Available: AluYa5 | AluYb8 | AluY | AluSx | AluJb
+  # Young/active:  AluYa5 | AluYb8 | AluYb9 | AluYa8 | AluY
+  # High-copy:     AluSx  | AluSp  | AluSq2 | AluSg
+  # Ancient:       AluJb
   - type: retrotransposition_alu
     count: 10
     haplotype: random

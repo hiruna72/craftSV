@@ -267,3 +267,27 @@ class TestCraftSVConfig:
         d["allowed_chromosomes"] = ["chr1"]
         cfg = CraftSVConfig(**d)
         assert cfg.allowed_chromosomes == ["chr1"]
+
+    def test_min_en_site_quality_defaults_to_none(self, tmp_path):
+        cfg = CraftSVConfig(**_minimal_cfg(tmp_path, [
+            {"type": "nahr_deletion", "count": 1}
+        ]))
+        assert cfg.min_en_site_quality is None
+
+    def test_min_en_site_quality_accepts_valid_value(self, tmp_path):
+        d = _minimal_cfg(tmp_path, [{"type": "nahr_deletion", "count": 1}])
+        d["min_en_site_quality"] = 0.85
+        cfg = CraftSVConfig(**d)
+        assert cfg.min_en_site_quality == pytest.approx(0.85)
+
+    def test_min_en_site_quality_rejects_above_one(self, tmp_path):
+        d = _minimal_cfg(tmp_path, [{"type": "nahr_deletion", "count": 1}])
+        d["min_en_site_quality"] = 1.5
+        with pytest.raises(ValidationError):
+            CraftSVConfig(**d)
+
+    def test_min_en_site_quality_rejects_below_zero(self, tmp_path):
+        d = _minimal_cfg(tmp_path, [{"type": "nahr_deletion", "count": 1}])
+        d["min_en_site_quality"] = -0.1
+        with pytest.raises(ValidationError):
+            CraftSVConfig(**d)
