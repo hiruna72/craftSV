@@ -237,6 +237,13 @@ craftSV's unique contribution is the mechanism engine that sits between "what to
 - **[VISOR](https://github.com/davidlaewen/VISOR)** — genome modification using the `.h1.bed` / `.h2.bed` files
 - **[insilicoSV](https://github.com/PopicLab/insilicoSV)** — genome modification using `truth.vcf` (VCF input mode)
 
+## Benchmarks
+
+Preliminary validation benchmarks on T2T-CHM13 chr1 using VISOR + PBSIM3 (perfect HiFi reads) + Sniffles2 + TLDR:
+
+- [Alu retrotransposition — chr1, 200 insertions](docs/benchmarks/retroposition_alu.md)
+- [L1 retrotransposition — chr1, 50 insertions](docs/benchmarks/retroposition_l1.md)
+
 ## Acknowledgements
 
 The research gap that craftSV addresses — the absence of mechanism-aware SV simulation — was identified with assistance from [Claude Code](https://claude.ai/code) (Anthropic). The overall architecture and all key design decisions (mechanism engine design, genome scanning model, coordinated placement strategy, output format hierarchy) were made by the author. Claude Code was used extensively in the implementation: writing code, tests, and documentation across all development cycles.
