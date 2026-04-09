@@ -1,4 +1,4 @@
-# craftSV Alu Benchmark — chr1_alu2
+# craftSV Alu Benchmark — chr1_alu
 
 > **Note:** This is a preliminary benchmark on a single chromosome (T2T-CHM13 chr1) with a small SV set (200 insertions) and perfect simulated reads. It is intended to validate the structural correctness of craftSV's output, not to provide an exhaustive evaluation of caller performance. Minor discrepancies in TSD/poly-A metrics reflect known caller limitations rather than simulation errors.
 
