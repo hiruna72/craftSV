@@ -1,12 +1,10 @@
 # craftSV
-
 Mechanism-driven structural variant simulator. Constructs each SV with its full biological hallmarks — TSDs, poly-A tails, NAHR crossover junctions, truncation state — enabling benchmarking of annotation, MEI-calling, and clinical interpretation tools that depend on structural realism.
 
 ## Why craftSV?
-
 Most SV simulators parameterise SVs by size and position. craftSV instead models the underlying biological *mechanism*, so every insertion carries the hallmarks that a real caller must detect: target site duplications flanking a retrotransposon insertion, poly-A tails, correct element orientation, and EN-site sequence context. This makes simulated SVs indistinguishable in structure from real ones, improving the validity of benchmarks.
 
-## Where craftSV fits
+## Where craftSV fits?
 craftSV's unique contribution is the mechanism engine that sits between "what to simulate" (BVSim/SoMaCX) and "how to inject it" (insilicoSV/VISOR) — constructing each SV with the structural hallmarks that real callers and annotation tools depend on.
 
 #### Upstream tools
@@ -19,7 +17,6 @@ craftSV's unique contribution is the mechanism engine that sits between "what to
 - **[insilicoSV](https://github.com/PopicLab/insilicoSV)** — genome modification using `truth.vcf` (VCF input mode)
 
 ## Benchmarks
-
 Preliminary validation benchmarks on T2T-CHM13 chr1 using VISOR + PBSIM3 (perfect HiFi reads) + Sniffles2 + TLDR:
 
 - [Alu retrotransposition — chr1, 200 insertions](docs/benchmarks/retroposition_alu.md)
