@@ -6,6 +6,25 @@ Mechanism-driven structural variant simulator. Constructs each SV with its full 
 
 Most SV simulators parameterise SVs by size and position. craftSV instead models the underlying biological *mechanism*, so every insertion carries the hallmarks that a real caller must detect: target site duplications flanking a retrotransposon insertion, poly-A tails, correct element orientation, and EN-site sequence context. This makes simulated SVs indistinguishable in structure from real ones, improving the validity of benchmarks.
 
+## Where craftSV fits
+craftSV's unique contribution is the mechanism engine that sits between "what to simulate" (BVSim/SoMaCX) and "how to inject it" (insilicoSV/VISOR) — constructing each SV with the structural hallmarks that real callers and annotation tools depend on.
+
+#### Upstream tools
+- **[BVSim](https://github.com/YongyiLuo98/BVSim)** — data-driven SV distribution modelling learned from population data (gnomAD, etc.). Outputs realistic SV counts, size distributions, and positional biases that can be converted into a craftSV config. Planned future integration as an automated Layer 1 config generator.
+- **[TEvarSim](https://github.com/daweili-lab/TEvarSim)** — an all-in-one TE variant simulator (genome generation, read simulation, VCF comparison) that includes support for real TE sequences derived from pangenome graphs. These pangenome-extracted sequences can serve as an alternative element sequence library alongside the built-in DFAM consensus sequences in `craftsv/data/element_db/`.
+- **[SoMaCX](https://github.com/timothyjamesbecker/somacx)** — generative SV modelling for cancer heterogeneity, using distributions learned from real cancer data to produce realistic somatic SV spectra. Can inform craftSV configs with realistic somatic SV counts, types, and regional distribution patterns.
+
+#### Downstream tools
+- **[VISOR](https://github.com/davidlaewen/VISOR)** — genome modification using the `.h1.bed` / `.h2.bed` files
+- **[insilicoSV](https://github.com/PopicLab/insilicoSV)** — genome modification using `truth.vcf` (VCF input mode)
+
+## Benchmarks
+
+Preliminary validation benchmarks on T2T-CHM13 chr1 using VISOR + PBSIM3 (perfect HiFi reads) + Sniffles2 + TLDR:
+
+- [Alu retrotransposition — chr1, 200 insertions](docs/benchmarks/retroposition_alu.md)
+- [L1 retrotransposition — chr1, 50 insertions](docs/benchmarks/retroposition_l1.md)
+
 ## Installation
 
 **Requirements:** Python 3.11+
@@ -212,7 +231,7 @@ svs:
 
 See `examples/` for complete annotated configs.
 
-## Running tests
+<!-- ## Running tests
 
 ```bash
 # All tests
@@ -225,24 +244,7 @@ pytest tests/unit/primitives/test_sequence_ops.py -v
 pytest --cov=craftsv --cov-report=term-missing
 ```
 
-## Where craftSV fits
-craftSV's unique contribution is the mechanism engine that sits between "what to simulate" (BVSim/SoMaCX) and "how to inject it" (insilicoSV/VISOR) — constructing each SV with the structural hallmarks that real callers and annotation tools depend on.
-
-#### Upstream tools
-- **[BVSim](https://github.com/YongyiLuo98/BVSim)** — data-driven SV distribution modelling learned from population data (gnomAD, etc.). Outputs realistic SV counts, size distributions, and positional biases that can be converted into a craftSV config. Planned future integration as an automated Layer 1 config generator.
-- **[TEvarSim](https://github.com/daweili-lab/TEvarSim)** — an all-in-one TE variant simulator (genome generation, read simulation, VCF comparison) that includes support for real TE sequences derived from pangenome graphs. These pangenome-extracted sequences can serve as an alternative element sequence library alongside the built-in DFAM consensus sequences in `craftsv/data/element_db/`.
-- **[SoMaCX](https://github.com/timothyjamesbecker/somacx)** — generative SV modelling for cancer heterogeneity, using distributions learned from real cancer data to produce realistic somatic SV spectra. Can inform craftSV configs with realistic somatic SV counts, types, and regional distribution patterns.
-
-#### Downstream tools
-- **[VISOR](https://github.com/davidlaewen/VISOR)** — genome modification using the `.h1.bed` / `.h2.bed` files
-- **[insilicoSV](https://github.com/PopicLab/insilicoSV)** — genome modification using `truth.vcf` (VCF input mode)
-
-## Benchmarks
-
-Preliminary validation benchmarks on T2T-CHM13 chr1 using VISOR + PBSIM3 (perfect HiFi reads) + Sniffles2 + TLDR:
-
-- [Alu retrotransposition — chr1, 200 insertions](docs/benchmarks/retroposition_alu.md)
-- [L1 retrotransposition — chr1, 50 insertions](docs/benchmarks/retroposition_l1.md)
+ -->
 
 ## Acknowledgements
 
