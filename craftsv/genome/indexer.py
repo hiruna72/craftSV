@@ -269,17 +269,49 @@ def index_stored_genome_path(index_dir: str | Path) -> str | None:
         return None
 
 
+def parse_bed_regions(bed_path: str | Path) -> list[tuple[str, int, int]]:
+    """Parse a BED file and return a list of (chrom, start, end) tuples.
+
+    Coordinates are 0-based half-open (standard BED convention).  Header
+    lines starting with ``track``, ``browser``, or ``#`` are skipped.
+    Lines with fewer than 3 fields are skipped silently.
+    """
+    regions: list[tuple[str, int, int]] = []
+    with open(bed_path, encoding="utf-8") as fh:
+        for line in fh:
+            line = line.rstrip("\n")
+            if not line or line.startswith(("#", "track", "browser")):
+                continue
+            fields = line.split("\t")
+            if len(fields) < 3:
+                continue
+            chrom = fields[0]
+            try:
+                start = int(fields[1])
+                end   = int(fields[2])
+            except ValueError:
+                continue
+            if end > start:
+                regions.append((chrom, start, end))
+    return regions
+
+
 def load_en_sites(
     index_dir: str | Path,
     *,
-    allowed_chroms: list[str] | None = None,
-    min_quality: float | None = None,
+    allowed_chroms:  list[str] | None = None,
+    min_quality:     float | None = None,
+    allowed_regions: list[tuple[str, int, int]] | None = None,
 ) -> "EnSiteArray | FilteredEnSiteArray":
     """Load EN candidate sites from a pre-built index directory.
 
     Returns an EnSiteArray (or FilteredEnSiteArray when any filter is active)
     backed by en_sites.npz.  If the npz is absent or older than the TSV it is
     regenerated automatically (one-time operation, logged at WARNING).
+
+    All active filters are combined with AND logic into a single boolean mask
+    before a single ``np.where`` call — no MotifSite objects are materialised
+    during filtering.
 
     Parameters
     ----------
@@ -294,6 +326,11 @@ def load_en_sites(
         ``1 - degeneracy / motif_length`` (perfect TTTTAA = 1.0, one
         mismatch ≈ 0.833, two mismatches ≈ 0.667).  ``None`` includes all
         sites regardless of score.
+    allowed_regions:
+        List of ``(chrom, start, end)`` tuples (0-based half-open, BED
+        convention).  Only EN sites whose position falls within at least one
+        interval are included.  Parse from a BED file with
+        :func:`parse_bed_regions`.  ``None`` applies no region filter.
     """
     index_dir = Path(index_dir)
     tsv_path  = index_dir / _EN_SITES_FILE
@@ -319,7 +356,7 @@ def load_en_sites(
 
     array = EnSiteArray(index_dir)
 
-    if allowed_chroms is None and min_quality is None:
+    if allowed_chroms is None and min_quality is None and allowed_regions is None:
         return array
 
     # Build a combined boolean mask then materialise valid indices once.
@@ -338,6 +375,24 @@ def load_en_sites(
 
     if min_quality is not None:
         mask &= array._score >= min_quality
+
+    if allowed_regions is not None:
+        # Group intervals by chrom_idx to avoid repeated name→index lookups.
+        chrom_to_idx: dict[str, int] = {
+            c: i for i, c in enumerate(array._chroms)
+        }
+        # Build union mask across all intervals.
+        region_mask = np.zeros(len(array._positions), dtype=bool)
+        for chrom, start, end in allowed_regions:
+            ci = chrom_to_idx.get(chrom)
+            if ci is None:
+                continue
+            region_mask |= (
+                (array._chrom_idx == np.uint16(ci))
+                & (array._positions >= np.uint32(start))
+                & (array._positions <  np.uint32(end))
+            )
+        mask &= region_mask
 
     return FilteredEnSiteArray(array, np.where(mask)[0])
 

@@ -25,6 +25,7 @@ from craftsv.genome.indexer import (
     build_index,
     index_is_fresh,
     load_en_sites,
+    parse_bed_regions,
 )
 from craftsv.genome.loader import FastaGenome, GenomeBuild
 from craftsv.models.genomic import Strand
@@ -424,3 +425,91 @@ class TestLoadEnSites:
         for s in sites:
             assert s.chrom == "chr1"
             assert s.score == pytest.approx(1.0)
+
+    # --- allowed_regions filter ---
+
+    def test_region_includes_site_within_interval(self, tmp_path):
+        # TWO_CHROM: chr1 has a perfect site at position 50.
+        idx = tmp_path / "idx"
+        build_index(FastaGenome(TWO_CHROM), idx, en_max_degeneracy=0)
+        # Region fully containing position 50.
+        sites = load_en_sites(idx, allowed_regions=[("chr1", 40, 60)])
+        assert len(sites) >= 1
+        for s in sites:
+            assert s.chrom == "chr1"
+            assert 40 <= s.position < 60
+
+    def test_region_excludes_site_outside_interval(self, tmp_path):
+        # Position 50 excluded by [100, 200).
+        idx = tmp_path / "idx"
+        build_index(FastaGenome(TWO_CHROM), idx, en_max_degeneracy=0)
+        sites = load_en_sites(idx, allowed_regions=[("chr1", 100, 200)])
+        for s in sites:
+            assert s.chrom == "chr1"
+            assert 100 <= s.position < 200
+
+    def test_region_unknown_chrom_gives_empty(self, tmp_path):
+        idx = tmp_path / "idx"
+        build_index(FastaGenome(TWO_CHROM), idx, en_max_degeneracy=0)
+        sites = load_en_sites(idx, allowed_regions=[("chrZ", 0, 300)])
+        assert len(sites) == 0
+
+    def test_region_combined_with_allowed_chroms(self, tmp_path):
+        # Region on chr2 but allowed_chroms restricts to chr1 → empty.
+        idx = tmp_path / "idx"
+        build_index(FastaGenome(TWO_CHROM), idx, en_max_degeneracy=0)
+        sites = load_en_sites(
+            idx,
+            allowed_chroms=["chr1"],
+            allowed_regions=[("chr2", 140, 160)],
+        )
+        assert len(sites) == 0
+
+    def test_region_multiple_intervals_union(self, tmp_path):
+        # chr1@50 + chr2@150 — two disjoint intervals, one per chrom.
+        idx = tmp_path / "idx"
+        build_index(FastaGenome(TWO_CHROM), idx, en_max_degeneracy=0)
+        sites = load_en_sites(
+            idx,
+            allowed_regions=[("chr1", 40, 60), ("chr2", 140, 160)],
+        )
+        chroms = {s.chrom for s in sites}
+        assert "chr1" in chroms
+        assert "chr2" in chroms
+
+
+class TestParseBedRegions:
+    def test_parses_standard_bed(self, tmp_path):
+        bed = tmp_path / "regions.bed"
+        bed.write_text("chr1\t100\t200\nchrchr2\t300\t400\n")
+        regions = parse_bed_regions(bed)
+        assert regions == [("chr1", 100, 200), ("chrchr2", 300, 400)]
+
+    def test_skips_header_lines(self, tmp_path):
+        bed = tmp_path / "r.bed"
+        bed.write_text(
+            "track name=centromeres\n"
+            "browser position chr1:1-1000\n"
+            "# comment\n"
+            "chr1\t0\t500\n"
+        )
+        regions = parse_bed_regions(bed)
+        assert regions == [("chr1", 0, 500)]
+
+    def test_skips_malformed_lines(self, tmp_path):
+        bed = tmp_path / "r.bed"
+        bed.write_text("chr1\t100\t200\nchr1\tonlytwofields\nchr2\t0\t50\n")
+        regions = parse_bed_regions(bed)
+        assert ("chr1", 100, 200) in regions
+        assert ("chr2", 0, 50) in regions
+
+    def test_skips_zero_length_intervals(self, tmp_path):
+        bed = tmp_path / "r.bed"
+        bed.write_text("chr1\t100\t100\nchr1\t200\t300\n")
+        regions = parse_bed_regions(bed)
+        assert regions == [("chr1", 200, 300)]
+
+    def test_empty_file_returns_empty_list(self, tmp_path):
+        bed = tmp_path / "r.bed"
+        bed.write_text("")
+        assert parse_bed_regions(bed) == []

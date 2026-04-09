@@ -44,13 +44,14 @@ from craftsv.config.parser import ConfigParseError, expand_config, load_config
 from craftsv.config.validator import validate_config
 from craftsv.export.bed_writer import write_bed
 from craftsv.export.json_writer import write_json
-from craftsv.export.vcf_writer import write_vcf
+from craftsv.export.vcf_writer import bgzip_and_index, write_vcf
 from craftsv.genome.indexer import (
     build_index,
     index_has_data,
     index_is_fresh,
     index_stored_genome_path,
     load_en_sites,
+    parse_bed_regions,
 )
 from craftsv.genome.loader import load_genome
 from craftsv.mechanisms.executor import MechanismExecutor
@@ -99,6 +100,12 @@ def main(argv: list[str] | None = None) -> int:
     if not hasattr(args, "func"):
         parser.print_help()
         return 1
+
+    try:
+        _version = importlib.metadata.version("craftsv")
+    except importlib.metadata.PackageNotFoundError:
+        _version = "unknown"
+    print(f"craftSV {_version}")
 
     t0 = time.perf_counter()
     try:
@@ -215,18 +222,25 @@ def _cmd_run(args: argparse.Namespace) -> int:
     needs_en = any(e.type in _TPRT_TYPES for e in entries)
     allowed_chroms  = config.allowed_chromosomes   # None = genome-wide
     min_en_quality  = config.min_en_site_quality   # None = no quality filter
+    allowed_regions = (
+        parse_bed_regions(config.allowed_regions_bed)
+        if config.allowed_regions_bed is not None else None
+    )
     if needs_en:
         with _stage("Loading EN sites"):
             en_sites = load_en_sites(
                 index_dir,
                 allowed_chroms=allowed_chroms,
                 min_quality=min_en_quality,
+                allowed_regions=allowed_regions,
             )
             parts = []
             if allowed_chroms:
                 parts.append(f"{len(allowed_chroms)} chrom(s)")
             if min_en_quality is not None:
                 parts.append(f"quality≥{min_en_quality}")
+            if allowed_regions is not None:
+                parts.append(f"{len(allowed_regions)} BED region(s)")
             suffix = f" (filtered: {', '.join(parts)})" if parts else ""
             print(f"  {len(en_sites):,} EN sites loaded{suffix} ",
                   end="", flush=True, file=sys.stderr)
@@ -239,6 +253,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
                 on_capacity_exceeded=config.on_capacity_exceeded,
                 en_sites=en_sites if needs_en else None,
                 allowed_chroms=allowed_chroms,
+                allowed_regions=allowed_regions,
             )
     except FeasibilityError as exc:
         print(f"Feasibility error: {exc}", file=sys.stderr)
@@ -271,10 +286,13 @@ def _cmd_run(args: argparse.Namespace) -> int:
             min_sv_distance=config.min_sv_distance,
             en_sites=en_sites if needs_en else None,
             allowed_chroms=allowed_chroms,
+            allowed_regions=allowed_regions,
         )
+    n_hap1 = sum(1 for r in result.placed if r.entry.haplotype == 1)
+    n_hap2 = sum(1 for r in result.placed if r.entry.haplotype == 2)
     print(
-        f"  placed: {result.n_placed}  failed: {result.n_failed}  "
-        f"success rate: {result.success_rate:.1%}",
+        f"  placed: {result.n_placed}  (hap1: {n_hap1}  hap2: {n_hap2})  "
+        f"failed: {result.n_failed}  success rate: {result.success_rate:.1%}",
         file=sys.stderr,
     )
 
@@ -284,14 +302,16 @@ def _cmd_run(args: argparse.Namespace) -> int:
         write_json(result, json_path)
 
     vcf_path = out_dir / "truth.vcf"
+    contig_lengths = {c: genome.chromosome_length(c) for c in genome.chromosomes}
     with _stage(f"VCF   → {vcf_path}"):
-        contig_lengths = {c: genome.chromosome_length(c) for c in genome.chromosomes}
         write_vcf(json_path, vcf_path, vcf_version=args.vcf_version,
                   contig_lengths=contig_lengths)
+    with _stage(f"VCF   → {vcf_path}.gz  (bgzip + tabix)"):
+        bgzip_and_index(vcf_path)
 
     bed_base = out_dir / "truth"
-    with _stage(f"BED   → {bed_base}.h1.bed  {bed_base}.h2.bed"):
-        write_bed(json_path, bed_base)
+    with _stage(f"VISOR BED → {bed_base}.h1.bed  {bed_base}.h2.bed"):
+        write_bed(json_path, bed_base, contig_order=list(contig_lengths))
 
     return 0
 
@@ -383,20 +403,27 @@ def _cmd_validate(args: argparse.Namespace) -> int:
     from craftsv.placement.feasibility import _TPRT_TYPES
     en_sites: list = []
     needs_en = any(e.type in _TPRT_TYPES for e in entries)
-    allowed_chroms = config.allowed_chromosomes
-    min_en_quality = config.min_en_site_quality
+    allowed_chroms  = config.allowed_chromosomes
+    min_en_quality  = config.min_en_site_quality
+    allowed_regions = (
+        parse_bed_regions(config.allowed_regions_bed)
+        if config.allowed_regions_bed is not None else None
+    )
     if needs_en:
         with _stage("Loading EN sites"):
             en_sites = load_en_sites(
                 index_dir,
                 allowed_chroms=allowed_chroms,
                 min_quality=min_en_quality,
+                allowed_regions=allowed_regions,
             )
             parts = []
             if allowed_chroms:
                 parts.append(f"{len(allowed_chroms)} chrom(s)")
             if min_en_quality is not None:
                 parts.append(f"quality≥{min_en_quality}")
+            if allowed_regions is not None:
+                parts.append(f"{len(allowed_regions)} BED region(s)")
             suffix = f" (filtered: {', '.join(parts)})" if parts else ""
             print(f"  {len(en_sites):,} EN sites loaded{suffix} ",
                   end="", flush=True, file=sys.stderr)
@@ -409,6 +436,7 @@ def _cmd_validate(args: argparse.Namespace) -> int:
                 on_capacity_exceeded=config.on_capacity_exceeded,
                 en_sites=en_sites if needs_en else None,
                 allowed_chroms=allowed_chroms,
+                allowed_regions=allowed_regions,
             )
     except FeasibilityError as exc:
         print(f"\nFeasibility error: {exc}", file=sys.stderr)
@@ -516,6 +544,8 @@ def _cmd_list_mechanisms(_args: argparse.Namespace) -> int:
 def _cmd_generate_vcf(args: argparse.Namespace) -> int:
     with _stage(f"Writing VCF (v{args.vcf_version}) → {args.output}"):
         write_vcf(args.input, args.output, vcf_version=args.vcf_version)
+    with _stage(f"VCF   → {args.output}.gz  (bgzip + tabix)"):
+        bgzip_and_index(args.output)
     return 0
 
 
@@ -524,7 +554,7 @@ def _cmd_generate_vcf(args: argparse.Namespace) -> int:
 # ---------------------------------------------------------------------------
 
 def _cmd_generate_bed(args: argparse.Namespace) -> int:
-    with _stage(f"Writing BED → {args.output}.h1.bed  {args.output}.h2.bed"):
+    with _stage(f"VISOR BED → {args.output}.h1.bed  {args.output}.h2.bed"):
         write_bed(args.input, args.output)
     return 0
 

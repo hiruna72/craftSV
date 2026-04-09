@@ -291,3 +291,23 @@ class TestCraftSVConfig:
         d["min_en_site_quality"] = -0.1
         with pytest.raises(ValidationError):
             CraftSVConfig(**d)
+
+    def test_allowed_regions_bed_defaults_to_none(self, tmp_path):
+        cfg = CraftSVConfig(**_minimal_cfg(tmp_path, [
+            {"type": "nahr_deletion", "count": 1}
+        ]))
+        assert cfg.allowed_regions_bed is None
+
+    def test_allowed_regions_bed_accepts_existing_file(self, tmp_path):
+        bed = tmp_path / "regions.bed"
+        bed.write_text("chr1\t0\t1000\n")
+        d = _minimal_cfg(tmp_path, [{"type": "nahr_deletion", "count": 1}])
+        d["allowed_regions_bed"] = str(bed)
+        cfg = CraftSVConfig(**d)
+        assert cfg.allowed_regions_bed == bed
+
+    def test_allowed_regions_bed_rejects_missing_file(self, tmp_path):
+        d = _minimal_cfg(tmp_path, [{"type": "nahr_deletion", "count": 1}])
+        d["allowed_regions_bed"] = str(tmp_path / "no_such.bed")
+        with pytest.raises(ValidationError, match="does not exist"):
+            CraftSVConfig(**d)

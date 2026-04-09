@@ -124,6 +124,7 @@ def assess_feasibility(
     *,
     en_sites:             list[Any] | None = None,
     allowed_chroms:       list[str] | None = None,
+    allowed_regions:      list[tuple[str, int, int]] | None = None,
 ) -> FeasibilityReport:
     """Check candidate site availability against requested SV counts.
 
@@ -159,7 +160,8 @@ def assess_feasibility(
 
     # Count available sites — use pre-loaded list when provided.
     en_available = _count_en_sites(
-        index_dir, en_sites=en_sites, allowed_chroms=allowed_chroms
+        index_dir, en_sites=en_sites,
+        allowed_chroms=allowed_chroms, allowed_regions=allowed_regions,
     )
 
     # Count requested SVs per mechanism type.
@@ -217,19 +219,25 @@ def assess_feasibility(
 def _count_en_sites(
     index_dir: Path,
     *,
-    en_sites:       list | None      = None,
-    allowed_chroms: list[str] | None = None,
+    en_sites:        list | None                        = None,
+    allowed_chroms:  list[str] | None                  = None,
+    allowed_regions: list[tuple[str, int, int]] | None = None,
 ) -> int:
     """Return the number of EN candidate sites in the index.
 
     If *en_sites* is provided it is used directly (no disk read).
-    *allowed_chroms* is forwarded to load_en_sites() only when loading from
-    disk; when en_sites is pre-loaded it is assumed to already be filtered.
+    *allowed_chroms* and *allowed_regions* are forwarded to load_en_sites()
+    only when loading from disk; pre-loaded en_sites are assumed to already
+    be filtered.
     """
     if en_sites is not None:
         return len(en_sites)
     try:
-        return len(load_en_sites(index_dir, allowed_chroms=allowed_chroms))
+        return len(load_en_sites(
+            index_dir,
+            allowed_chroms=allowed_chroms,
+            allowed_regions=allowed_regions,
+        ))
     except FileNotFoundError:
         return 0
 

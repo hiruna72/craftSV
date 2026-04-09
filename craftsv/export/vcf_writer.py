@@ -73,7 +73,11 @@ def write_vcf(
     sample_name:    str = "SAMPLE",
     contig_lengths: dict[str, int] | None = None,
 ) -> Path:
-    """Write a VCF from a craftsv_output.json file.
+    """Write a sorted VCF from a craftsv_output.json file.
+
+    Records are sorted by (contig order, POS).  When *contig_lengths* is
+    provided the contig order matches the genome; otherwise contigs are sorted
+    by first appearance among placed records.
 
     Parameters
     ----------
@@ -88,8 +92,7 @@ def write_vcf(
     contig_lengths:
         Optional dict mapping chromosome name → length.  When provided,
         ``##contig=<ID=…,length=…>`` lines are written in the header (required
-        by bcftools sort / tabix).  When absent, contig names are derived from
-        the placed records and written without a length field.
+        by tabix) and used for sort order.
 
     Returns
     -------
@@ -107,7 +110,7 @@ def write_vcf(
     records = load_json(json_path)
     placed  = [r for r in records if r["status"] == "placed"]
 
-    # Determine contig order for the header.
+    # Determine contig order for the header and sort key.
     if contig_lengths is not None:
         contigs: list[tuple[str, int | None]] = [
             (c, contig_lengths[c]) for c in contig_lengths
@@ -126,15 +129,42 @@ def write_vcf(
                         seen[c] = None
         contigs = [(c, None) for c in seen]
 
+    chrom_order = {c: i for i, (c, _) in enumerate(contigs)}
+
+    # Collect and sort all variant lines.
+    variant_lines: list[tuple[int, int, str]] = []  # (chrom_idx, pos, line)
+    for rec in placed:
+        for line in _record_to_vcf_lines(rec, vcf_version):
+            fields = line.split("\t", 2)
+            chrom  = fields[0]
+            pos    = int(fields[1])
+            variant_lines.append((chrom_order.get(chrom, len(chrom_order)), pos, line))
+    variant_lines.sort(key=lambda t: (t[0], t[1]))
+
     vcf_path = Path(vcf_path)
     with open(vcf_path, "w", encoding="utf-8") as fh:
         _write_header(fh, vcf_version, sample_name, contigs)
-        for rec in placed:
-            lines = _record_to_vcf_lines(rec, vcf_version)
-            for line in lines:
-                fh.write(line + "\n")
+        for _, _, line in variant_lines:
+            fh.write(line + "\n")
 
     return vcf_path
+
+
+def bgzip_and_index(vcf_path: str | Path) -> tuple[Path, Path]:
+    """Compress *vcf_path* with bgzip and build a tabix index via pysam.
+
+    Creates ``<vcf>.gz`` and ``<vcf>.gz.tbi`` alongside the plain VCF.
+    Returns ``(gz_path, tbi_path)``.
+    """
+    import pysam
+
+    vcf_path = Path(vcf_path)
+    gz_path  = Path(str(vcf_path) + ".gz")
+
+    pysam.tabix_compress(str(vcf_path), str(gz_path), force=True)
+    pysam.tabix_index(str(gz_path), preset="vcf", force=True)
+
+    return gz_path, gz_path.with_suffix(".gz.tbi")
 
 
 # ---------------------------------------------------------------------------

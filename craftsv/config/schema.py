@@ -212,11 +212,25 @@ class CraftSVConfig(BaseModel):
     # two mismatches ≈ 0.667. None means no quality filter (default).
     min_en_site_quality: float | None = Field(default=None, ge=0.0, le=1.0)
 
+    # BED file of genomic regions to restrict TPRT EN site selection to.
+    # Only EN sites whose position falls within one of these intervals are
+    # used for feasibility and placement. Intervals are 0-based half-open
+    # (standard BED). Combines with allowed_chromosomes and
+    # min_en_site_quality via AND logic. None means no region filter.
+    allowed_regions_bed: Path | None = None
+
     @field_validator("element_db")
     @classmethod
     def element_db_must_exist(cls, v: Path | None) -> Path | None:
         if v is not None and not v.exists():
             raise ValueError(f"element_db path does not exist: {v}")
+        return v
+
+    @field_validator("allowed_regions_bed")
+    @classmethod
+    def allowed_regions_bed_must_exist(cls, v: Path | None) -> Path | None:
+        if v is not None and not v.exists():
+            raise ValueError(f"allowed_regions_bed path does not exist: {v}")
         return v
 
     # Mixed list: simple and/or explicit entries.

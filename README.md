@@ -33,23 +33,14 @@ craftsv list-mechanisms
 
 ## Quick start
 
-### 1. Get a reference genome
+### 1. Write a config
 
-craftSV requires a reference FASTA. GRCh38 and T2T-CHM13 are both supported.
-
-```bash
-# Example: download GRCh38 from NCBI (adjust URL for your preferred source)
-# Plain or bgzip-compressed FASTA both work.
-```
-
-### 2. Write a config
-
-Copy `examples/minimal_alu.yaml` and edit the `genome.path` and `index_dir` fields:
+craftSV requires a reference FASTA (T2T-CHM13 or GRCh38; plain or bgzip-compressed). Copy `examples/minimal_alu.yaml` and edit the `genome.path` and `index_dir` fields:
 
 ```yaml
 genome:
-  path: /data/refs/GRCh38.fa
-  build: GRCh38
+  path: /data/refs/T2T-CHM13.fa
+  build: T2T-CHM13
   index_dir: /data/refs/craftsv_index
 
 # Path to element consensus FASTA directory.
@@ -66,7 +57,7 @@ svs:
     subfamily: AluYa5
 ```
 
-### 3. Validate before running (recommended)
+### 2. Validate before running (recommended)
 
 ```bash
 craftsv validate my_config.yaml
@@ -74,7 +65,7 @@ craftsv validate my_config.yaml
 
 Prints a feasibility report — shows how many SVs can be placed given the available candidate sites — without performing any placement. Useful before submitting long cluster jobs.
 
-### 4. Run the simulation
+### 3. Run the simulation
 
 ```bash
 craftsv run my_config.yaml
@@ -83,8 +74,9 @@ craftsv run my_config.yaml
 Example stderr output:
 
 ```
+craftSV 0.2.0
 Loading config ... done (0.03s)
-Loading genome  /data/refs/GRCh38.fa ... done (1.21s)
+Loading genome  /data/refs/T2T-CHM13.fa ... done (1.21s)
 Building genome index → /data/refs/craftsv_index ... done (42.3s)
 Loading EN sites ... 34,479,601 EN sites loaded  done (2.15s)
 Feasibility check ... done (0.00s)
@@ -93,10 +85,11 @@ Placing 50 SVs ...
   [ 1/50] craftSV.TPRT.INS.001  chr1:49489173  hap=1  placed  (tried: 1)
   ...
   done (0.45s)
-  placed: 50  failed: 0  success rate: 100.0%
-JSON  → ./my_simulation/craftsv_output.json ... done (0.01s)
-VCF   → ./my_simulation/truth.vcf ... done (0.02s)
-BED   → ./my_simulation/truth.h1.bed  ./my_simulation/truth.h2.bed ... done (0.00s)
+  placed: 50  (hap1: 26  hap2: 24)  failed: 0  success rate: 100.0%
+JSON       → ./my_simulation/craftsv_output.json ... done (0.01s)
+VCF        → ./my_simulation/truth.vcf ... done (0.02s)
+VCF        → ./my_simulation/truth.vcf.gz  (bgzip + tabix) ... done (0.01s)
+VISOR BED  → ./my_simulation/truth.h1.bed  ./my_simulation/truth.h2.bed ... done (0.00s)
 Total: 46.4s
 ```
 
@@ -196,8 +189,8 @@ craftsv generate-bed  -i craftsv_output.json -o truth
 
 ```yaml
 genome:
-  path: /path/to/reference.fa   # required
-  build: GRCh38                  # GRCh38 | T2T-CHM13 | unknown
+  path: /path/to/reference.fa   # required; T2T-CHM13 or GRCh38 recommended
+  build: T2T-CHM13               # GRCh38 | T2T-CHM13 | unknown
   index_dir: /path/to/idx        # required
 
 element_db: craftsv/data/element_db  # path to consensus FASTA dir; required for TPRT mechanisms
@@ -208,6 +201,7 @@ min_sv_distance: 10000           # minimum bp between any two SVs on same haplot
 on_capacity_exceeded: reduce     # reduce | relax | degrade | fail
 allowed_chromosomes: [chr1, chrX]  # optional; restrict all SVs to these chromosomes
 min_en_site_quality: 0.833       # optional; minimum EN site score [0.0–1.0]; 1.0=perfect TTTTAA, 0.833≈1 mismatch
+allowed_regions_bed: /path/to/regions.bed  # optional; restrict EN site selection to BED intervals (0-based half-open)
 
 svs:
   - type: retrotransposition_alu
@@ -231,10 +225,15 @@ pytest tests/unit/primitives/test_sequence_ops.py -v
 pytest --cov=craftsv --cov-report=term-missing
 ```
 
-## Downstream tools
+## Where craftSV fits
+craftSV's unique contribution is the mechanism engine that sits between "what to simulate" (BVSim/SoMaCX) and "how to inject it" (insilicoSV/VISOR) — constructing each SV with the structural hallmarks that real callers and annotation tools depend on.
 
-craftSV output is designed for use with:
+#### Upstream tools
+- **[BVSim](https://github.com/YongyiLuo98/BVSim)** — data-driven SV distribution modelling learned from population data (gnomAD, etc.). Outputs realistic SV counts, size distributions, and positional biases that can be converted into a craftSV config. Planned future integration as an automated Layer 1 config generator.
+- **[TEvarSim](https://github.com/daweili-lab/TEvarSim)** — an all-in-one TE variant simulator (genome generation, read simulation, VCF comparison) that includes support for real TE sequences derived from pangenome graphs. These pangenome-extracted sequences can serve as an alternative element sequence library alongside the built-in DFAM consensus sequences in `craftsv/data/element_db/`.
+- **[SoMaCX](https://github.com/timothyjamesbecker/somacx)** — generative SV modelling for cancer heterogeneity, using distributions learned from real cancer data to produce realistic somatic SV spectra. Can inform craftSV configs with realistic somatic SV counts, types, and regional distribution patterns.
 
+#### Downstream tools
 - **[VISOR](https://github.com/davidlaewen/VISOR)** — genome modification using the `.h1.bed` / `.h2.bed` files
 - **[insilicoSV](https://github.com/PopicLab/insilicoSV)** — genome modification using `truth.vcf` (VCF input mode)
 
