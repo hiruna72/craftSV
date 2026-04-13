@@ -514,7 +514,7 @@ def _cmd_index(args: argparse.Namespace) -> int:
 _MECHANISM_STATUS: dict[str, tuple[str, list[str]]] = {
     "retrotransposition_alu":  ("live",  ["subfamily"]),
     "retrotransposition_l1":   ("live",  ["subfamily"]),
-    "retrotransposition_sva":  ("stub",  []),
+    "retrotransposition_sva":  ("live",  ["subfamily"]),
     "nahr_deletion":           ("stub",  []),
     "nahr_inversion":          ("stub",  []),
     "nahr_duplication":        ("stub",  []),

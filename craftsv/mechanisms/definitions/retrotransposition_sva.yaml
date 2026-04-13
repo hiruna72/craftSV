@@ -1,0 +1,317 @@
+mechanism: retrotransposition_sva
+version: "1.0"
+description: >
+  L1-mediated target-primed reverse transcription of an SVA element.
+  SVA (SINE-R/VNTR/Alu) elements are non-autonomous retrotransposons that
+  rely on the L1 enzymatic machinery for retrotransposition. The process
+  is identical to Alu TPRT: L1 endonuclease nicks at a consensus EN site,
+  the SVA poly-A tail primes reverse transcription, and gap fill generates
+  a target site duplication.
+
+  SVA element structure (5'→3'): hexameric repeats → Alu-like domain →
+  VNTR → SINE-R → poly-A. The element is assembled from three DFAM-derived
+  domain databases:
+    SINE_SVA_alu_like.fa  — first 550 bp of each DFAM consensus; includes
+      the hexameric repeat region at fixed copy number (not modeled
+      dynamically) and the Alu-like domain.
+    SINE_SVA_vntr_unit.fa — one representative 49 bp VNTR repeat unit per
+      subfamily extracted from DFAM. The VNTR domain is assembled by
+      repeating this unit a sampled (float) number of times, so that
+      partial repeats at the 3' end of the VNTR are also represented.
+    SINE_SVA_siner.fa     — last 525 bp of each DFAM consensus (SINE-R).
+
+  EN site orientation determines insertion orientation:
+    Minus-strand site (TTAAAA on the reference/plus strand): sense insertion.
+    Novel inserted sequence: TSD + element + poly-A.
+
+    Plus-strand site (TTTTAA on the reference/plus strand): antisense insertion.
+    Novel inserted sequence: RC(element + poly-A) + TSD.
+
+  In both cases the VCF POS is the EN nick position (0-based position +1)
+  and the novel inserted sequence contains exactly one copy of the TSD.
+
+  5-prime truncation: approximately 85% of SVA insertions are 5'-truncated
+  due to incomplete reverse transcription, same mechanism as L1.
+
+references:
+  - "Wang et al. 2005. SVA elements: a hominid-specific retroposon family. Journal of Molecular Biology."
+  - "Ostertag et al. 2003. A newly identified nonautonomous mobile element in humans. Nature Genetics."
+  - "Hancks & Kazazian 2010. SVA retrotransposons: Evolution and genetic instability. Seminars in Cancer Biology."
+  - "Cordaux & Batzer 2009. The impact of retrotransposons on human genome evolution. Nature Reviews Genetics."
+  - "Jurka 1997. Sequence patterns indicate an enzymatic involvement in integration of mammalian retroposons."
+
+parameters:
+  subfamily:
+    type: enum
+    values: [SVA_A, SVA_B, SVA_C, SVA_D, SVA_E, SVA_F]
+    description: >
+      Source SVA subfamily. SVA_D, SVA_E, and SVA_F are the youngest and
+      most actively mobile in humans. SVA_A and SVA_B are older. All
+      sequences are sourced from DFAM (DF000001067–DF000001072) with
+      poly-A tails removed.
+  vntr_count:
+    type: distribution
+    family: uniform
+    min: 7.0
+    max: 52.0
+    description: >
+      Number of 49 bp VNTR repeat units to assemble, sampled as a float.
+      The integer part gives full copies; the fractional part gives a
+      partial copy (floor(frac × 49) bases). De novo SVA insertions span
+      roughly 7–52 copies (343–2548 bp); the DFAM consensus represents
+      approximately 6 copies. Sampled from Uniform[7.0, 52.0].
+  poly_a_length:
+    type: distribution
+    family: normal
+    mean: 40
+    sd: 15
+    min: 10
+    max: 100
+    description: >
+      Full poly-A tail length added after the element body. Consensus
+      sequences are stored without trailing A-runs. Empirical range for
+      de novo SVA insertions: ~10–100 bp (Hancks & Kazazian 2010).
+  tsd_length:
+    type: distribution
+    family: uniform
+    min: 7
+    max: 20
+    description: >
+      Target site duplication length. For minus-strand sites the TSD lies
+      downstream of the EN site; for plus-strand sites it lies upstream.
+  retained_fraction_when_truncated:
+    type: distribution
+    family: uniform
+    min: 0.01
+    max: 0.99
+    description: >
+      Fraction of the element body retained from the 3' end when
+      5'-truncation occurs. Only used when the truncation branch fires
+      (probability 0.85).
+
+steps:
+  - name: target_site
+    operation: scan_motif
+    motif: "TTTTAA"
+    allow_degeneracy: 2
+    strand: both
+    score_by: match_quality
+    description: >
+      L1 endonuclease nicks at TTTTAA and degenerate variants on both
+      strands. Pre-populated by the placement coordinator — pass-through.
+
+  - name: nick_offset
+    operation: conditional
+    condition:
+      equals:
+        - ${target_site.strand}
+        - "-"
+    if_true:
+      operation: identity
+      input: 2
+    if_false:
+      operation: identity
+      input: 4
+    description: >
+      Offset from motif start to the EN nick position.
+      TTAAAA (minus-strand): nick at TT|AAAA → offset 2.
+      TTTTAA (plus-strand):  nick at TTTT|AA → offset 4.
+      Referenced by both nick_position and tsd_sequence.
+
+  - name: nick_position
+    operation: add_int
+    value: ${target_site.position}
+    addend: ${nick_offset}
+    description: >
+      0-based genomic position of the EN nick. Used as insertion position.
+
+  - name: ref_base_at_nick
+    operation: extract_at_site
+    site: ${target_site}
+    length: 1
+    direction: downstream
+    nick_offset: ${nick_offset}
+    description: >
+      Single reference base at the EN nick — used as the VCF REF anchor
+      for both sense and antisense insertions.
+
+  - name: tsd_length
+    operation: sample_integer
+    spec: ${parameters.tsd_length}
+    description: Sample the TSD length.
+
+  - name: tsd_sequence
+    operation: conditional
+    condition:
+      equals:
+        - ${target_site.strand}
+        - "-"
+    if_true:
+      operation: extract_at_site
+      site: ${target_site}
+      length: ${tsd_length}
+      direction: downstream
+      nick_offset: ${nick_offset}
+    if_false:
+      operation: extract_at_site
+      site: ${target_site}
+      length: ${tsd_length}
+      direction: upstream
+      nick_offset: ${nick_offset}
+    description: >
+      Extract TSD from reference at the EN nick.
+      Minus-strand site: TSD downstream (AAAA...).
+      Plus-strand site:  TSD upstream (...TTTT).
+
+  - name: alu_like
+    operation: load_consensus
+    family: SINE/SVA_alu_like
+    subfamily: ${parameters.subfamily}
+    description: >
+      Load the 550 bp alu_like+hex domain for this subfamily from
+      SINE_SVA_alu_like.fa. Hex region is at fixed copy number from DFAM.
+
+  - name: vntr_unit
+    operation: load_consensus
+    family: SINE/SVA_vntr_unit
+    subfamily: ${parameters.subfamily}
+    description: >
+      Load the 49 bp representative VNTR repeat unit for this subfamily
+      from SINE_SVA_vntr_unit.fa.
+
+  - name: vntr_count
+    operation: sample_float
+    spec: ${parameters.vntr_count}
+    description: >
+      Sample the VNTR copy number as a float from Uniform[7.0, 52.0].
+      Fractional part produces a partial repeat at the 3' end of the VNTR.
+
+  - name: vntr_domain
+    operation: repeat_unit
+    unit: ${vntr_unit.sequence}
+    count: ${vntr_count}
+    description: >
+      Assemble the VNTR domain: integer part gives full 49 bp copies,
+      fractional part gives a partial copy. Total ≈ 49 × vntr_count bp.
+
+  - name: siner
+    operation: load_consensus
+    family: SINE/SVA_siner
+    subfamily: ${parameters.subfamily}
+    description: >
+      Load the 525 bp SINE-R domain for this subfamily from
+      SINE_SVA_siner.fa.
+
+  - name: element_body
+    operation: concatenate
+    sequences:
+      - ${alu_like.sequence}
+      - ${vntr_domain}
+      - ${siner.sequence}
+    description: >
+      Assemble the full SVA element body (5'→3'): alu_like + vntr_domain
+      + siner. Total length ≈ 550 + (49 × vntr_count) + 525 bp.
+
+  - name: poly_a_tail
+    operation: repeat_base
+    base: A
+    length:
+      sample_from: ${parameters.poly_a_length}
+    description: Generate the poly-A tail appended to the 3' end.
+
+  - name: retained_fraction
+    operation: conditional
+    condition:
+      probability: 0.85
+    if_true:
+      operation: sample_float
+      spec: ${parameters.retained_fraction_when_truncated}
+    if_false:
+      operation: identity
+      input: 1.0
+    description: >
+      85% of SVA insertions are 5'-truncated (incomplete RT). When
+      truncated: Uniform[0.01, 0.99]. When full-length (15%): 1.0.
+
+  - name: retained_length
+    operation: scale_int
+    value: ${element_body.length}
+    factor: ${retained_fraction}
+    description: Bases retained from the 3' end of the element body.
+
+  - name: truncation_result
+    operation: truncate_5prime
+    sequence: ${element_body}
+    retained_length: ${retained_length}
+    description: >
+      Apply 5'-truncation. Returns TruncationResult with .sequence and
+      .was_truncated.
+
+  - name: element_plus_polya
+    operation: concatenate
+    sequences:
+      - ${truncation_result.sequence}
+      - ${poly_a_tail}
+    description: >
+      (Truncated) element body with poly-A tail. Used as-is for sense
+      insertions; reverse-complemented for antisense.
+
+  - name: rc_element_plus_polya
+    operation: reverse_complement
+    sequence: ${element_plus_polya}
+    description: "Antisense form: RC(element body + poly-A)."
+
+  - name: inserted_sequence
+    operation: conditional
+    condition:
+      equals:
+        - ${target_site.strand}
+        - "-"
+    if_true:
+      operation: concatenate
+      sequences:
+        - ${tsd_sequence}
+        - ${element_plus_polya}
+    if_false:
+      operation: concatenate
+      sequences:
+        - ${rc_element_plus_polya}
+        - ${tsd_sequence}
+    description: >
+      Sense (minus-strand):    TSD + element + poly-A
+      Antisense (plus-strand): RC(element + poly-A) + TSD
+
+  - name: orientation
+    operation: conditional
+    condition:
+      equals:
+        - ${target_site.strand}
+        - "-"
+    if_true:
+      operation: identity
+      input: "sense"
+    if_false:
+      operation: identity
+      input: "antisense"
+
+output:
+  type: insertion
+  chrom: ${target_site.chrom}
+  position: ${nick_position}
+  sequence: ${inserted_sequence}
+  metadata:
+    mechanism: retrotransposition
+    element_family: SINE/SVA
+    subfamily: ${parameters.subfamily}
+    tsd_sequence: ${tsd_sequence}
+    tsd_length: ${tsd_length}
+    poly_a_length: ${poly_a_tail.length}
+    vntr_count: ${vntr_count}
+    vntr_domain_length: ${vntr_domain.length}
+    truncation: ${truncation_result.was_truncated}
+    truncated_length: ${truncation_result.length}
+    full_length: ${element_body.length}
+    en_site_quality: ${target_site.score}
+    en_site_strand: ${target_site.strand}
+    orientation: ${orientation}
+    ref_base_at_nick: ${ref_base_at_nick}

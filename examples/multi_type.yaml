@@ -1,13 +1,14 @@
 # craftSV multi-type example — all currently supported mechanisms
 #
 # Demonstrates a realistic mixed-SV config combining all mechanism types
-# that craftSV supports. Stub mechanisms (SVA, NAHR, tandem repeats) are
+# that craftSV supports. Stub mechanisms (NAHR, tandem repeats) are
 # included with reduced counts — they will produce warnings but not errors,
 # and their counts will pass through optimistically until those mechanisms
 # are fully implemented.
 #
-# NOTE: retrotransposition_alu and retrotransposition_l1 are fully implemented.
-#       SVA, NAHR, and tandem repeat types are stubs.
+# NOTE: retrotransposition_alu, retrotransposition_l1, and retrotransposition_sva
+#       are fully implemented.
+#       NAHR and tandem repeat types are stubs.
 #       See `craftsv list-mechanisms` for current status.
 #
 # Usage:
@@ -65,10 +66,13 @@ svs:
     haplotype: random
     subfamily: L1HS        # most active human-specific subfamily
 
-  # stub — implemented in Cycle 9
+  # SVA — fully implemented; ~85% of insertions are 5'-truncated
+  # VNTR copy number sampled from Uniform[7.0, 52.0] (fractional counts supported)
+  # Available: SVA_A | SVA_B | SVA_C | SVA_D | SVA_E | SVA_F
   - type: retrotransposition_sva
-    count: 5
+    count: 10
     haplotype: random
+    subfamily: SVA_D          # youngest; most actively mobile in humans
 
   # --- NAHR (non-allelic homologous recombination) ---
   # Requires pairs of segmental duplications; stub until Cycle 10.

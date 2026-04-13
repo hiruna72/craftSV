@@ -98,6 +98,32 @@ def repeat_base(base: str, length: int) -> str:
     return base * length
 
 
+def repeat_unit(unit: str, count: float) -> str:
+    """Repeat a multi-character sequence unit ``count`` times, supporting fractional counts.
+
+    The integer part of ``count`` gives full copies; the fractional part gives
+    a partial copy using the first ``floor(frac * len(unit))`` bases of the unit.
+
+    Used in SVA mechanism definitions to assemble the VNTR domain from a
+    representative 49 bp repeat unit, where ``count`` is sampled from a
+    continuous distribution to model the natural variability in VNTR length.
+
+    >>> repeat_unit("ACGT", 2.5)
+    'ACGTACGTAC'
+    >>> repeat_unit("CCCTAA", 3.0)
+    'CCCTAACCCTAACCCTAA'
+    >>> repeat_unit("ACGT", 0.0)
+    ''
+    """
+    if not unit:
+        raise ValueError("unit must be a non-empty string")
+    if count < 0:
+        raise ValueError(f"count must be >= 0, got {count}")
+    whole = int(count)
+    partial_len = int((count - whole) * len(unit))
+    return unit * whole + unit[:partial_len]
+
+
 def truncate_5prime(sequence: str, retained_length: int) -> TruncationResult:
     """Remove bases from the 5' end, keeping only the 3'-most ``retained_length`` bases.
 

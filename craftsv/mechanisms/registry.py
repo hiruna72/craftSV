@@ -72,6 +72,7 @@ class OperationRegistry:
             invert_5prime_segment,
             load_consensus,
             repeat_base,
+            repeat_unit,
             replicate_with_errors,
             reverse_complement,
             truncate_5prime,
@@ -89,6 +90,7 @@ class OperationRegistry:
         reg.register("invert_5prime_segment", invert_5prime_segment)
         reg.register("load_consensus",        load_consensus)
         reg.register("repeat_base",           repeat_base)
+        reg.register("repeat_unit",           repeat_unit)
         reg.register("replicate_with_errors", replicate_with_errors)
         reg.register("reverse_complement",    reverse_complement)
         reg.register("truncate_5prime",       truncate_5prime)

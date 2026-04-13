@@ -138,7 +138,7 @@ craftsv list-mechanisms
 |-----------|--------|-----------------|
 | `retrotransposition_alu` | **live** | `subfamily` |
 | `retrotransposition_l1` | **live** | `subfamily` |
-| `retrotransposition_sva` | stub (Cycle 9) | — |
+| `retrotransposition_sva` | **live** | `subfamily` |
 | `nahr_deletion` | stub (Cycle 10) | — |
 | `nahr_inversion` | stub (Cycle 10) | — |
 | `nahr_duplication` | stub (Cycle 10) | — |
@@ -170,13 +170,26 @@ craftsv list-mechanisms
 | `L1PA4`   | ~6145 bp | Near-full-length; reconstructed from RepBase |
 | `L1PA8`   | ~6159 bp | Near-full-length; reconstructed from RepBase |
 
-Both mechanisms model both strand orientations:
+**SVA subfamilies available:**
+
+| Subfamily | DFAM accession | Notes |
+|-----------|----------------|-------|
+| `SVA_A`   | DF000001067 | Oldest; rarely mobile |
+| `SVA_B`   | DF000001068 | Older subfamily |
+| `SVA_C`   | DF000001069 | Intermediate age |
+| `SVA_D`   | DF000001070 | Young; actively mobile |
+| `SVA_E`   | DF000001071 | Young; actively mobile |
+| `SVA_F`   | DF000001072 | Youngest; most actively mobile |
+
+SVA elements are assembled dynamically from three domain files: `SINE_SVA_alu_like.fa` (550 bp hex+Alu-like), `SINE_SVA_vntr_unit.fa` (49 bp VNTR unit), `SINE_SVA_siner.fa` (525 bp SINE-R). VNTR copy number is sampled from `Uniform[7.0, 52.0]` with fractional counts supported (partial repeats at the 3' end of the VNTR domain). Hex repeat variability is not modeled (fixed copy number from DFAM). SVA insertions also model **5' truncation** (~85% rate) identical to L1.
+
+All three TPRT mechanisms (Alu, L1, SVA) model both strand orientations:
 - **Sense** (EN nick on minus strand, TTAAAA motif): `TSD + element + poly-A`
 - **Antisense** (EN nick on plus strand, TTTTAA motif): `RC(element + poly-A) + TSD`
 
 Insertion position, TSD direction, and VCF REF anchor all follow from the nick position within the EN motif.
 
-The L1 mechanism additionally models **5' truncation**: ~85% of L1 insertions are 5'-truncated due to incomplete reverse transcription. When truncated, a random fraction of the element is retained from the 3' end (`Uniform[0.01, 0.99]`). The `truncation`, `truncated_length`, and `full_length` metadata fields capture this per-insertion.
+The L1 and SVA mechanisms additionally model **5' truncation**: ~85% of insertions are 5'-truncated due to incomplete reverse transcription. When truncated, a random fraction of the element is retained from the 3' end (`Uniform[0.01, 0.99]`). The `truncation`, `truncated_length`, and `full_length` metadata fields capture this per-insertion.
 
 **L1 sequence database note:** All entries in `LINE_L1.fa` are near-full-length (~6 kb) sourced from RepBase with poly-A tails removed at the TATAAT endpoint. L1PA2–L1PA8 are reconstructed from the RepBase primate L1 5' consensus merged with the corresponding RepBase 3'-end fragment at the 150 bp overlap point.
 
