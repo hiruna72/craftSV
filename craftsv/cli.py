@@ -323,7 +323,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
     contig_lengths = {c: genome.chromosome_length(c) for c in genome.chromosomes}
     with _stage(f"VCF   → {vcf_path}"):
         write_vcf(json_path, vcf_path, vcf_version=args.vcf_version,
-                  contig_lengths=contig_lengths)
+                  contig_lengths=contig_lengths, genome=genome)
     with _stage(f"VCF   → {vcf_path}.gz  (bgzip + tabix)"):
         bgzip_and_index(vcf_path)
 

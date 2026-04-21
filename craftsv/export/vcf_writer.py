@@ -13,6 +13,16 @@ The REF anchor is tsd_sequence[0], which is the reference base at the EN
 cleavage site.  Symbolic alleles (<INS>, <INS:ME:ALU>, …) are used only as
 a fallback when no sequence is present.
 
+ALT alleles for deletions
+--------------------------
+When a genome object is supplied to write_vcf(), the reference sequence is
+fetched and both REF and ALT are set to real bases:
+  REF = anchor_base + deleted_bases   (ref_span + 1 characters)
+  ALT = anchor_base                   (1 character)
+  POS = anchor position (1-based)
+
+Without a genome the symbolic form is used: REF = "N", ALT = "<DEL>".
+
 VCF version differences
 ------------------------
 4.2  — symbolic fallback: <INS>
@@ -34,7 +44,11 @@ Custom INFO tags
 Coordinates
 -----------
 VCF uses 1-based, fully-closed coordinates.  craftSV stores 0-based
-half-open (BED convention).  Conversion: VCF_POS = craftSV_position + 1.
+half-open (BED convention).
+
+  Insertions:  VCF_POS = craftSV_position + 1  (point insertion site)
+  Deletions:   VCF_POS = craftSV_position       (anchor = one before deletion)
+               0-based deletion start == 1-based anchor (the +1 and -1 cancel)
 
 Genotypes
 ---------
@@ -72,6 +86,7 @@ def write_vcf(
     vcf_version:    str = "4.2",
     sample_name:    str = "SAMPLE",
     contig_lengths: dict[str, int] | None = None,
+    genome=None,
 ) -> Path:
     """Write a sorted VCF from a craftsv_output.json file.
 
@@ -93,6 +108,10 @@ def write_vcf(
         Optional dict mapping chromosome name → length.  When provided,
         ``##contig=<ID=…,length=…>`` lines are written in the header (required
         by tabix) and used for sort order.
+    genome:
+        Optional FastaGenome (or any object with a ``fetch(chrom, start, end)``
+        method returning uppercase bases).  When supplied, deletions receive
+        real REF and ALT sequences instead of ``N`` / ``<DEL>``.
 
     Returns
     -------
@@ -134,7 +153,7 @@ def write_vcf(
     # Collect and sort all variant lines.
     variant_lines: list[tuple[int, int, str]] = []  # (chrom_idx, pos, line)
     for rec in placed:
-        for line in _record_to_vcf_lines(rec, vcf_version):
+        for line in _record_to_vcf_lines(rec, vcf_version, genome=genome):
             fields = line.split("\t", 2)
             chrom  = fields[0]
             pos    = int(fields[1])
@@ -204,18 +223,18 @@ def _write_header(
 # Record conversion
 # ---------------------------------------------------------------------------
 
-def _record_to_vcf_lines(rec: dict, vcf_version: str) -> list[str]:
+def _record_to_vcf_lines(rec: dict, vcf_version: str, *, genome=None) -> list[str]:
     sv_type = rec.get("sv_type")
     if sv_type == "translocation":
         return _translocation_lines(rec)
     if sv_type in ("insertion", "deletion", "inversion", "duplication"):
-        return [_single_locus_line(rec, vcf_version)]
+        return [_single_locus_line(rec, vcf_version, genome=genome)]
     return []
 
 
-def _single_locus_line(rec: dict, vcf_version: str) -> str:
+def _single_locus_line(rec: dict, vcf_version: str, *, genome=None) -> str:
     chrom     = rec["chrom"]
-    vcf_pos   = rec["position"] + 1      # 0-based → 1-based
+    vcf_pos   = rec["position"] + 1      # 0-based → 1-based (insertions)
     sv_type   = rec["sv_type"]
     ref_span  = rec.get("ref_span") or 0
     mtype     = rec["type"]
@@ -242,9 +261,17 @@ def _single_locus_line(rec: dict, vcf_version: str) -> str:
             # No sequence stored — fall back to symbolic allele.
             alt = _insertion_alt(mtype, vcf_version)
     elif sv_type == "deletion":
-        svlen = -ref_span
-        end   = vcf_pos + ref_span
-        alt   = "<DEL>"
+        # VCF deletion anchor convention: POS is the base immediately before
+        # the deletion.  0-based deletion start == 1-based anchor, so no +1.
+        vcf_pos = rec["position"]
+        svlen   = -ref_span
+        end     = vcf_pos + ref_span
+        if genome is not None and rec["position"] > 0:
+            # Fetch anchor_base + deleted_bases: [position-1, position+ref_span)
+            ref = genome.fetch(chrom, rec["position"] - 1, rec["position"] + ref_span)
+            alt = ref[0]
+        else:
+            alt = "<DEL>"
     elif sv_type == "inversion":
         svlen = ref_span
         end   = vcf_pos + ref_span
