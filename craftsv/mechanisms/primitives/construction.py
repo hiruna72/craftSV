@@ -66,6 +66,15 @@ def add_int(value: int, addend: int) -> int:
     return int(value) + int(addend)
 
 
+def subtract_int(value: int, subtrahend: int) -> int:
+    """Return value - subtrahend (integer arithmetic).
+
+    Used in tandem repeat contraction YAML to compute the deletion start
+    position: locus_end - deletion_length (trim from the 3′ end of the repeat).
+    """
+    return int(value) - int(subtrahend)
+
+
 def scale_int(value: int, factor: float) -> int:
     """Return max(1, int(value * factor)).
 
@@ -74,3 +83,34 @@ def scale_int(value: int, factor: float) -> int:
     ensures at least one base is retained even for very small factors.
     """
     return max(1, int(int(value) * float(factor)))
+
+
+def subtract_float(value: float, subtrahend: float) -> float:
+    """Return value - subtrahend (floating-point arithmetic).
+
+    Used in tandem repeat YAML to compute delta_copies:
+      expansion  : delta = new_copies - ref_copies  (positive; fed into repeat_unit)
+      contraction: delta = ref_copies - new_copies  (positive; fed into scale_int
+                   to derive deletion_length)
+    """
+    return float(value) - float(subtrahend)
+
+
+def add_float(value: float, addend: float) -> float:
+    """Return value + addend (floating-point arithmetic).
+
+    Used in tandem repeat YAML to compute copies_bound: the minimum new_copies
+    that guarantees at least 1 bp is inserted/deleted (ref ± 1/motif_length).
+    """
+    return float(value) + float(addend)
+
+
+def divide_float(value: float, divisor: float) -> float:
+    """Return value / divisor (floating-point arithmetic).
+
+    Used in tandem repeat YAML to compute copy_step = 1 / motif_length —
+    the minimum copy-number delta that produces ≥1 inserted/deleted base.
+    """
+    if float(divisor) == 0.0:
+        raise ValueError(f"divide_float: divisor is 0")
+    return float(value) / float(divisor)

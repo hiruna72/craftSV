@@ -57,7 +57,7 @@ def _mock_executor(chrom: str = "chr1", position: int = 50) -> MagicMock:
         id="", haplotype=1,
         sv_type=SVType.INSERTION,
         chrom=chrom, position=position,
-        length=0, sequence="AAAA",
+        ref_span=0, sequence="AAAA",
     )
     return executor
 
@@ -72,7 +72,7 @@ def _mock_executor_passthrough() -> MagicMock:
             id=kwargs.get("sv_id", ""), haplotype=kwargs.get("haplotype", 1),
             sv_type=SVType.INSERTION,
             chrom=site.chrom if isinstance(site, MotifSite) else "chr1",
-            position=pos, length=0, sequence="AAAA",
+            position=pos, ref_span=0, sequence="AAAA",
         )
     executor.execute.side_effect = _execute
     return executor

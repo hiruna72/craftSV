@@ -1,0 +1,97 @@
+mechanism: tandem_repeat_expansion
+version: "1.0"
+description: >
+  Population-informed tandem repeat expansion.
+
+  A repeat locus is drawn from the expansion pool (loci where the observed
+  population maximum copy number exceeds the reference copy number). A new
+  copy number is sampled uniformly from [ref_copies, pop_max], giving a
+  locus-specific distribution anchored to real population data. The inserted
+  sequence is the motif repeated for the additional (delta) copy units, with
+  fractional repeats supported (partial copy at the 3' end).
+
+  The expansion pool is pre-filtered from the slim TR catalog produced by
+  tests/scripts/prepare_tr_catalog.py. Each locus carries ref_copies,
+  pop_min, and pop_max derived from column 5 of the original BED file.
+
+  Output: a sequence insertion at the locus start position (0-based).
+  VCF REF is the single reference base at that position; ALT is REF + the
+  inserted sequence (pure insertion VCF representation).
+
+references:
+  - "Gymrek et al. 2016. Abundant contribution of short tandem repeats to gene expression variation in humans. Nature Genetics."
+  - "Willems et al. 2017. Genome-wide profiling of heritable and de novo STR variations. Nature Methods."
+  - "Mousavi et al. 2019. Profiling the genome-wide landscape of tandem repeat expansions. Nucleic Acids Research."
+
+parameters:
+  min_svlen: 1   # minimum inserted/deleted bp; default 1 (any positive change accepted)
+
+steps:
+  - name: target_locus
+    operation: select_repeat_locus
+    description: >
+      Coordinator pre-populates this step with a RepeatLocus drawn from the
+      expansion pool (pop_max > ref_copies). The select_repeat_locus operation
+      is a pass-through — the executor never calls it directly.
+
+  - name: copy_step
+    operation: divide_float
+    value: ${min_svlen}
+    divisor: ${target_locus.motif_length}
+    description: >
+      Minimum copy-number delta that produces ≥min_svlen bases: min_svlen/motif_length.
+      With the default min_svlen=1 this equals 1/motif_length (any positive insertion).
+      Set min_svlen in the SV spec to require a larger minimum (e.g. min_svlen: 50).
+
+  - name: copies_bound
+    operation: add_float
+    value: ${target_locus.ref_copies}
+    addend: ${copy_step}
+    description: >
+      Lower bound for new_copies: ref_copies + 1/motif_length. Guarantees that
+      delta_copies × motif_length ≥ 1 for any sampled new_copies.
+
+  - name: new_copies
+    operation: sample_uniform
+    min: ${copies_bound}
+    max: ${target_locus.pop_max}
+    description: >
+      Sample a new copy number uniformly from [ref_copies + 1/motif_length, pop_max].
+      The lower bound guarantees at least 1 bp inserted. Pool membership ensures
+      pop_max ≥ ref_copies + 1/motif_length.
+
+  - name: delta_copies
+    operation: subtract_float
+    value: ${new_copies}
+    subtrahend: ${target_locus.ref_copies}
+    description: >
+      Number of additional repeat units to insert (new_copies - ref_copies).
+      Always positive for loci in the expansion pool. Fed into repeat_unit
+      as a float count, so fractional partial repeats are supported.
+
+  - name: inserted_sequence
+    operation: repeat_unit
+    unit: ${target_locus.motif}
+    count: ${delta_copies}
+    description: >
+      Build the inserted sequence by repeating the motif delta_copies times.
+      The integer part gives full copies; the fractional part gives a partial
+      copy (floor(frac × motif_length) bases from the 5' end of the motif).
+
+output:
+  type: insertion
+  chrom:    ${target_locus.chrom}
+  position: ${target_locus.end}
+  ref_span: 0
+  sequence: ${inserted_sequence}
+  metadata:
+    mechanism:    tandem_repeat_expansion
+    motif:        ${target_locus.motif}
+    motif_length: ${target_locus.motif_length}
+    ref_copies:   ${target_locus.ref_copies}
+    pop_min:      ${target_locus.pop_min}
+    pop_max:      ${target_locus.pop_max}
+    new_copies:   ${new_copies}
+    delta_copies: ${delta_copies}
+    locus_start:  ${target_locus.start}
+    locus_end:    ${target_locus.end}

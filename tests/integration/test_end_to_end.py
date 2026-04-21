@@ -58,7 +58,7 @@ def _mock_executor() -> MechanismExecutor:
             id=sv_id, haplotype=haplotype,
             sv_type=SVType.INSERTION,
             chrom=chrom, position=pos,
-            length=0, sequence=seq,
+            ref_span=0, sequence=seq,
             metadata={
                 "mechanism":       "retrotransposition",
                 "element_family":  "SINE/Alu",

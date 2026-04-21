@@ -147,21 +147,21 @@ def _insertion_line(rec: dict) -> str:
 def _deletion_line(rec: dict) -> str:
     chrom  = rec["chrom"]
     start  = rec["position"] + 1               # 0-based → 1-based
-    end    = rec["position"] + rec["length"]   # half-open end → closed end
+    end    = rec["position"] + rec["ref_span"]   # half-open end → closed end
     return f"{chrom}\t{start}\t{end}\tdeletion\tNone\t0"
 
 
 def _inversion_line(rec: dict) -> str:
     chrom  = rec["chrom"]
     start  = rec["position"] + 1
-    end    = rec["position"] + rec["length"]
+    end    = rec["position"] + rec["ref_span"]
     return f"{chrom}\t{start}\t{end}\tinversion\tNone\t0"
 
 
 def _duplication_line(rec: dict) -> str:
     chrom  = rec["chrom"]
     start  = rec["position"] + 1
-    end    = rec["position"] + rec["length"]
+    end    = rec["position"] + rec["ref_span"]
     return f"{chrom}\t{start}\t{end}\ttandem duplication\t2\t0"
 
 

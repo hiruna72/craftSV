@@ -54,12 +54,16 @@ class OperationRegistry:
         handled directly by the MechanismExecutor, not a registry operation.
         """
         from craftsv.mechanisms.primitives.construction import (
+            add_float,
             add_int,
             define_deletion,
+            divide_float,
             identity,
             insert_at_locus,
             scale_int,
             select_crossover,
+            subtract_float,
+            subtract_int,
         )
         from craftsv.mechanisms.primitives.genome_scanning import (
             scan_element_pairs,
@@ -80,6 +84,7 @@ class OperationRegistry:
         from craftsv.mechanisms.primitives.stochastic import (
             sample_float,
             sample_integer,
+            sample_uniform,
         )
 
         reg = cls()
@@ -98,12 +103,17 @@ class OperationRegistry:
         # Stochastic operations
         reg.register("sample_integer",        sample_integer)
         reg.register("sample_float",          sample_float)
+        reg.register("sample_uniform",        sample_uniform)
 
         # Construction operations
+        reg.register("add_float",             add_float)
         reg.register("add_int",               add_int)
         reg.register("define_deletion",       define_deletion)
+        reg.register("divide_float",          divide_float)
         reg.register("identity",              identity)
         reg.register("scale_int",             scale_int)
+        reg.register("subtract_float",        subtract_float)
+        reg.register("subtract_int",          subtract_int)
         reg.register("insert_at_locus",       insert_at_locus)
         reg.register("select_crossover",      select_crossover)
 

@@ -21,7 +21,7 @@ ID scheme
     nahr_inversion          → NAHR.INV
     nahr_duplication        → NAHR.DUP
     nahr_translocation      → NAHR.BND
-    tandem_repeat_expansion → TREXP.EXP
+    tandem_repeat_expansion → TREXP.INS
 
   Numbers are zero-padded to 3 digits and are globally unique within a run
   (not per-mechanism). Pre-assigned explicit IDs from the input are preserved
@@ -58,7 +58,8 @@ _ID_TAGS: dict[MechanismType, tuple[str, str]] = {
     MechanismType.NAHR_INVERSION:          ("NAHR",  "INV"),
     MechanismType.NAHR_DUPLICATION:        ("NAHR",  "DUP"),
     MechanismType.NAHR_TRANSLOCATION:      ("NAHR",  "BND"),
-    MechanismType.TANDEM_REPEAT_EXPANSION: ("TREXP", "EXP"),
+    MechanismType.TANDEM_REPEAT_EXPANSION:   ("TREXP", "INS"),
+    MechanismType.TANDEM_REPEAT_CONTRACTION: ("TRCON", "DEL"),
 }
 
 

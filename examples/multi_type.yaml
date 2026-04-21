@@ -1,14 +1,13 @@
 # craftSV multi-type example — all currently supported mechanisms
 #
 # Demonstrates a realistic mixed-SV config combining all mechanism types
-# that craftSV supports. Stub mechanisms (NAHR, tandem repeats) are
-# included with reduced counts — they will produce warnings but not errors,
-# and their counts will pass through optimistically until those mechanisms
-# are fully implemented.
+# that craftSV supports. NAHR stubs are included with reduced counts — they
+# will produce warnings but not errors, and their counts pass through
+# optimistically until those mechanisms are fully implemented.
 #
-# NOTE: retrotransposition_alu, retrotransposition_l1, and retrotransposition_sva
-#       are fully implemented.
-#       NAHR and tandem repeat types are stubs.
+# NOTE: retrotransposition_alu, retrotransposition_l1, retrotransposition_sva,
+#       tandem_repeat_expansion, and tandem_repeat_contraction are fully
+#       implemented. NAHR types are stubs (Cycle 11).
 #       See `craftsv list-mechanisms` for current status.
 #
 # Usage:
@@ -94,9 +93,14 @@ svs:
     count: 2
     haplotype: random
 
-  # --- Tandem repeat expansion ---
-  # STR/VNTR expansions; stub until Cycle 11.
+  # --- Tandem repeat expansion / contraction ---
+  # Require repeat_loci_catalog (slim TSV from prepare_tr_catalog.py).
+  # Set repeat_loci_catalog: /path/to/chm13.v2.slim.tsv to enable.
 
   - type: tandem_repeat_expansion
+    count: 10
+    haplotype: random
+
+  - type: tandem_repeat_contraction
     count: 10
     haplotype: random

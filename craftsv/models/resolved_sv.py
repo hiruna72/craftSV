@@ -76,7 +76,9 @@ class ResolvedSingleLocusSV(ResolvedSV):
 
     sequence  — full inserted sequence for INS events; empty string for
                 DEL/INV/DUP (the change is fully described by coordinates).
-    length    — span of the affected region; 0 for point insertions.
+    ref_span  — reference bases consumed at the event site.
+                0 for all insertions (point events; no reference bases removed).
+                For DEL/INV/DUP: number of reference bases deleted/inverted/duplicated.
 
     Expected metadata keys by mechanism:
 
@@ -96,8 +98,23 @@ class ResolvedSingleLocusSV(ResolvedSV):
     sv_type:  SVType  = SVType.INSERTION
     chrom:    str     = ""
     position: int     = 0       # insertion point (INS) or interval start (DEL/INV/DUP)
-    length:   int     = 0       # 0 for point insertions
+    ref_span: int     = 0       # reference bases consumed; 0 for all insertions
     sequence: str     = ""      # populated for INS; empty for DEL/INV/DUP
+
+    def __post_init__(self) -> None:
+        if self.svlen == 0:
+            raise ValueError(
+                f"[{self.id}] placed SV has svlen=0: "
+                f"sv_type={self.sv_type.value!r}, "
+                f"sequence={self.sequence!r}, ref_span={self.ref_span}"
+            )
+
+    @property
+    def svlen(self) -> int:
+        """Effective SV size in bp: len(sequence) for INS, ref_span for DEL/INV/DUP."""
+        if self.sv_type == SVType.INSERTION:
+            return len(self.sequence)
+        return self.ref_span
 
 
 # ---------------------------------------------------------------------------

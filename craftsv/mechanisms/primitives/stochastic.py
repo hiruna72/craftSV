@@ -166,6 +166,26 @@ def sample_integer(spec: DistributionSpec, rng: random.Random) -> int:
     return int(round(clamped))
 
 
+def sample_uniform(min: float, max: float, rng: random.Random) -> float:
+    """Draw a float uniformly from [min, max].
+
+    Unlike sample_float (which requires a pre-built DistributionSpec), this
+    function accepts the bounds directly — allowing them to be resolved at
+    runtime from mechanism context (e.g. min=${target_locus.ref_copies}).
+
+    Used in tandem_repeat_expansion and tandem_repeat_contraction to sample
+    new_copies from the locus-specific population range.
+
+    >>> import random; rng = random.Random(42)
+    >>> 1.0 <= sample_uniform(1.0, 5.0, rng) <= 5.0
+    True
+    """
+    lo, hi = float(min), float(max)
+    if lo > hi:
+        raise ValueError(f"sample_uniform: min ({lo}) > max ({hi})")
+    return rng.uniform(lo, hi)
+
+
 def conditional(probability: float, rng: random.Random) -> bool:
     """Return True with the given ``probability``, False otherwise.
 

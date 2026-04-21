@@ -47,7 +47,7 @@ from typing import Iterator
 import numpy as np
 
 from craftsv.genome.loader import FastaGenome
-from craftsv.models.genomic import MotifSite, Strand
+from craftsv.models.genomic import MotifSite, RepeatLocus, Strand
 
 _log = logging.getLogger(__name__)
 
@@ -151,6 +151,259 @@ class FilteredEnSiteArray:
     def __iter__(self):
         for i in range(self._n):
             yield self[i]
+
+
+# ---------------------------------------------------------------------------
+# RepeatLocusArray — numpy-backed TR catalog container
+# ---------------------------------------------------------------------------
+
+class RepeatLocusArray:
+    """Numpy-backed tandem-repeat locus array.
+
+    Loaded from a slim TR catalog TSV (output of prepare_tr_catalog.py).
+    RepeatLocus objects are materialised on demand via __getitem__ — the
+    numeric fields are stored as compact numpy arrays and motifs as a Python
+    list (variable length; cannot go into numpy).
+
+    Pre-computed index arrays (expansion_indices, contraction_indices) allow
+    the placement coordinator to draw from the correct directional pool without
+    any per-draw filtering:
+
+      expansion pool  — loci where pop_max > ref_copies
+                        (headroom to add copies; new_copies sampled from
+                         Uniform[ref_copies, pop_max])
+      contraction pool — loci where pop_min < ref_copies
+                        (headroom to remove copies; new_copies sampled from
+                         Uniform[pop_min, ref_copies])
+
+    A locus can appear in both pools; the placement coordinator's interval
+    reservation (min_sv_distance window) prevents the same genomic locus from
+    being selected for both an expansion and a contraction in the same run.
+    """
+
+    def __init__(
+        self,
+        chrom_idx:   np.ndarray,    # uint16
+        start:       np.ndarray,    # int32
+        end:         np.ndarray,    # int32
+        ref_copies:  np.ndarray,    # float32
+        pop_min:     np.ndarray,    # float32
+        pop_max:     np.ndarray,    # float32
+        motifs:      list[str],
+        chrom_names: list[str],
+    ) -> None:
+        self._chrom_idx   = chrom_idx
+        self._start       = start
+        self._end         = end
+        self._ref_copies  = ref_copies
+        self._pop_min     = pop_min
+        self._pop_max     = pop_max
+        self._motifs      = motifs
+        self._chroms      = chrom_names
+        self._n           = len(start)
+
+        # Motif lengths as a numpy array — needed for pool filtering.
+        motif_lens = np.array([len(m) for m in motifs], dtype=np.int32)
+
+        # Pre-compute directional pool indices.  These are computed once here
+        # and reused every time the coordinator builds its RandomSelectors.
+        #
+        # Pool membership requires that the maximum possible delta produces at
+        # least 1 bp of sequence change.  Without this guard, loci where
+        # (pop_max - ref_copies) * motif_length < 1 can never produce a real
+        # insertion (floor rounds to 0), and similarly for contractions.
+        exp_delta    = (pop_max - ref_copies).astype(np.float64) * motif_lens
+        con_delta    = (ref_copies - pop_min).astype(np.float64) * motif_lens
+        self._expansion_idx   = np.where(
+            (pop_max > ref_copies) & (exp_delta >= 1.0)
+        )[0]
+        self._contraction_idx = np.where(
+            (pop_min < ref_copies) & (con_delta >= 1.0)
+        )[0]
+
+    # --- size / accessors ---------------------------------------------------
+
+    def __len__(self) -> int:
+        return self._n
+
+    def __getitem__(self, idx: int) -> RepeatLocus:
+        if idx < 0 or idx >= self._n:
+            raise IndexError(f"RepeatLocusArray index {idx} out of range [0, {self._n})")
+        return RepeatLocus(
+            chrom      = self._chroms[int(self._chrom_idx[idx])],
+            start      = int(self._start[idx]),
+            end        = int(self._end[idx]),
+            motif      = self._motifs[idx],
+            ref_copies = float(self._ref_copies[idx]),
+            pop_min    = float(self._pop_min[idx]),
+            pop_max    = float(self._pop_max[idx]),
+        )
+
+    def __iter__(self):
+        for i in range(self._n):
+            yield self[i]
+
+    @property
+    def expansion_indices(self) -> np.ndarray:
+        """Indices of loci eligible for copy-number expansion (pop_max > ref_copies)."""
+        return self._expansion_idx
+
+    @property
+    def contraction_indices(self) -> np.ndarray:
+        """Indices of loci eligible for copy-number contraction (pop_min < ref_copies)."""
+        return self._contraction_idx
+
+
+class FilteredRepeatLocusArray:
+    """A chromosome-filtered view of a RepeatLocusArray.
+
+    Accepts a pre-computed array of valid positions (indices into the base
+    RepeatLocusArray) so that the chromosome whitelist filter is applied once
+    at load time rather than on every candidate draw.
+
+    The expansion_indices and contraction_indices properties return indices
+    into *this* filtered view (not the base array).
+    """
+
+    def __init__(self, base: RepeatLocusArray, valid: np.ndarray) -> None:
+        self._base  = base
+        self._valid = valid   # dtype intp, indices into base
+        self._n     = len(valid)
+
+        # Build boolean masks over the full base array, then index into them.
+        # This is O(len(base)) with numpy ops — avoids materialising Python
+        # sets or lists for the expansion/contraction index arrays.
+        exp_in_base = np.zeros(len(base), dtype=bool)
+        exp_in_base[base._expansion_idx] = True
+        self._expansion_idx = np.where(exp_in_base[valid])[0].astype(np.intp)
+
+        con_in_base = np.zeros(len(base), dtype=bool)
+        con_in_base[base._contraction_idx] = True
+        self._contraction_idx = np.where(con_in_base[valid])[0].astype(np.intp)
+
+    def __len__(self) -> int:
+        return self._n
+
+    def __getitem__(self, idx: int) -> RepeatLocus:
+        if idx < 0 or idx >= self._n:
+            raise IndexError(
+                f"FilteredRepeatLocusArray index {idx} out of range [0, {self._n})"
+            )
+        return self._base[int(self._valid[idx])]
+
+    def __iter__(self):
+        for i in range(self._n):
+            yield self[i]
+
+    @property
+    def expansion_indices(self) -> np.ndarray:
+        return self._expansion_idx
+
+    @property
+    def contraction_indices(self) -> np.ndarray:
+        return self._contraction_idx
+
+
+def parse_tr_catalog(
+    path: str | Path,
+    *,
+    allowed_chroms: list[str] | None = None,
+) -> "RepeatLocusArray | FilteredRepeatLocusArray":
+    """Parse a slim TR catalog TSV (output of prepare_tr_catalog.py) into a
+    RepeatLocusArray.
+
+    The slim TSV has 7 tab-separated columns (with header):
+      chrom, start, end, motif, ref_copies, pop_min_copies, pop_max_copies
+
+    Numeric fields are stored as compact numpy arrays; motifs are kept in a
+    Python list (variable length strings cannot go into numpy).  The full
+    catalog (~6M rows / 206 MB) parses in ~5 seconds.
+
+    Parameters
+    ----------
+    path:
+        Path to the slim TR catalog TSV (plain text; gzip not supported since
+        this file is pre-processed from the raw BED by prepare_tr_catalog.py).
+    allowed_chroms:
+        If provided, only loci on these chromosomes are included in the
+        returned array.  Applied as a post-load filter using a boolean mask —
+        no RepeatLocus objects are materialised during filtering.
+
+    Returns
+    -------
+    RepeatLocusArray or FilteredRepeatLocusArray
+        The loaded array, optionally filtered by chromosome.
+    """
+    import array as _arr
+
+    path = Path(path)
+    if not path.exists():
+        raise FileNotFoundError(f"TR catalog not found: {path}")
+
+    chrom_map: dict[str, int] = {}
+    chrom_idx_buf  = _arr.array("H")   # uint16 (2 bytes)
+    start_buf      = _arr.array("i")   # int32  (4 bytes; "l" is 8 bytes on Linux 64-bit)
+    end_buf        = _arr.array("i")   # int32
+    ref_copies_buf = _arr.array("f")   # float32 (4 bytes)
+    pop_min_buf    = _arr.array("f")
+    pop_max_buf    = _arr.array("f")
+    motifs: list[str] = []
+
+    with open(path) as fh:
+        next(fh)   # skip header
+        for line in fh:
+            parts = line.split("\t")
+            chrom   = parts[0]
+            start   = int(parts[1])
+            end     = int(parts[2])
+            motif   = parts[3]
+            ref_c   = float(parts[4])
+            pop_min = float(parts[5])
+            pop_max = float(parts[6])
+
+            if chrom not in chrom_map:
+                chrom_map[chrom] = len(chrom_map)
+
+            chrom_idx_buf.append(chrom_map[chrom])
+            start_buf.append(start)
+            end_buf.append(end)
+            ref_copies_buf.append(ref_c)
+            pop_min_buf.append(pop_min)
+            pop_max_buf.append(pop_max)
+            motifs.append(motif)
+
+    chrom_names = [None] * len(chrom_map)
+    for name, idx in chrom_map.items():
+        chrom_names[idx] = name
+
+    array = RepeatLocusArray(
+        chrom_idx   = np.frombuffer(chrom_idx_buf,  dtype=np.uint16).copy(),
+        start       = np.frombuffer(start_buf,      dtype=np.int32).copy(),
+        end         = np.frombuffer(end_buf,        dtype=np.int32).copy(),
+        ref_copies  = np.frombuffer(ref_copies_buf, dtype=np.float32).copy(),
+        pop_min     = np.frombuffer(pop_min_buf,    dtype=np.float32).copy(),
+        pop_max     = np.frombuffer(pop_max_buf,    dtype=np.float32).copy(),
+        motifs      = motifs,
+        chrom_names = chrom_names,
+    )
+
+    if allowed_chroms is None:
+        return array
+
+    # Apply chromosome filter: build a boolean mask over the base array,
+    # then materialise a FilteredRepeatLocusArray.  No RepeatLocus objects
+    # are created during this step.
+    allowed_set = frozenset(allowed_chroms)
+    allowed_idx = np.array(
+        [i for i, c in enumerate(array._chroms) if c in allowed_set],
+        dtype=np.uint16,
+    )
+    if len(allowed_idx) == 0:
+        mask = np.zeros(len(array._chrom_idx), dtype=bool)
+    else:
+        mask = np.isin(array._chrom_idx, allowed_idx)
+
+    return FilteredRepeatLocusArray(array, np.where(mask)[0])
 
 
 # ---------------------------------------------------------------------------

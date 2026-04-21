@@ -1,0 +1,76 @@
+mechanism: tandem_repeat_contraction
+version: "1.0"
+inherits: tandem_repeat_expansion
+description: >
+  Population-informed tandem repeat contraction (deletion of repeat units).
+
+  Inherits from tandem_repeat_expansion. The target_locus step is unchanged;
+  the locus is drawn from the contraction pool (loci where pop_min < ref_copies).
+  new_copies is sampled from [pop_min, ref_copies], guaranteeing new_copies
+  < ref_copies so the delta is always positive and represents copies removed.
+
+  The deletion_length is the number of base pairs removed: the motif repeated
+  delta_copies times (motif_length × delta_copies, rounded down, min 1 bp).
+
+  Output: a deletion of deletion_length bp starting at locus start.
+
+additional_steps:
+  - name: copies_bound
+    operation: subtract_float
+    value: ${target_locus.ref_copies}
+    subtrahend: ${copy_step}
+    description: >
+      Upper bound for new_copies: ref_copies - 1/motif_length. Guarantees that
+      delta_copies × motif_length ≥ 1 for any sampled new_copies.
+
+  - name: new_copies
+    operation: sample_uniform
+    min: ${target_locus.pop_min}
+    max: ${copies_bound}
+    description: >
+      Sample a new copy number uniformly from [pop_min, ref_copies - 1/motif_length].
+      The upper bound guarantees at least 1 bp deleted. Pool membership ensures
+      ref_copies - 1/motif_length ≥ pop_min.
+
+  - name: delta_copies
+    operation: subtract_float
+    value: ${target_locus.ref_copies}
+    subtrahend: ${new_copies}
+    description: >
+      Number of repeat units removed (ref_copies - new_copies). Always
+      positive for loci in the contraction pool.
+
+  - name: deletion_length
+    operation: scale_int
+    value: ${target_locus.motif_length}
+    factor: ${delta_copies}
+    description: >
+      Deletion length in base pairs: floor(motif_length × delta_copies),
+      minimum 1 bp. This is the number of bases removed from the reference.
+
+  - name: position
+    operation: subtract_int
+    value: ${target_locus.end}
+    subtrahend: ${deletion_length}
+    description: >
+      Deletion start position: locus_end - deletion_length. Trims the 3′ end
+      of the repeat, symmetric with expansion which appends at locus_end.
+
+output:
+  type: deletion
+  chrom:    ${target_locus.chrom}
+  position: ${position}
+  ref_span: ${deletion_length}
+  sequence: ""
+  metadata:
+    mechanism:      tandem_repeat_contraction
+    motif:          ${target_locus.motif}
+    motif_length:   ${target_locus.motif_length}
+    ref_copies:     ${target_locus.ref_copies}
+    pop_min:        ${target_locus.pop_min}
+    pop_max:        ${target_locus.pop_max}
+    new_copies:     ${new_copies}
+    delta_copies:   ${delta_copies}
+    deletion_length: ${deletion_length}
+    locus_start:    ${target_locus.start}
+    locus_end:      ${target_locus.end}

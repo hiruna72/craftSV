@@ -74,6 +74,27 @@ class Locus:
 
 
 @dataclass(frozen=True)
+class RepeatLocus:
+    """A tandem repeat locus from a population TR catalog (prepare_tr_catalog.py output).
+
+    Used as a candidate site for tandem_repeat_expansion and tandem_repeat_contraction.
+    ref_copies, pop_min, and pop_max are floating-point to support sub-unit resolution
+    (e.g. a locus spanning 2.5 copies of a 4-mer motif).
+    """
+    chrom:      str
+    start:      int    # 0-based
+    end:        int    # 0-based exclusive
+    motif:      str    # repeat unit sequence
+    ref_copies: float  # reference genome copy number = (end - start) / len(motif)
+    pop_min:    float  # min copies observed in population (from col5 of TR catalog)
+    pop_max:    float  # max copies observed in population
+
+    @property
+    def motif_length(self) -> int:
+        return len(self.motif)
+
+
+@dataclass(frozen=True)
 class ElementInfo:
     """A mobile element or segmental duplication instance in the reference."""
     id:         str

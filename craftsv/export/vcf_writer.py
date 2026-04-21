@@ -217,7 +217,7 @@ def _single_locus_line(rec: dict, vcf_version: str) -> str:
     chrom     = rec["chrom"]
     vcf_pos   = rec["position"] + 1      # 0-based → 1-based
     sv_type   = rec["sv_type"]
-    length    = rec.get("length") or 0
+    ref_span  = rec.get("ref_span") or 0
     mtype     = rec["type"]
     meta      = rec.get("metadata") or {}
     haplotype = rec["haplotype"]
@@ -242,16 +242,16 @@ def _single_locus_line(rec: dict, vcf_version: str) -> str:
             # No sequence stored — fall back to symbolic allele.
             alt = _insertion_alt(mtype, vcf_version)
     elif sv_type == "deletion":
-        svlen = -length
-        end   = vcf_pos + length
+        svlen = -ref_span
+        end   = vcf_pos + ref_span
         alt   = "<DEL>"
     elif sv_type == "inversion":
-        svlen = length
-        end   = vcf_pos + length
+        svlen = ref_span
+        end   = vcf_pos + ref_span
         alt   = "<INV>"
     else:  # duplication
-        svlen = length
-        end   = vcf_pos + length
+        svlen = ref_span
+        end   = vcf_pos + ref_span
         alt   = "<DUP>"
 
     info = _build_info(sv_type, svlen, end, mtype, meta)

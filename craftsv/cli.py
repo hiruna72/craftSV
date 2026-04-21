@@ -52,6 +52,7 @@ from craftsv.genome.indexer import (
     index_stored_genome_path,
     load_en_sites,
     parse_bed_regions,
+    parse_tr_catalog,
 )
 from craftsv.genome.loader import load_genome
 from craftsv.mechanisms.executor import MechanismExecutor
@@ -217,9 +218,11 @@ def _cmd_run(args: argparse.Namespace) -> int:
             build_index(genome, index_dir)
 
     # 4. Load index sites (only pools needed by this config)
-    from craftsv.placement.feasibility import _TPRT_TYPES
+    from craftsv.placement.feasibility import _TPRT_TYPES, _TR_TYPES
     en_sites: list = []
+    tr_loci = None
     needs_en = any(e.type in _TPRT_TYPES for e in entries)
+    needs_tr = any(e.type in _TR_TYPES   for e in entries)
     allowed_chroms  = config.allowed_chromosomes   # None = genome-wide
     min_en_quality  = config.min_en_site_quality   # None = no quality filter
     allowed_regions = (
@@ -245,6 +248,19 @@ def _cmd_run(args: argparse.Namespace) -> int:
             print(f"  {len(en_sites):,} EN sites loaded{suffix} ",
                   end="", flush=True, file=sys.stderr)
 
+    if needs_tr and config.repeat_loci_catalog is not None:
+        with _stage("Loading TR catalog"):
+            tr_loci = parse_tr_catalog(
+                config.repeat_loci_catalog,
+                allowed_chroms=allowed_chroms,
+            )
+            print(
+                f"  {len(tr_loci):,} loci  "
+                f"(expansion={len(tr_loci.expansion_indices):,}  "
+                f"contraction={len(tr_loci.contraction_indices):,}) ",
+                end="", flush=True, file=sys.stderr,
+            )
+
     # 5. Feasibility
     try:
         with _stage("Feasibility check"):
@@ -252,6 +268,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
                 entries, index_dir,
                 on_capacity_exceeded=config.on_capacity_exceeded,
                 en_sites=en_sites if needs_en else None,
+                tr_loci=tr_loci,
                 allowed_chroms=allowed_chroms,
                 allowed_regions=allowed_regions,
             )
@@ -285,6 +302,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
             rng=rng,
             min_sv_distance=config.min_sv_distance,
             en_sites=en_sites if needs_en else None,
+            tr_loci=tr_loci,
             allowed_chroms=allowed_chroms,
             allowed_regions=allowed_regions,
         )
@@ -400,9 +418,11 @@ def _cmd_validate(args: argparse.Namespace) -> int:
             build_index(genome, index_dir)
 
     # 4. Load index sites
-    from craftsv.placement.feasibility import _TPRT_TYPES
+    from craftsv.placement.feasibility import _TPRT_TYPES, _TR_TYPES
     en_sites: list = []
+    tr_loci = None
     needs_en = any(e.type in _TPRT_TYPES for e in entries)
+    needs_tr = any(e.type in _TR_TYPES   for e in entries)
     allowed_chroms  = config.allowed_chromosomes
     min_en_quality  = config.min_en_site_quality
     allowed_regions = (
@@ -428,6 +448,19 @@ def _cmd_validate(args: argparse.Namespace) -> int:
             print(f"  {len(en_sites):,} EN sites loaded{suffix} ",
                   end="", flush=True, file=sys.stderr)
 
+    if needs_tr and config.repeat_loci_catalog is not None:
+        with _stage("Loading TR catalog"):
+            tr_loci = parse_tr_catalog(
+                config.repeat_loci_catalog,
+                allowed_chroms=allowed_chroms,
+            )
+            print(
+                f"  {len(tr_loci):,} loci  "
+                f"(expansion={len(tr_loci.expansion_indices):,}  "
+                f"contraction={len(tr_loci.contraction_indices):,}) ",
+                end="", flush=True, file=sys.stderr,
+            )
+
     # 5. Feasibility report
     try:
         with _stage("Feasibility check"):
@@ -435,6 +468,7 @@ def _cmd_validate(args: argparse.Namespace) -> int:
                 entries, index_dir,
                 on_capacity_exceeded=config.on_capacity_exceeded,
                 en_sites=en_sites if needs_en else None,
+                tr_loci=tr_loci,
                 allowed_chroms=allowed_chroms,
                 allowed_regions=allowed_regions,
             )
@@ -512,14 +546,15 @@ def _cmd_index(args: argparse.Namespace) -> int:
 
 # Status table: mechanism type → (status_label, required_user_params)
 _MECHANISM_STATUS: dict[str, tuple[str, list[str]]] = {
-    "retrotransposition_alu":  ("live",  ["subfamily"]),
-    "retrotransposition_l1":   ("live",  ["subfamily"]),
-    "retrotransposition_sva":  ("live",  ["subfamily"]),
-    "nahr_deletion":           ("stub",  []),
-    "nahr_inversion":          ("stub",  []),
-    "nahr_duplication":        ("stub",  []),
-    "nahr_translocation":      ("stub",  []),
-    "tandem_repeat_expansion": ("stub",  []),
+    "retrotransposition_alu":    ("live",  ["subfamily"]),
+    "retrotransposition_l1":     ("live",  ["subfamily"]),
+    "retrotransposition_sva":    ("live",  ["subfamily"]),
+    "tandem_repeat_expansion":   ("live",  []),
+    "tandem_repeat_contraction": ("live",  []),
+    "nahr_deletion":             ("stub",  []),
+    "nahr_inversion":            ("stub",  []),
+    "nahr_duplication":          ("stub",  []),
+    "nahr_translocation":        ("stub",  []),
 }
 
 

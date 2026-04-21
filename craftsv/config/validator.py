@@ -140,5 +140,18 @@ def _load_mechanism_yaml(
         cache[mtype] = None
         return None
 
+    # Resolve inheritance so that parameters declared in a base mechanism
+    # are visible when validating a child.  Only the parameters block needs
+    # merging here — the validator doesn't interpret steps or output.
+    if "inherits" in content:
+        base_path = path.parent / f"{content['inherits']}.yaml"
+        if base_path.exists():
+            base = yaml.safe_load(base_path.read_text(encoding="utf-8"))
+            if isinstance(base, dict):
+                merged_params = dict(base.get("parameters", {}))
+                merged_params.update(content.get("parameters", {}))
+                content = dict(content)
+                content["parameters"] = merged_params
+
     cache[mtype] = content
     return content

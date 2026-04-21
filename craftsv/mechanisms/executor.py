@@ -462,7 +462,7 @@ class MechanismExecutor:
                 sv_type=SVType(sv_type_str),
                 chrom=resolved.get("chrom", ""),
                 position=resolved.get("position", 0),
-                length=resolved.get("length", 0),
+                ref_span=resolved.get("ref_span", 0),
                 sequence=resolved.get("sequence", ""),
             )
 

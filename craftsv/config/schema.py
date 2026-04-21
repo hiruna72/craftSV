@@ -68,7 +68,8 @@ class MechanismType(str, Enum):
     NAHR_INVERSION          = "nahr_inversion"
     NAHR_DUPLICATION        = "nahr_duplication"
     NAHR_TRANSLOCATION      = "nahr_translocation"
-    TANDEM_REPEAT_EXPANSION = "tandem_repeat_expansion"
+    TANDEM_REPEAT_EXPANSION   = "tandem_repeat_expansion"
+    TANDEM_REPEAT_CONTRACTION = "tandem_repeat_contraction"
 
 
 # ---------------------------------------------------------------------------
@@ -219,6 +220,11 @@ class CraftSVConfig(BaseModel):
     # min_en_site_quality via AND logic. None means no region filter.
     allowed_regions_bed: Path | None = None
 
+    # Slim TR catalog TSV produced by tests/scripts/prepare_tr_catalog.py.
+    # Required when using tandem_repeat_expansion or tandem_repeat_contraction.
+    # The full CHM13 catalog parses in ~5 s; no binary cache is needed.
+    repeat_loci_catalog: Path | None = None
+
     @field_validator("element_db")
     @classmethod
     def element_db_must_exist(cls, v: Path | None) -> Path | None:
@@ -231,6 +237,13 @@ class CraftSVConfig(BaseModel):
     def allowed_regions_bed_must_exist(cls, v: Path | None) -> Path | None:
         if v is not None and not v.exists():
             raise ValueError(f"allowed_regions_bed path does not exist: {v}")
+        return v
+
+    @field_validator("repeat_loci_catalog")
+    @classmethod
+    def repeat_loci_catalog_must_exist(cls, v: Path | None) -> Path | None:
+        if v is not None and not v.exists():
+            raise ValueError(f"repeat_loci_catalog path does not exist: {v}")
         return v
 
     # Mixed list: simple and/or explicit entries.
@@ -254,6 +267,21 @@ class CraftSVConfig(BaseModel):
             else:
                 result.append(SimpleEntry(**item) if not isinstance(item, SimpleEntry) else item)
         return result
+
+    @model_validator(mode="after")
+    def repeat_loci_catalog_required_for_tr(self) -> "CraftSVConfig":
+        _tr = {
+            MechanismType.TANDEM_REPEAT_EXPANSION,
+            MechanismType.TANDEM_REPEAT_CONTRACTION,
+        }
+        needs_catalog = any(e.type in _tr for e in self.svs)
+        if needs_catalog and self.repeat_loci_catalog is None:
+            raise ValueError(
+                "repeat_loci_catalog is required when using tandem repeat mechanisms "
+                "(tandem_repeat_expansion / tandem_repeat_contraction). "
+                "Generate it with: python tests/scripts/prepare_tr_catalog.py input.bed output.tsv"
+            )
+        return self
 
     @model_validator(mode="after")
     def element_db_required_for_tprt(self) -> "CraftSVConfig":

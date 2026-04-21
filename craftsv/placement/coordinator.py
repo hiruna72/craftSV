@@ -44,13 +44,22 @@ from typing import Any
 _log = logging.getLogger(__name__)
 
 from craftsv.config.schema import ExplicitEntry, MechanismType
-from craftsv.genome.indexer import EnSiteArray, load_en_sites
+from craftsv.genome.indexer import (
+    EnSiteArray,
+    FilteredRepeatLocusArray,
+    RepeatLocusArray,
+    load_en_sites,
+)
 from craftsv.genome.loader import FastaGenome
 from craftsv.mechanisms.executor import MechanismExecutor
-from craftsv.models.genomic import MotifSite
+from craftsv.models.genomic import MotifSite, RepeatLocus
 from craftsv.models.resolved_sv import ResolvedSV, ResolvedTranslocation
 from craftsv.placement.feasibility import FeasibilityReport, _TPRT_TYPES
 from craftsv.placement.interval_tree import IntervalReservation
+
+# Pool key constants for tandem repeat mechanisms.
+_TR_EXPANSION_KEY   = MechanismType.TANDEM_REPEAT_EXPANSION.value    # "tandem_repeat_expansion"
+_TR_CONTRACTION_KEY = MechanismType.TANDEM_REPEAT_CONTRACTION.value  # "tandem_repeat_contraction"
 
 
 # ---------------------------------------------------------------------------
@@ -87,12 +96,38 @@ class _LazyShuffledRange:
         return vj
 
 
+class _TRPool:
+    """Thin lazy view over a RepeatLocusArray restricted to one directional pool.
+
+    Wraps the base RepeatLocusArray and a pre-computed numpy index array
+    (expansion_indices or contraction_indices) so that RandomSelector can use
+    its lazy Fisher-Yates path without materialising all RepeatLocus objects.
+
+    Both expansion and contraction pools are backed by the same underlying
+    RepeatLocusArray; they differ only in which subset of indices they expose.
+    RandomSelector draws from this view using the same O(k) lazy shuffle it
+    uses for EnSiteArray — only the selected RepeatLocus objects are created.
+    """
+
+    def __init__(self, base: "RepeatLocusArray | FilteredRepeatLocusArray",
+                 pool_indices: "np.ndarray") -> None:
+        self._base = base
+        self._idx  = pool_indices   # pre-filtered directional indices
+        self._n    = len(pool_indices)
+
+    def __len__(self) -> int:
+        return self._n
+
+    def __getitem__(self, i: int) -> RepeatLocus:
+        return self._base[int(self._idx[i])]
+
+
 class RandomSelector:
     """Draws candidates randomly without replacement.
 
-    For EnSiteArray inputs (large numpy-backed pools): uses lazy Fisher-Yates
-    via _LazyShuffledRange — only creates MotifSite objects for actually
-    selected indices, never the full pool.
+    For EnSiteArray and _TRPool inputs (large numpy-backed pools): uses lazy
+    Fisher-Yates via _LazyShuffledRange — only creates candidate objects for
+    actually selected indices, never the full pool.
 
     For list inputs (tests and future non-array pools): shuffles the list
     once upfront and pops sequentially.
@@ -102,7 +137,8 @@ class RandomSelector:
     """
 
     def __init__(self, candidates: Any, rng: random.Random) -> None:
-        if isinstance(candidates, EnSiteArray):
+        if isinstance(candidates, (EnSiteArray, _TRPool)):
+            # Large numpy-backed pool: lazy shuffle to avoid materialising all entries.
             self._array    = candidates
             self._shuffler = _LazyShuffledRange(len(candidates), rng)
             self._lazy     = True
@@ -180,6 +216,7 @@ def place_svs(
     min_sv_distance:  int = 10_000,
     *,
     en_sites:         list | None                        = None,
+    tr_loci:          "RepeatLocusArray | FilteredRepeatLocusArray | None" = None,
     allowed_chroms:   list[str] | None                  = None,
     allowed_regions:  list[tuple[str, int, int]] | None = None,
 ) -> PlacementResult:
@@ -208,6 +245,10 @@ def place_svs(
     en_sites:
         Pre-loaded EN sites list (optional).  If provided, the index TSV is
         not re-read.  If None, sites are loaded from disk.
+    tr_loci:
+        Pre-loaded RepeatLocusArray (optional).  When provided, expansion and
+        contraction pools are built from its directional index arrays.
+        When None, TR mechanisms will fail at the no_index_for_mechanism step.
     allowed_chroms:
         If provided, only sites on these chromosomes are used for placement.
         Forwarded to load_en_sites() when en_sites is not pre-loaded.
@@ -226,8 +267,8 @@ def place_svs(
     # Build one candidate selector per site pool.
     selectors = _build_selectors(
         entries, feasibility, index_dir, rng,
-        en_sites=en_sites, allowed_chroms=allowed_chroms,
-        allowed_regions=allowed_regions,
+        en_sites=en_sites, tr_loci=tr_loci,
+        allowed_chroms=allowed_chroms, allowed_regions=allowed_regions,
     )
 
     # Sort entries by descending scarcity weight.
@@ -337,6 +378,7 @@ def _build_selectors(
     rng:         random.Random,
     *,
     en_sites:        list | None                        = None,
+    tr_loci:         "RepeatLocusArray | FilteredRepeatLocusArray | None" = None,
     allowed_chroms:  list[str] | None                  = None,
     allowed_regions: list[tuple[str, int, int]] | None = None,
 ) -> dict[str, RandomSelector]:
@@ -346,6 +388,11 @@ def _build_selectors(
     reading the index from disk.  *allowed_chroms* and *allowed_regions* are
     forwarded to load_en_sites() only when loading from disk; pre-loaded
     en_sites are assumed to already be filtered.
+
+    *tr_loci* — pre-loaded RepeatLocusArray.  When provided, two _TRPool
+    views are built (expansion and contraction), each backed by the
+    corresponding pre-computed directional index array inside tr_loci.  The
+    same underlying array is shared between both pools — no data is copied.
     """
     pools_needed = {_pool_key(e.type) for e in entries}
     selectors: dict[str, RandomSelector] = {}
@@ -364,7 +411,25 @@ def _build_selectors(
                 sites = []
         selectors["tprt_pool"] = RandomSelector(sites, rng)
 
-    # Future pools (element_pairs, repeat_loci) added here.
+    # Tandem repeat expansion pool.
+    # The expansion_indices property on tr_loci pre-filters loci where
+    # pop_max > ref_copies — guaranteed headroom to add copies.
+    if _TR_EXPANSION_KEY in pools_needed and tr_loci is not None:
+        pool = _TRPool(tr_loci, tr_loci.expansion_indices)
+        selectors[_TR_EXPANSION_KEY] = RandomSelector(pool, rng)
+
+    # Tandem repeat contraction pool.
+    # The contraction_indices property pre-filters loci where
+    # pop_min < ref_copies — guaranteed headroom to remove copies.
+    #
+    # A locus can appear in both the expansion and contraction pools.  The
+    # interval reservation (min_sv_distance window around the locus) ensures
+    # the same locus cannot be selected for both in one run: once locus X is
+    # placed and reserved, any subsequent draw of X from the other pool hits
+    # the overlap check and triggers a retry with a different candidate.
+    if _TR_CONTRACTION_KEY in pools_needed and tr_loci is not None:
+        pool = _TRPool(tr_loci, tr_loci.contraction_indices)
+        selectors[_TR_CONTRACTION_KEY] = RandomSelector(pool, rng)
 
     return selectors
 
@@ -414,23 +479,55 @@ def _place_one(
 
         if isinstance(candidate, MotifSite):
             # Single-locus placement: check a window around the candidate position.
-            start = max(0, candidate.position - min_sv_distance)
-            end   = candidate.position + min_sv_distance
-            if reserved.overlaps(candidate.chrom, entry.haplotype, start, end):
+            chrom  = candidate.chrom
+            win_s  = max(0, candidate.position - min_sv_distance)
+            win_e  = candidate.position + min_sv_distance
+            if reserved.overlaps(chrom, entry.haplotype, win_s, win_e):
                 if _log.isEnabledFor(logging.DEBUG):
-                    blockers = reserved.conflicts(
-                        candidate.chrom, entry.haplotype, start, end
-                    )
+                    blockers = reserved.conflicts(chrom, entry.haplotype, win_s, win_e)
                     _log.debug(
                         "  [%*d/%d] %-32s  skip  %s:%d  blocked_by: %s",
                         _w, queue_pos, queue_total, entry.id,
-                        candidate.chrom, candidate.position,
+                        chrom, candidate.position,
                         ",".join(blockers) if blockers else "unknown",
                     )
                 continue
+        elif isinstance(candidate, RepeatLocus):
+            # Tandem repeat locus: check window around the full locus interval.
+            # The window extends min_sv_distance beyond each end of the locus,
+            # matching the reservation placed after a successful draw (below).
+            # This means that if locus X is selected for an expansion and
+            # reserved, any draw of X from the contraction pool (or vice versa)
+            # will hit this check and trigger a retry — preventing the same
+            # genomic region from being used for both directions in one run.
+            chrom  = candidate.chrom
+            win_s  = max(0, candidate.start - min_sv_distance)
+            win_e  = candidate.end + min_sv_distance
+            if reserved.overlaps(chrom, entry.haplotype, win_s, win_e):
+                if _log.isEnabledFor(logging.DEBUG):
+                    blockers = reserved.conflicts(chrom, entry.haplotype, win_s, win_e)
+                    _log.debug(
+                        "  [%*d/%d] %-32s  skip  %s:%d-%d  blocked_by: %s",
+                        _w, queue_pos, queue_total, entry.id,
+                        chrom, candidate.start, candidate.end,
+                        ",".join(blockers) if blockers else "unknown",
+                    )
+                continue
+
+            # Reject loci that cannot produce an SV of the requested minimum
+            # size.  This must happen before executor.execute() to prevent
+            # sample_uniform receiving min > max (copies_bound > pop_max/min).
+            min_svlen = int(entry.params.get("min_svlen", 1))
+            if min_svlen > 1:
+                motif_len = len(candidate.motif)
+                if entry.type == MechanismType.TANDEM_REPEAT_EXPANSION:
+                    max_bp = (candidate.pop_max - candidate.ref_copies) * motif_len
+                else:
+                    max_bp = (candidate.ref_copies - candidate.pop_min) * motif_len
+                if max_bp < min_svlen:
+                    continue
         else:
-            # Future: element pair (two-locus) or repeat locus.
-            # For now treat as non-conflicting (stubs).
+            # Future: element pair (two-locus). Treat as non-conflicting for now.
             pass
 
         # Build the SV sequence via the mechanism executor.
@@ -472,14 +569,20 @@ def _place_one(
             )
             if conflicts:
                 continue   # race between two breakpoints — retry
-        else:
-            if isinstance(candidate, MotifSite):
-                reserved.reserve(
-                    candidate.chrom, entry.haplotype,
-                    max(0, candidate.position - min_sv_distance),
-                    candidate.position + min_sv_distance,
-                    entry.id,
-                )
+        elif isinstance(candidate, MotifSite):
+            reserved.reserve(
+                candidate.chrom, entry.haplotype,
+                max(0, candidate.position - min_sv_distance),
+                candidate.position + min_sv_distance,
+                entry.id,
+            )
+        elif isinstance(candidate, RepeatLocus):
+            reserved.reserve(
+                candidate.chrom, entry.haplotype,
+                max(0, candidate.start - min_sv_distance),
+                candidate.end + min_sv_distance,
+                entry.id,
+            )
 
         result.placed.append(PlacedRecord(
             entry=entry,

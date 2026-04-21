@@ -17,7 +17,7 @@ Schema per record
   "sv_type":   "insertion" | "deletion" | "inversion" | "duplication" | "translocation",
   "chrom":     "chr1",
   "position":  50,
-  "length":    0,
+  "ref_span":  0,
   "sequence":  "TTTTAA...TTTTAA",
 
   // translocation-specific (null for single-locus SVs)
@@ -107,7 +107,7 @@ def _placed_record(p: PlacedRecord) -> dict[str, Any]:
             "sv_type":      resolved.sv_type.value,
             "chrom":        resolved.chrom,
             "position":     resolved.position,
-            "length":       resolved.length,
+            "ref_span":     resolved.ref_span,
             "sequence":     resolved.sequence,
             "breakpoint_a": None,
             "breakpoint_b": None,
@@ -118,7 +118,7 @@ def _placed_record(p: PlacedRecord) -> dict[str, Any]:
             "sv_type":  "translocation",
             "chrom":    None,
             "position": None,
-            "length":   None,
+            "ref_span": None,
             "sequence": None,
             "breakpoint_a": {
                 "chrom":    resolved.breakpoint_a.chrom,

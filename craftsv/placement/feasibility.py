@@ -32,7 +32,7 @@ from craftsv.config.schema import (
     MechanismType,
     OnCapacityExceeded,
 )
-from craftsv.genome.indexer import load_en_sites
+from craftsv.genome.indexer import RepeatLocusArray, FilteredRepeatLocusArray, load_en_sites
 from craftsv.validation.types import Severity, ValidationResult
 
 _log = logging.getLogger(__name__)
@@ -47,6 +47,11 @@ _TPRT_TYPES = frozenset({
     MechanismType.RETROTRANSPOSITION_L1,
     MechanismType.RETROTRANSPOSITION_SVA,
 })
+
+# Tandem repeat mechanisms — each draws from its own directional pool
+_TR_EXPANSION_TYPE   = MechanismType.TANDEM_REPEAT_EXPANSION
+_TR_CONTRACTION_TYPE = MechanismType.TANDEM_REPEAT_CONTRACTION
+_TR_TYPES = frozenset({_TR_EXPANSION_TYPE, _TR_CONTRACTION_TYPE})
 
 
 # ---------------------------------------------------------------------------
@@ -123,6 +128,7 @@ def assess_feasibility(
     on_capacity_exceeded: OnCapacityExceeded = OnCapacityExceeded.REDUCE,
     *,
     en_sites:             list[Any] | None = None,
+    tr_loci:              "RepeatLocusArray | FilteredRepeatLocusArray | None" = None,
     allowed_chroms:       list[str] | None = None,
     allowed_regions:      list[tuple[str, int, int]] | None = None,
 ) -> FeasibilityReport:
@@ -140,6 +146,11 @@ def assess_feasibility(
         Pre-loaded EN sites list (optional).  If provided, the index TSV is
         not re-read — use this to avoid loading the file twice when the CLI
         has already loaded it.  If None, the index is loaded from disk.
+    tr_loci:
+        Pre-loaded RepeatLocusArray (optional).  When provided, TR pool
+        sizes are read from its expansion_indices / contraction_indices
+        properties.  When None and TR mechanisms are requested, a stub
+        warning is emitted (catalog not loaded yet).
     allowed_chroms:
         If provided, only sites on these chromosomes count toward capacity.
         Must be consistent with the filtering applied when loading en_sites.
@@ -158,12 +169,6 @@ def assess_feasibility(
     index_dir = Path(index_dir)
     report    = FeasibilityReport()
 
-    # Count available sites — use pre-loaded list when provided.
-    en_available = _count_en_sites(
-        index_dir, en_sites=en_sites,
-        allowed_chroms=allowed_chroms, allowed_regions=allowed_regions,
-    )
-
     # Count requested SVs per mechanism type.
     requested_by_type: dict[MechanismType, int] = {}
     for entry in entries:
@@ -174,6 +179,11 @@ def assess_feasibility(
         requested_by_type.get(t, 0) for t in _TPRT_TYPES
     )
     if tprt_requested > 0:
+        # Lazy: only load EN sites when there are TPRT SVs to assess.
+        en_available = _count_en_sites(
+            index_dir, en_sites=en_sites,
+            allowed_chroms=allowed_chroms, allowed_regions=allowed_regions,
+        )
         cap = _apply_policy(
             label="tprt_pool",
             requested=tprt_requested,
@@ -187,10 +197,50 @@ def assess_feasibility(
         }
         report.classes.append(cap)
 
+    # --- TR expansion pool ---
+    tr_exp_requested = requested_by_type.get(_TR_EXPANSION_TYPE, 0)
+    if tr_exp_requested > 0:
+        if tr_loci is not None:
+            exp_available = len(tr_loci.expansion_indices)
+            cap = _apply_policy(
+                label=_TR_EXPANSION_TYPE.value,
+                requested=tr_exp_requested,
+                available=exp_available,
+                policy=on_capacity_exceeded,
+                report=report,
+            )
+            report.classes.append(cap)
+        else:
+            _tr_catalog_stub(
+                mtype=_TR_EXPANSION_TYPE,
+                n=tr_exp_requested,
+                report=report,
+            )
+
+    # --- TR contraction pool ---
+    tr_con_requested = requested_by_type.get(_TR_CONTRACTION_TYPE, 0)
+    if tr_con_requested > 0:
+        if tr_loci is not None:
+            con_available = len(tr_loci.contraction_indices)
+            cap = _apply_policy(
+                label=_TR_CONTRACTION_TYPE.value,
+                requested=tr_con_requested,
+                available=con_available,
+                policy=on_capacity_exceeded,
+                report=report,
+            )
+            report.classes.append(cap)
+        else:
+            _tr_catalog_stub(
+                mtype=_TR_CONTRACTION_TYPE,
+                n=tr_con_requested,
+                report=report,
+            )
+
     # --- Other mechanism types (stubs — index not yet built) ---
     other_types = [
         t for t in requested_by_type
-        if t not in _TPRT_TYPES
+        if t not in _TPRT_TYPES and t not in _TR_TYPES
     ]
     for mtype in other_types:
         n = requested_by_type[mtype]
@@ -240,6 +290,27 @@ def _count_en_sites(
         ))
     except FileNotFoundError:
         return 0
+
+
+def _tr_catalog_stub(
+    mtype:  MechanismType,
+    n:      int,
+    report: FeasibilityReport,
+) -> None:
+    """Emit a stub warning for a TR mechanism when no catalog is loaded."""
+    report.issues.add(
+        Severity.WARNING,
+        "tr_catalog_not_loaded",
+        f"No repeat_loci_catalog loaded for '{mtype.value}'. "
+        f"Feasibility check skipped — {n} SV(s) will attempt placement. "
+        f"Pass tr_loci= to assess_feasibility() for a real capacity check."
+    )
+    report.classes.append(ClassCapacity(
+        label=mtype.value,
+        requested=n,
+        available=0,
+        adjusted=n,   # optimistic — let placement decide
+    ))
 
 
 def _apply_policy(

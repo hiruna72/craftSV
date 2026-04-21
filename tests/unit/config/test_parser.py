@@ -243,3 +243,32 @@ class TestExpandConfig:
         entries = expand_config(self._cfg(tmp_path, svs))
         number_part = entries[0].id.split(".")[-1]
         assert len(number_part) == 3
+
+    # --- TR types need a repeat_loci_catalog file to pass schema validation ---
+
+    def _tr_cfg(self, tmp_path: Path, svs_block: str) -> CraftSVConfig:
+        fa      = tmp_path / "g.fa";   fa.touch()
+        idx     = tmp_path / "idx"
+        catalog = tmp_path / "tr.tsv"; catalog.touch()   # must exist; not parsed here
+        p = _write_config(tmp_path, f"""\
+genome:
+  path: {fa}
+  build: unknown
+  index_dir: {idx}
+element_db: {_ELEMENT_DB}
+repeat_loci_catalog: {catalog}
+output_dir: {tmp_path}/out
+seed: 7
+svs:
+{svs_block}""")
+        return load_config(p)
+
+    def test_tr_expansion_gets_trexp_ins_tag(self, tmp_path):
+        svs = "  - type: tandem_repeat_expansion\n    count: 1\n"
+        entries = expand_config(self._tr_cfg(tmp_path, svs))
+        assert entries[0].id.startswith("craftSV.TREXP.INS.")
+
+    def test_tr_contraction_gets_trcon_del_tag(self, tmp_path):
+        svs = "  - type: tandem_repeat_contraction\n    count: 1\n"
+        entries = expand_config(self._tr_cfg(tmp_path, svs))
+        assert entries[0].id.startswith("craftSV.TRCON.DEL.")
