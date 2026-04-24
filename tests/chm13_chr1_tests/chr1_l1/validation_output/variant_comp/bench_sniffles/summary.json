@@ -1,0 +1,26 @@
+{
+    "TP-base": 45,
+    "TP-comp": 45,
+    "FP": 0,
+    "FN": 5,
+    "precision": 1.0,
+    "recall": 0.9,
+    "f1": 0.9473684210526316,
+    "base cnt": 50,
+    "comp cnt": 45,
+    "TP-comp_TP-gt": 43,
+    "TP-comp_FP-gt": 2,
+    "TP-base_TP-gt": 43,
+    "TP-base_FP-gt": 2,
+    "gt_concordance": 0.9555555555555556,
+    "gt_matrix": {
+        "(1, 0)": {
+            "(0, 1)": 26,
+            "(1, 1)": 1
+        },
+        "(0, 1)": {
+            "(0, 1)": 17,
+            "(1, 1)": 1
+        }
+    }
+}

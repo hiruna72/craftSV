@@ -1,0 +1,40 @@
+craftSV: 200 placed, 0 failed
+xTEA:    193 calls
+
+=================================================================
+SUMMARY
+=================================================================
+  craftSV placed SVs:       200
+  Detected by xTEA:         193  (96%)
+  Missed by xTEA:           7
+  Unmatched xTEA calls:     0
+
+HALLMARK SUMMARY (matched SVs)
+-----------------------------------------------------------------
+  TE type match   : 193/193
+  TSD detected    : 51/193
+  Poly-A detected : 193/193
+
+TRUNCATION (craftSV retained fraction)
+-----------------------------------------------------------------
+  Detected mean   : 1.000  (n=193)
+  Missed mean     : 1.000  (n=7)
+
+PER-SUBFAMILY DETECTION
+-----------------------------------------------------------------
+  AluYa5      49/50
+  AluYa8      50/50
+  AluYb8      48/50
+  AluYb9      46/50
+
+MISSED SVs
+-----------------------------------------------------------------
+  craftSV.TPRT.INS.009  pos=32626637  hap=2  orient=antisense  ret_frac=1.000
+  craftSV.TPRT.INS.085  pos=165378865  hap=1  orient=antisense  ret_frac=1.000
+  craftSV.TPRT.INS.091  pos=122414783  hap=1  orient=antisense  ret_frac=1.000
+  craftSV.TPRT.INS.109  pos=134398601  hap=2  orient=sense  ret_frac=1.000
+  craftSV.TPRT.INS.131  pos=135636141  hap=1  orient=antisense  ret_frac=1.000
+  craftSV.TPRT.INS.133  pos=124413476  hap=1  orient=sense  ret_frac=1.000
+  craftSV.TPRT.INS.138  pos=131369393  hap=2  orient=sense  ret_frac=1.000
+
+Full results written to: validation_output/xtea_comp.tsv

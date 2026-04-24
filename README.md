@@ -1,11 +1,11 @@
 # craftSV
-Mechanism-driven structural variant simulator. Constructs each SV with its full biological hallmarks — TSDs, poly-A tails, NAHR crossover junctions, truncation state — enabling benchmarking of annotation, MEI-calling, and clinical interpretation tools that depend on structural realism.
+Mechanism-driven structural variant simulator.
 
 ## Why craftSV?
-Most SV simulators parameterise SVs by size and position. craftSV instead models the underlying biological *mechanism*, so every insertion carries the hallmarks that a real caller must detect: target site duplications flanking a retrotransposon insertion, poly-A tails, correct element orientation, and EN-site sequence context. This makes simulated SVs indistinguishable in structure from real ones, improving the validity of benchmarks.
+Most SV simulators parameterise SVs by size and position. craftSV models the underlying biological *mechanism* instead, so every variant carries the structural hallmarks that real callers must detect — TSDs, poly-A tails, EN-site context, 5′ truncation state, correct element orientation — making simulated SVs indistinguishable in structure from real ones. This improves benchmark validity for MEI callers, annotation tools, and clinical interpretation pipelines that depend on these features.
 
 ## Where craftSV fits?
-craftSV's unique contribution is the mechanism engine that sits between "what to simulate" (BVSim/SoMaCX) and "how to inject it" (insilicoSV/VISOR) — constructing each SV with the structural hallmarks that real callers and annotation tools depend on.
+craftSV's mechanism engine sits between distribution-modelling tools (BVSim, SoMaCX) and genome-injection tools (insilicoSV, VISOR), providing the biological construction layer that neither end handles.
 
 #### Upstream tools
 - **[BVSim](https://github.com/YongyiLuo98/BVSim)** — data-driven SV distribution modelling learned from population data (gnomAD, etc.). Outputs realistic SV counts, size distributions, and positional biases that can be converted into a craftSV config. Planned future integration as an automated Layer 1 config generator.
@@ -17,10 +17,12 @@ craftSV's unique contribution is the mechanism engine that sits between "what to
 - **[insilicoSV](https://github.com/PopicLab/insilicoSV)** — genome modification using `truth.vcf` (VCF input mode)
 
 ## Benchmarks
-Preliminary validation benchmarks on T2T-CHM13 chr1 using VISOR + PBSIM3 (perfect HiFi reads) + Sniffles2 + TLDR:
+Preliminary validation benchmarks on T2T-CHM13 chr1 using VISOR + PBSIM3 (perfect HiFi reads) + dipcall + Sniffles2 + TLDR + xtea:
 
-- [Alu retrotransposition — chr1, 200 insertions](docs/benchmarks/retroposition_alu.md)
-- [L1 retrotransposition — chr1, 50 insertions](docs/benchmarks/retroposition_l1.md)
+- [Alu retrotransposition — chr1, 200 insertions](tests/chm13_chr1_tests/chr1_alu/results.md)
+- [L1 retrotransposition — chr1, 50 insertions](tests/chm13_chr1_tests/chr1_l1/results.md)
+- [SVA retrotransposition — chr1, 195 insertions](tests/chm13_chr1_tests/chr1_sva/results.md)
+- [Tandem Repeats — chr1, 200 expansions/100 contractions](tests/chm13_chr1_tests/chr1_tr_sv/results.md)
 
 ## Installation
 

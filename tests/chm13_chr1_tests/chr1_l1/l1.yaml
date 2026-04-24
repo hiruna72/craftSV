@@ -1,0 +1,41 @@
+# craftSV — L1 retrotransposition benchmark, chr1 only
+#
+# TLDR reference (teref.human.fa) supports: L1Ta, L1preTa
+# craftSV element_db supports:             L1HS, L1PA2, L1PA3, L1PA4, L1PA8
+#
+# L1HS (craftSV) == L1Ta (TLDR) — the only subfamily with full evaluation.
+# L1PA2 included as secondary; expect TLDR subfamily mismatch (not in teref).
+#
+# L1 counts scaled up from chr1-proportional estimate (~4-8 for L1HS on chr1)
+# to 30-40 for benchmark statistical power.
+# 85% of L1 insertions are 5'-truncated — size distribution will be wide.
+
+genome:
+  path: /genome/chm13v2.0.fa
+  build: T2T-CHM13
+  index_dir: /data/hirsam/data_craftsv/T2Tchm13/index
+
+element_db: /data/hirsam/craftSV/craftsv/data/element_db
+
+output_dir: /data/hirsam/data_craftsv/chr1_l1/output_craftsv
+
+allowed_chromosomes: [chr1]
+min_en_site_quality: 0.833  # at most 1 mismatch
+
+seed: 42
+
+on_capacity_exceeded: reduce
+
+svs:
+  # L1HS — youngest, most active; maps to TLDR's L1Ta (full evaluation)
+  - type: retrotransposition_l1
+    count: 30
+    haplotype: random
+    subfamily: L1HS
+
+  # L1PA3 — slightly older; not in TLDR reference (subfamily mismatch expected)
+  - type: retrotransposition_l1
+    count: 20
+    haplotype: random
+    subfamily: L1PA3
+

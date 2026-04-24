@@ -1,0 +1,196 @@
+craftsv_id	haplotype	orientation	chrom	craftsv_pos	xtea_pos	pos_offset	matched	craftsv_subfamily	xtea_te_type	type_match	craftsv_truncated	craftsv_ret_frac	xtea_cns_start	xtea_cns_end	xtea_cns_strand	xtea_cns_len	xtea_cov_frac	craftsv_poly_a	xtea_tsd	xtea_tsd_detected	xtea_structure_type	xtea_polya_flag	xtea_polya_len	polya_detected	xtea_transduction
+craftSV.TPRT.INS.001	1	sense	chr1	224215701	224215702	1	True	SVA_D	SVA	True	True	0.436	3788	5356	+	1568	0.293	58		False	None	with_polyA	55	True	not_transduction
+craftSV.TPRT.INS.002	1	sense	chr1	134398601			False	SVA_D			True	0.493						50							
+craftSV.TPRT.INS.003	2	antisense	chr1	217297843	217297844	1	True	SVA_D	SVA	True	False	1.0	3099	4677	-	1578	0.337	38		False	None	with_polyA	36	True	not_transduction
+craftSV.TPRT.INS.004	1	sense	chr1	48066830	48066830	0	True	SVA_D	SVA	True	True	0.124	4804	5210	+	406	0.078	41		False	None	with_polyA	38	True	not_transduction
+craftSV.TPRT.INS.005	1	sense	chr1	105986339	105986339	0	True	SVA_D	SVA	True	True	0.913	3247	4829	+	1582	0.328	37		False	None	with_polyA	38	True	not_transduction
+craftSV.TPRT.INS.006	1	sense	chr1	216007633	216007633	0	True	SVA_D	SVA	True	True	0.864	3350	4829	+	1479	0.306	63		False	None	with_polyA	59	True	not_transduction
+craftSV.TPRT.INS.007	1	sense	chr1	29479345	29479344	1	True	SVA_D	SVA	True	False	1.0	3057	4829	+	1772	0.367	45		False	None	with_polyA	41	True	not_transduction
+craftSV.TPRT.INS.008	1	sense	chr1	210207824	210207825	1	True	SVA_D	SVA	True	False	1.0	3101	5356	+	2255	0.421	45		False	None	with_polyA	47	True	not_transduction
+craftSV.TPRT.INS.009	2	sense	chr1	105264253	105264254	1	True	SVA_D	SVA	True	True	0.547	3609	4436	+	827	0.186	33		False	None	with_polyA	32	True	not_transduction
+craftSV.TPRT.INS.010	1	antisense	chr1	97586558	97586557	1	True	SVA_D	SVA	True	True	0.625	3679	5356	-	1677	0.313	58		False	None	with_polyA	0	True	not_transduction
+craftSV.TPRT.INS.011	1	sense	chr1	96563684	96563685	1	True	SVA_D	SVA	True	True	0.951	3210	5210	+	2000	0.384	59		False	None	with_polyA	61	True	not_transduction
+craftSV.TPRT.INS.012	1	antisense	chr1	148240859	148240860	1	True	SVA_D	SVA	True	True	0.584	3540	4828	-	1288	0.267	62		False	None	with_polyA	64	True	not_transduction
+craftSV.TPRT.INS.013	1	antisense	chr1	232808080	232808081	1	True	SVA_D	SVA	True	True	0.106	3702	4089	-	387	0.095	64		False	None	with_polyA	60	True	not_transduction
+craftSV.TPRT.INS.014	1	antisense	chr1	194250439	194250436	3	True	SVA_D	SVA	True	True	0.348	4665	5210	-	545	0.105	34		False	None	with_polyA	41	True	not_transduction
+craftSV.TPRT.INS.015	1	antisense	chr1	106359226	106359227	1	True	SVA_D	SVA	True	False	1.0	3101	5324	-	2223	0.418	11	TCAAATTACGTTACACACT	True	None	with_polyA	11	True	not_transduction
+craftSV.TPRT.INS.016	1	sense	chr1	168579958	168579958	0	True	SVA_D	SVA	True	True	0.669	3196	4336	+	1140	0.263	37		False	None	with_polyA	35	True	not_transduction
+craftSV.TPRT.INS.017	2	sense	chr1	230583832			False	SVA_D			True	0.101						44							
+craftSV.TPRT.INS.018	1	antisense	chr1	189306248	189306249	1	True	SVA_D	SVA	True	True	0.57	3196	4329	-	1133	0.262	10		False	None	with_polyA	10	True	not_transduction
+craftSV.TPRT.INS.019	2	antisense	chr1	18871361	18871362	1	True	SVA_D	SVA	True	True	0.029	4530	4648	-	118	0.025	22		False	None	with_polyA	21	True	not_transduction
+craftSV.TPRT.INS.020	2	sense	chr1	108417773			False	SVA_D			True	0.678						41							
+craftSV.TPRT.INS.021	1	antisense	chr1	215951761	215951762	1	True	SVA_D	SVA	True	True	0.271	4699	5210	-	511	0.098	45	TAAAACTGT	True	None	with_polyA	46	True	not_transduction
+craftSV.TPRT.INS.022	1	antisense	chr1	33141458	33141459	1	True	SVA_D	SVA	True	True	0.107	3730	4073	-	343	0.084	49		False	None	with_polyA	50	True	not_transduction
+craftSV.TPRT.INS.023	2	sense	chr1	230661167	230661167	0	True	SVA_D	SVA	True	True	0.77	3386	4945	+	1559	0.315	38		False	None	with_polyA	39	True	not_transduction
+craftSV.TPRT.INS.024	2	sense	chr1	1226180	1226180	0	True	SVA_D	SVA	True	True	0.299	3610	4423	+	813	0.184	19		False	None	with_polyA	19	True	not_transduction
+craftSV.TPRT.INS.025	2	antisense	chr1	44324457	44324458	1	True	SVA_D	SVA	True	True	0.591	3291	4336	-	1045	0.241	43		False	None	with_polyA	44	True	not_transduction
+craftSV.TPRT.INS.026	1	antisense	chr1	36124023	36124024	1	True	SVA_D	SVA	True	True	0.549	3761	5356	-	1595	0.298	39		False	None	with_polyA	37	True	not_transduction
+craftSV.TPRT.INS.027	1	sense	chr1	142584430	142584430	0	True	SVA_D	SVA	True	True	0.467	3298	4336	+	1038	0.239	53		False	None	with_polyA	50	True	not_transduction
+craftSV.TPRT.INS.028	2	antisense	chr1	162455503	162455504	1	True	SVA_D	SVA	True	True	0.677	3250	4336	-	1086	0.25	39		False	None	with_polyA	37	True	not_transduction
+craftSV.TPRT.INS.029	1	sense	chr1	176340936	176340936	0	True	SVA_D	SVA	True	True	0.683	3542	5356	+	1814	0.339	53		False	None	with_polyA	54	True	not_transduction
+craftSV.TPRT.INS.030	1	antisense	chr1	216293619	216293620	1	True	SVA_D	SVA	True	True	0.674	3542	5356	-	1814	0.339	48		False	None	with_polyA	49	True	not_transduction
+craftSV.TPRT.INS.031	2	antisense	chr1	218578233	218578230	3	True	SVA_D	SVA	True	True	0.2	3657	4068	-	411	0.101	37		False	None	with_polyA	42	True	not_transduction
+craftSV.TPRT.INS.032	1	sense	chr1	241302418	241302418	0	True	SVA_D	SVA	True	True	0.174	3878	4438	+	560	0.126	32		False	None	with_polyA	35	True	not_transduction
+craftSV.TPRT.INS.033	2	sense	chr1	187976434	187976434	0	True	SVA_D	SVA	True	True	0.486	3312	4336	+	1024	0.236	19		False	None	with_polyA	19	True	not_transduction
+craftSV.TPRT.INS.034	2	antisense	chr1	121192885	121192886	1	True	SVA_D	SVA	True	True	0.149	4723	5210	-	487	0.093	70		False	None	with_polyA	71	True	not_transduction
+craftSV.TPRT.INS.035	2	antisense	chr1	233086604	233086604	0	True	SVA_D	SVA	True	True	0.146	4678	5210	-	532	0.102	57	TAAAGGAGCAGATCTG	True	None	with_polyA	1	True	not_transduction
+craftSV.TPRT.INS.036	1	sense	chr1	68305687	68305687	0	True	SVA_D	SVA	True	True	0.164	4640	5208	+	568	0.109	35		False	None	with_polyA	36	True	not_transduction
+craftSV.TPRT.INS.037	2	sense	chr1	173565641	173565641	0	True	SVA_D	SVA	True	True	0.559	3291	4336	+	1045	0.241	28		False	None	with_polyA	28	True	not_transduction
+craftSV.TPRT.INS.038	1	antisense	chr1	165378865	165378866	1	True	SVA_D	SVA	True	True	0.323	3554	4828	-	1274	0.264	76		False	None	with_polyA	78	True	not_transduction
+craftSV.TPRT.INS.039	2	antisense	chr1	75209100	75209101	1	True	SVA_D	SVA	True	True	0.364	3715	4438	-	723	0.163	51		False	None	with_polyA	52	True	not_transduction
+craftSV.TPRT.INS.040	1	sense	chr1	226423731	226423731	0	True	SVA_D	SVA	True	True	0.547	3698	5330	+	1632	0.306	15		False	None	with_polyA	14	True	not_transduction
+craftSV.TPRT.INS.041	2	antisense	chr1	199395513	199395514	1	True	SVA_F	SVA	True	True	0.638	4447	5688	-	1241	0.218	50		False	None	with_polyA	51	True	not_transduction
+craftSV.TPRT.INS.042	2	sense	chr1	19036311	19036312	1	True	SVA_F	SVA	True	False	1.0	2282	4017	+	1735	0.432	44		False	None	with_polyA	46	True	not_transduction
+craftSV.TPRT.INS.043	1	antisense	chr1	247709841	247709842	1	True	SVA_F	SVA	True	True	0.886	3391	5755	-	2364	0.411	40		False	None	with_polyA	49	True	not_transduction
+craftSV.TPRT.INS.044	1	antisense	chr1	211023784	211023785	1	True	SVA_F	SVA	True	True	0.234	3190	4022	-	832	0.207	52		False	None	with_polyA	53	True	not_transduction
+craftSV.TPRT.INS.045	1	sense	chr1	66805501	66805501	0	True	SVA_F	SVA	True	False	1.0	1471	4126	+	2655	0.643	55	AAAAATTTTA	True	None	with_polyA	56	True	not_transduction
+craftSV.TPRT.INS.046	1	sense	chr1	19605868	19605867	1	True	SVA_F	SVA	True	True	0.199	4223	4864	+	641	0.132	37		False	None	with_polyA	37	True	not_transduction
+craftSV.TPRT.INS.047	2	antisense	chr1	57781608	57781609	1	True	SVA_F	SVA	True	False	1.0	2994	4517	-	1523	0.337	59		False	None	with_polyA	56	True	not_transduction
+craftSV.TPRT.INS.048	1	antisense	chr1	217459897	217459898	1	True	SVA_F	SVA	True	True	0.601	2163	4126	-	1963	0.476	55		False	None	with_polyA	56	True	not_transduction
+craftSV.TPRT.INS.049	1	sense	chr1	67076638	67076638	0	True	SVA_F	SVA	True	True	0.158	3563	4113	+	550	0.134	42	AAAAATAGTGTGAATCTCACT	True	None	with_polyA	39	True	not_transduction
+craftSV.TPRT.INS.050	1	antisense	chr1	81052016	81052017	1	True	SVA_F	SVA	True	False	1.0	2994	4517	-	1523	0.337	23		False	None	with_polyA	32	True	not_transduction
+craftSV.TPRT.INS.051	2	antisense	chr1	21903076	21903077	1	True	SVA_F	SVA	True	True	0.088	5845	6021	-	176	0.029	25		False	None	with_polyA	25	True	not_transduction
+craftSV.TPRT.INS.052	2	antisense	chr1	102435028	102435029	1	True	SVA_F	SVA	True	True	0.49	3137	4825	-	1688	0.35	54		False	None	with_polyA	51	True	not_transduction
+craftSV.TPRT.INS.053	2	sense	chr1	73784854	73784854	0	True	SVA_F	SVA	True	True	0.399	4293	4985	+	692	0.139	38	AAATATGTTCTTCTACAAACCCCCCGT	True	None	with_polyA	39	True	not_transduction
+craftSV.TPRT.INS.054	2	antisense	chr1	32626637	32626638	1	True	SVA_F	SVA	True	True	0.568	2089	4114	-	2025	0.492	42	TACAAGCCCCGCCTGTGGAG	True	None	with_polyA	40	True	not_transduction
+craftSV.TPRT.INS.055	1	sense	chr1	174209762	174209762	0	True	SVA_F	SVA	True	True	0.2	4029	4825	+	796	0.165	55		False	None	with_polyA	56	True	not_transduction
+craftSV.TPRT.INS.056	2	sense	chr1	152145364	152145364	0	True	SVA_F	SVA	True	True	0.471	3099	4017	+	918	0.229	45		False	None	with_polyA	46	True	not_transduction
+craftSV.TPRT.INS.057	2	sense	chr1	12024067	12024067	0	True	SVA_F	SVA	True	True	0.965	3065	4517	+	1452	0.321	20	AAACACAGAGACAGTGTGAG	True	None	with_polyA	19	True	not_transduction
+craftSV.TPRT.INS.058	1	antisense	chr1	61953120	61953120	0	True	SVA_F	SVA	True	True	0.541	3694	4809	-	1115	0.232	29		False	None	with_polyA	1	True	not_transduction
+craftSV.TPRT.INS.059	2	sense	chr1	153171327	153171327	0	True	SVA_F	SVA	True	True	0.949	1902	4105	+	2203	0.537	33		False	None	with_polyA	31	True	not_transduction
+craftSV.TPRT.INS.060	1	antisense	chr1	114183599	114183600	1	True	SVA_F	SVA	True	True	0.977	3085	4810	-	1725	0.359	30		False	None	with_polyA	30	True	not_transduction
+craftSV.TPRT.INS.061	1	antisense	chr1	105643565	105643562	3	True	SVA_F	SVA	True	True	0.23	3502	4119	-	617	0.15	44		False	None	with_polyA	45	True	not_transduction
+craftSV.TPRT.INS.062	1	antisense	chr1	201603875	201603876	1	True	SVA_F	SVA	True	True	0.263	5213	5755	-	542	0.094	40	TAGAAAAGCCACTGCC	True	None	with_polyA	49	True	not_transduction
+craftSV.TPRT.INS.063	1	antisense	chr1	70162855	70162856	1	True	SVA_F	SVA	True	True	0.095	5203	5537	-	334	0.06	47		False	None	with_polyA	48	True	not_transduction
+craftSV.TPRT.INS.064	2	antisense	chr1	200377146	200377147	1	True	SVA_F	SVA	True	False	1.0	3463	5678	-	2215	0.39	43		False	None	with_polyA	41	True	not_transduction
+craftSV.TPRT.INS.065	2	antisense	chr1	50573364	50573365	1	True	SVA_F	SVA	True	True	0.261	4163	4800	-	637	0.133	23		False	None	with_polyA	23	True	not_transduction
+craftSV.TPRT.INS.066	2	antisense	chr1	237763862	237763863	1	True	SVA_F	SVA	True	True	0.706	2902	4140	-	1238	0.299	70		False	None	with_polyA	66	True	not_transduction
+craftSV.TPRT.INS.067	1	sense	chr1	97477375	97477375	0	True	SVA_F	SVA	True	False	1.0	3465	5689	+	2224	0.391	55	AAAAA	True	None	with_polyA	57	True	not_transduction
+craftSV.TPRT.INS.068	2	antisense	chr1	226771159	226771160	1	True	SVA_F	SVA	True	True	0.809	3656	5670	-	2014	0.355	35		False	None	with_polyA	36	True	not_transduction
+craftSV.TPRT.INS.069	1	sense	chr1	113776221	113776222	1	True	SVA_F	SVA	True	True	0.871	3281	4603	+	1322	0.287	44	CAAAAGATGCAGCTAA	True	None	with_polyA	44	True	not_transduction
+craftSV.TPRT.INS.070	1	antisense	chr1	122414783			False	SVA_F			True	0.6						23							
+craftSV.TPRT.INS.071	1	sense	chr1	18262707	18262706	1	True	SVA_F	SVA	True	True	0.414	4298	5154	+	856	0.166	15		False	None	with_polyA	13	True	not_transduction
+craftSV.TPRT.INS.072	2	antisense	chr1	65735639	65735640	1	True	SVA_F	SVA	True	False	1.0	3003	5755	-	2752	0.478	25	TAAATTAATGTTG	True	None	with_polyA	34	True	not_transduction
+craftSV.TPRT.INS.073	2	antisense	chr1	144243421	144243421	0	True	SVA_F	SVA	True	True	0.081	3247	3498	-	251	0.072	43		False	None	with_polyA	1	True	not_transduction
+craftSV.TPRT.INS.074	2	antisense	chr1	109530059	109530060	1	True	SVA_F	SVA	True	True	0.194	4172	4859	-	687	0.141	32		False	None	with_polyA	30	True	not_transduction
+craftSV.TPRT.INS.075	1	sense	chr1	187739103	187739103	0	True	SVA_F	SVA	True	False	1.0	1470	4126	+	2656	0.644	55		False	None	with_polyA	56	True	not_transduction
+craftSV.TPRT.INS.076	1	antisense	chr1	61415374	61415375	1	True	SVA_F	SVA	True	True	0.655	2923	4703	-	1780	0.378	25		False	None	with_polyA	34	True	not_transduction
+craftSV.TPRT.INS.077	2	sense	chr1	217023907	217023907	0	True	SVA_F	SVA	True	True	0.28	3952	4825	+	873	0.181	67		False	None	with_polyA	63	True	not_transduction
+craftSV.TPRT.INS.078	1	sense	chr1	114710424	114710424	0	True	SVA_F	SVA	True	True	0.309	3161	4021	+	860	0.214	50		False	None	with_polyA	47	True	not_transduction
+craftSV.TPRT.INS.079	2	sense	chr1	209477664	209477663	1	True	SVA_F	SVA	True	False	1.0	3085	4796	+	1711	0.357	26		False	None	with_polyA	34	True	not_transduction
+craftSV.TPRT.INS.080	2	sense	chr1	74034935	74034936	1	True	SVA_F	SVA	True	True	0.103	5265	5519	+	254	0.046	34		False	None	with_polyA	33	True	not_transduction
+craftSV.TPRT.INS.081	2	sense	chr1	3346594	3346595	1	True	SVA_E	SVA	True	True	0.749	4427	5597	+	1170	0.209	56		False	None	with_polyA	58	True	not_transduction
+craftSV.TPRT.INS.082	1	antisense	chr1	162314030			False	SVA_E			False	1.0						41							
+craftSV.TPRT.INS.083	2	sense	chr1	50762692	50762691	1	True	SVA_E	SVA	True	False	1.0	3009	6022	+	3013	0.5	67		False	None	with_polyA	68	True	not_transduction
+craftSV.TPRT.INS.084	1	antisense	chr1	51052327	51052328	1	True	SVA_E	SVA	True	False	1.0	3044	4897	-	1853	0.378	20	TATAATACTTTGGCTGTTTCT	True	None	with_polyA	19	True	not_transduction
+craftSV.TPRT.INS.085	1	antisense	chr1	31901038	31901038	0	True	SVA_E	SVA	True	True	0.1	5295	5510	-	215	0.039	31	TAAATCTTAAAC	True	None	with_polyA	1	True	not_transduction
+craftSV.TPRT.INS.086	2	sense	chr1	92027586			False	SVA_E			True	0.251						55							
+craftSV.TPRT.INS.087	2	antisense	chr1	73167311	73167312	1	True	SVA_E	SVA	True	True	0.599	4544	5578	-	1034	0.185	17		False	None	with_polyA	20	True	not_transduction
+craftSV.TPRT.INS.088	2	sense	chr1	109366482	109366481	1	True	SVA_E	SVA	True	True	0.399	4550	5597	+	1047	0.187	46		False	None	with_polyA	42	True	not_transduction
+craftSV.TPRT.INS.089	2	antisense	chr1	174487892	174487893	1	True	SVA_E	SVA	True	True	0.923	3206	4917	-	1711	0.348	43		False	None	with_polyA	44	True	not_transduction
+craftSV.TPRT.INS.090	1	sense	chr1	89501643	89501643	0	True	SVA_E	SVA	True	False	1.0	2828	4654	+	1826	0.392	37		False	None	with_polyA	35	True	not_transduction
+craftSV.TPRT.INS.091	1	sense	chr1	85686702	85686701	1	True	SVA_E	SVA	True	True	0.975	1267	4086	+	2819	0.69	31		False	None	with_polyA	31	True	not_transduction
+craftSV.TPRT.INS.092	2	sense	chr1	107204313	107204313	0	True	SVA_E	SVA	True	False	1.0	2828	4654	+	1826	0.392	47	AAAAAACGTTCTAGAGA	True	None	with_polyA	44	True	not_transduction
+craftSV.TPRT.INS.093	1	sense	chr1	70664676	70664676	0	True	SVA_E	SVA	True	True	0.119	3601	3812	+	211	0.055	50		False	None	with_polyA	47	True	not_transduction
+craftSV.TPRT.INS.094	1	sense	chr1	124413476			False	SVA_E			True	0.335						39							
+craftSV.TPRT.INS.095	1	antisense	chr1	60748607	60748608	1	True	SVA_E	SVA	True	True	0.282	5003	5597	-	594	0.106	43		False	None	with_polyA	41	True	not_transduction
+craftSV.TPRT.INS.096	1	sense	chr1	52752665	52752664	1	True	SVA_E	SVA	True	False	1.0	2046	4917	+	2871	0.584	61		False	None	with_polyA	58	True	not_transduction
+craftSV.TPRT.INS.097	1	antisense	chr1	11151986	11151979	7	True	SVA_E	SVA	True	True	0.17	3790	4153	-	363	0.087	24		False	None	with_polyA	30	True	not_transduction
+craftSV.TPRT.INS.098	2	sense	chr1	89895020	89895020	0	True	SVA_E	SVA	True	True	0.422	3340	4092	+	752	0.184	49		False	None	with_polyA	50	True	not_transduction
+craftSV.TPRT.INS.099	1	sense	chr1	219236813	219236813	0	True	SVA_E	SVA	True	True	0.29	4554	5597	+	1043	0.186	40		False	None	with_polyA	37	True	not_transduction
+craftSV.TPRT.INS.100	2	sense	chr1	118160429	118160429	0	True	SVA_E	SVA	True	True	0.481	4831	5589	+	758	0.136	30		False	None	with_polyA	28	True	not_transduction
+craftSV.TPRT.INS.101	2	antisense	chr1	246088538	246088539	1	True	SVA_E	SVA	True	False	1.0	3000	4358	-	1358	0.312	49	TAAATACCAAGAAGATTCAGA	True	None	with_polyA	50	True	not_transduction
+craftSV.TPRT.INS.102	2	antisense	chr1	51130236	51130237	1	True	SVA_E	SVA	True	True	0.513	4708	5597	-	889	0.159	59		False	None	with_polyA	56	True	not_transduction
+craftSV.TPRT.INS.103	2	sense	chr1	83833939	83833939	0	True	SVA_E	SVA	True	True	0.928	3200	4909	+	1709	0.348	32	AAGAAAGCTCA	True	None	with_polyA	30	True	not_transduction
+craftSV.TPRT.INS.104	1	antisense	chr1	186529992	186529993	1	True	SVA_E	SVA	True	True	0.963	3123	5586	-	2463	0.441	25		False	None	with_polyA	25	True	not_transduction
+craftSV.TPRT.INS.105	1	antisense	chr1	120683128	120683129	1	True	SVA_E	SVA	True	True	0.524	3516	5355	-	1839	0.343	22		False	None	with_polyA	21	True	not_transduction
+craftSV.TPRT.INS.106	2	antisense	chr1	101408204	101408205	1	True	SVA_E	SVA	True	True	0.715	3732	4913	-	1181	0.24	28	TGAAATGCCATTCAGTTGGAG	True	None	with_polyA	27	True	not_transduction
+craftSV.TPRT.INS.107	2	sense	chr1	52585636	52585636	0	True	SVA_E	SVA	True	True	0.279	4503	5355	+	852	0.159	20		False	None	with_polyA	20	True	not_transduction
+craftSV.TPRT.INS.108	1	antisense	chr1	239885889	239885890	1	True	SVA_E	SVA	True	True	0.669	3752	5369	-	1617	0.301	47		False	None	with_polyA	48	True	not_transduction
+craftSV.TPRT.INS.109	2	antisense	chr1	8649698	8649694	4	True	SVA_E	SVA	True	True	0.42	4878	5597	-	719	0.128	46	AGAGGTAA	True	None	with_polyA	48	True	not_transduction
+craftSV.TPRT.INS.110	2	antisense	chr1	57034618	57034619	1	True	SVA_E	SVA	True	True	0.893	3232	4917	-	1685	0.343	39		False	None	with_polyA	40	True	not_transduction
+craftSV.TPRT.INS.111	1	antisense	chr1	90990310	90990311	1	True	SVA_E	SVA	True	True	0.369	4167	4917	-	750	0.153	60		False	None	with_polyA	61	True	not_transduction
+craftSV.TPRT.INS.112	2	antisense	chr1	86345527	86345528	1	True	SVA_E	SVA	True	True	0.661	3752	5369	-	1617	0.301	39	AAAA	True	None	with_polyA	37	True	not_transduction
+craftSV.TPRT.INS.113	1	sense	chr1	130943557	130943557	0	True	SVA_E	SVA	True	True	0.336	2904	4074	+	1170	0.287	21		False	None	with_polyA	20	True	not_transduction
+craftSV.TPRT.INS.114	2	antisense	chr1	173378371	173378368	3	True	SVA_E	SVA	True	True	0.933	2459	4917	-	2458	0.5	48		False	None	with_polyA	49	True	not_transduction
+craftSV.TPRT.INS.115	1	antisense	chr1	27813583	27813584	1	True	SVA_E	SVA	True	True	0.938	3183	5594	-	2411	0.431	33	TAGAAGCTGAGGACCA	True	None	with_polyA	33	True	not_transduction
+craftSV.TPRT.INS.116	1	antisense	chr1	191838094	191838095	1	True	SVA_E	SVA	True	True	0.801	3511	5369	-	1858	0.346	43		False	None	with_polyA	44	True	not_transduction
+craftSV.TPRT.INS.117	2	antisense	chr1	70745037	70745038	1	True	SVA_E	SVA	True	True	0.686	3600	5502	-	1902	0.346	42	TAAAAACCTTGTATAACGC	True	None	with_polyA	45	True	not_transduction
+craftSV.TPRT.INS.118	1	antisense	chr1	80261319	80261320	1	True	SVA_E	SVA	True	True	0.704	3752	5369	-	1617	0.301	60		False	None	with_polyA	56	True	not_transduction
+craftSV.TPRT.INS.119	1	antisense	chr1	163150585	163150586	1	True	SVA_E	SVA	True	True	0.273	4831	5597	-	766	0.137	37		False	None	with_polyA	38	True	not_transduction
+craftSV.TPRT.INS.120	2	antisense	chr1	233159033	233159034	1	True	SVA_E	SVA	True	False	1.0	3044	4909	-	1865	0.38	31	TAAAATGCTTT	True	None	with_polyA	31	True	not_transduction
+craftSV.TPRT.INS.121	1	antisense	chr1	135636141			False	SVA_C			True	0.419						37							
+craftSV.TPRT.INS.122	1	antisense	chr1	118006373	118006374	1	True	SVA_C	SVA	True	True	0.739	3542	5356	-	1814	0.339	34		False	None	with_polyA	37	True	not_transduction
+craftSV.TPRT.INS.123	2	sense	chr1	220028544	220028544	0	True	SVA_C	SVA	True	True	0.055	4399	4547	+	148	0.033	23	AAAAAGTGGTAGAG	True	None	with_polyA	22	True	not_transduction
+craftSV.TPRT.INS.124	2	sense	chr1	228802623			False	SVA_C			False	1.0						37							
+craftSV.TPRT.INS.125	1	sense	chr1	206022123	206022123	0	True	SVA_C	SVA	True	True	0.678	3542	5356	+	1814	0.339	45		False	None	with_polyA	42	True	not_transduction
+craftSV.TPRT.INS.126	1	antisense	chr1	74678497	74678498	1	True	SVA_C	SVA	True	True	0.472	3449	4435	-	986	0.222	36		False	None	with_polyA	34	True	not_transduction
+craftSV.TPRT.INS.127	2	antisense	chr1	188216928	188216929	1	True	SVA_C	SVA	True	False	1.0	3105	3974	-	869	0.219	29		False	None	with_polyA	27	True	not_transduction
+craftSV.TPRT.INS.128	2	sense	chr1	75376922	75376922	0	True	SVA_C	SVA	True	True	0.707	3445	4634	+	1189	0.257	60		False	None	with_polyA	56	True	not_transduction
+craftSV.TPRT.INS.129	1	antisense	chr1	151802209	151802206	3	True	SVA_C	SVA	True	True	0.525	3546	4634	-	1088	0.235	28		False	None	with_polyA	32	True	not_transduction
+craftSV.TPRT.INS.130	1	antisense	chr1	57346254	57346255	1	True	SVA_C	SVA	True	False	1.0	2983	5350	-	2367	0.442	52		False	None	with_polyA	53	True	not_transduction
+craftSV.TPRT.INS.131	1	sense	chr1	206454206	206454205	1	True	SVA_C	SVA	True	True	0.566	3637	5356	+	1719	0.321	45		False	None	with_polyA	41	True	not_transduction
+craftSV.TPRT.INS.132	1	antisense	chr1	89860095	89860096	1	True	SVA_C	SVA	True	False	1.0	3000	5320	-	2320	0.436	42	AAAAAGTCTTGCCTTCTAAACT	True	None	with_polyA	43	True	not_transduction
+craftSV.TPRT.INS.133	1	sense	chr1	232026126	232026126	0	True	SVA_C	SVA	True	False	1.0	3105	4491	+	1386	0.309	22		False	None	with_polyA	21	True	not_transduction
+craftSV.TPRT.INS.134	2	sense	chr1	102273673	102273673	0	True	SVA_C	SVA	True	True	0.839	3542	5356	+	1814	0.339	44		False	None	with_polyA	45	True	not_transduction
+craftSV.TPRT.INS.135	1	antisense	chr1	185941047	185941047	0	True	SVA_C	SVA	True	True	0.268	4007	4634	-	627	0.135	29	TAAAATGCCCGGTCTT	True	None	with_polyA	1	True	not_transduction
+craftSV.TPRT.INS.136	1	antisense	chr1	53930472	53930472	0	True	SVA_C	SVA	True	True	0.756	3461	4632	-	1171	0.253	29		False	None	with_polyA	1	True	not_transduction
+craftSV.TPRT.INS.137	1	sense	chr1	170008344	170008345	1	True	SVA_C	SVA	True	True	0.3	3433	4438	+	1005	0.226	57		False	None	with_polyA	60	True	not_transduction
+craftSV.TPRT.INS.138	2	sense	chr1	131369393			False	SVA_C			False	1.0						30							
+craftSV.TPRT.INS.139	1	sense	chr1	169135711	169135710	1	True	SVA_C	SVA	True	True	0.061	4422	4593	+	171	0.037	13		False	None	with_polyA	11	True	not_transduction
+craftSV.TPRT.INS.140	2	sense	chr1	113463304	113463304	0	True	SVA_C	SVA	True	True	0.455	3445	4634	+	1189	0.257	31		False	None	with_polyA	29	True	not_transduction
+craftSV.TPRT.INS.141	2	sense	chr1	85648206	85648206	0	True	SVA_C	SVA	True	True	0.34	3528	4437	+	909	0.205	34		False	None	with_polyA	36	True	not_transduction
+craftSV.TPRT.INS.142	1	sense	chr1	63036038	63036038	0	True	SVA_C	SVA	True	True	0.086	4336	4590	+	254	0.055	23		False	None	with_polyA	22	True	not_transduction
+craftSV.TPRT.INS.143	1	sense	chr1	95659257	95659258	1	True	SVA_C	SVA	True	True	0.388	3617	4402	+	785	0.178	42	TAAATGACAAATTG	True	None	with_polyA	40	True	not_transduction
+craftSV.TPRT.INS.144	2	antisense	chr1	21810731	21810732	1	True	SVA_C	SVA	True	True	0.195	4262	4622	-	360	0.078	50		False	None	with_polyA	51	True	not_transduction
+craftSV.TPRT.INS.145	2	antisense	chr1	91050265	91050266	1	True	SVA_C	SVA	True	True	0.844	3445	4634	-	1189	0.257	38		False	None	with_polyA	41	True	not_transduction
+craftSV.TPRT.INS.146	2	antisense	chr1	67157804	67157804	0	True	SVA_B	SVA	True	True	0.874	3529	4593	-	1064	0.232	36		False	None	with_polyA	1	True	not_transduction
+craftSV.TPRT.INS.147	2	antisense	chr1	142353793	142353794	1	True	SVA_B	SVA	True	True	0.569	3529	4593	-	1064	0.232	32		False	None	with_polyA	32	True	not_transduction
+craftSV.TPRT.INS.148	2	sense	chr1	175935458	175935458	0	True	SVA_B	SVA	True	True	0.739	3546	5339	+	1793	0.336	22		False	None	with_polyA	21	True	not_transduction
+craftSV.TPRT.INS.149	1	sense	chr1	145319893			False	SVA_B			True	0.194						30							
+craftSV.TPRT.INS.150	1	sense	chr1	238631191	238631191	0	True	SVA_B	SVA	True	True	0.469	3529	4593	+	1064	0.232	54		False	None	with_polyA	51	True	not_transduction
+craftSV.TPRT.INS.151	1	sense	chr1	114861067	114861068	1	True	SVA_B	SVA	True	True	0.344	3141	3670	+	529	0.144	16		False	None	with_polyA	16	True	not_transduction
+craftSV.TPRT.INS.152	1	sense	chr1	207957174	207957174	0	True	SVA_B	SVA	True	True	0.625	3546	5356	+	1810	0.338	58		False	None	with_polyA	59	True	not_transduction
+craftSV.TPRT.INS.153	2	sense	chr1	164709527	164709527	0	True	SVA_B	SVA	True	True	0.19	3126	3672	+	546	0.149	42		False	None	with_polyA	39	True	not_transduction
+craftSV.TPRT.INS.154	1	antisense	chr1	78633786	78633787	1	True	SVA_B	SVA	True	False	1.0	3529	4593	-	1064	0.232	50		False	None	with_polyA	51	True	not_transduction
+craftSV.TPRT.INS.155	1	antisense	chr1	9027746	9027747	1	True	SVA_B	SVA	True	True	0.942	3529	4593	-	1064	0.232	60		False	None	with_polyA	60	True	not_transduction
+craftSV.TPRT.INS.156	1	sense	chr1	220199652	220199653	1	True	SVA_B	SVA	True	True	0.919	3529	4593	+	1064	0.232	33		False	None	with_polyA	32	True	not_transduction
+craftSV.TPRT.INS.157	1	sense	chr1	11285598	11285598	0	True	SVA_B	SVA	True	True	0.232	4139	4603	+	464	0.101	56	AAACACCGTTTATCACTTC	True	None	with_polyA	53	True	not_transduction
+craftSV.TPRT.INS.158	1	sense	chr1	78543746	78543746	0	True	SVA_B	SVA	True	True	0.889	3546	5356	+	1810	0.338	47		False	None	with_polyA	44	True	not_transduction
+craftSV.TPRT.INS.159	1	antisense	chr1	222162673	222162674	1	True	SVA_B	SVA	True	False	1.0	3105	4482	-	1377	0.307	10		False	None	with_polyA	10	True	not_transduction
+craftSV.TPRT.INS.160	1	antisense	chr1	74207356	74207357	1	True	SVA_B	SVA	True	True	0.765	3546	5356	-	1810	0.338	54		False	None	with_polyA	55	True	not_transduction
+craftSV.TPRT.INS.161	1	antisense	chr1	233256066	233256067	1	True	SVA_B	SVA	True	True	0.595	3637	5356	-	1719	0.321	32		False	None	with_polyA	32	True	not_transduction
+craftSV.TPRT.INS.162	1	sense	chr1	98372300	98372300	0	True	SVA_B	SVA	True	True	0.541	3546	5356	+	1810	0.338	66		False	None	with_polyA	62	True	not_transduction
+craftSV.TPRT.INS.163	2	sense	chr1	194486555	194486555	0	True	SVA_B	SVA	True	True	0.376	3084	3672	+	588	0.16	30		False	None	with_polyA	30	True	not_transduction
+craftSV.TPRT.INS.164	1	sense	chr1	203662303	203662303	0	True	SVA_B	SVA	True	True	0.308	3505	4337	+	832	0.192	38		False	None	with_polyA	36	True	not_transduction
+craftSV.TPRT.INS.165	1	antisense	chr1	211324242	211324243	1	True	SVA_B	SVA	True	True	0.75	3647	5356	-	1709	0.319	41		False	None	with_polyA	42	True	not_transduction
+craftSV.TPRT.INS.166	2	antisense	chr1	24531157	24531157	0	True	SVA_B	SVA	True	True	0.319	3535	4333	-	798	0.184	29		False	None	with_polyA	1	True	not_transduction
+craftSV.TPRT.INS.167	2	antisense	chr1	34259943	34259940	3	True	SVA_B	SVA	True	False	1.0	3101	4818	-	1717	0.356	65		False	None	with_polyA	71	True	not_transduction
+craftSV.TPRT.INS.168	1	antisense	chr1	229708093	229708094	1	True	SVA_B	SVA	True	True	0.928	3529	4593	-	1064	0.232	36		False	None	with_polyA	37	True	not_transduction
+craftSV.TPRT.INS.169	1	sense	chr1	13705515	13705515	0	True	SVA_B	SVA	True	True	0.982	3529	4593	+	1064	0.232	72		False	None	with_polyA	68	True	not_transduction
+craftSV.TPRT.INS.170	2	antisense	chr1	95225839	95225840	1	True	SVA_B	SVA	True	True	0.745	3546	5339	-	1793	0.336	26		False	None	with_polyA	26	True	not_transduction
+craftSV.TPRT.INS.171	1	sense	chr1	185038958	185038958	0	True	SVA_A	SVA	True	True	0.244	3201	3719	+	518	0.139	43		False	None	with_polyA	40	True	not_transduction
+craftSV.TPRT.INS.172	2	antisense	chr1	154883926	154883927	1	True	SVA_A	SVA	True	False	1.0	3099	4496	-	1397	0.311	41		False	None	with_polyA	42	True	not_transduction
+craftSV.TPRT.INS.173	2	antisense	chr1	96670078	96670079	1	True	SVA_A	SVA	True	True	0.51	3540	4517	-	977	0.216	49		False	None	with_polyA	46	True	not_transduction
+craftSV.TPRT.INS.174	1	sense	chr1	67937303	67937304	1	True	SVA_A	SVA	True	True	0.898	3237	5434	+	2197	0.404	43		False	None	with_polyA	45	True	not_transduction
+craftSV.TPRT.INS.175	1	antisense	chr1	30150408	30150409	1	True	SVA_A	SVA	True	True	0.252	3972	4965	-	993	0.2	36		False	None	with_polyA	37	True	not_transduction
+craftSV.TPRT.INS.176	1	sense	chr1	245931355	245931355	0	True	SVA_A	SVA	True	True	0.498	2948	4517	+	1569	0.347	43		False	None	with_polyA	44	True	not_transduction
+craftSV.TPRT.INS.177	2	antisense	chr1	45571452	45571453	1	True	SVA_A	SVA	True	True	0.738	3544	5434	-	1890	0.348	76		False	None	with_polyA	71	True	not_transduction
+craftSV.TPRT.INS.178	2	antisense	chr1	90721946	90721947	1	True	SVA_A	SVA	True	True	0.153	4088	4500	-	412	0.092	22		False	None	with_polyA	21	True	not_transduction
+craftSV.TPRT.INS.179	2	sense	chr1	76534381	76534381	0	True	SVA_A	SVA	True	True	0.226	4472	4965	+	493	0.099	53		False	None	with_polyA	50	True	not_transduction
+craftSV.TPRT.INS.180	2	sense	chr1	57696929	57696930	1	True	SVA_A	SVA	True	True	0.303	3639	4517	+	878	0.194	45	GAAAAAGCACCATA	True	None	with_polyA	47	True	not_transduction
+craftSV.TPRT.INS.181	2	antisense	chr1	42126873	42126874	1	True	SVA_A	SVA	True	False	1.0	2951	4965	-	2014	0.406	38		False	None	with_polyA	36	True	not_transduction
+craftSV.TPRT.INS.182	1	antisense	chr1	210104771	210104772	1	True	SVA_A	SVA	True	True	0.479	3835	5427	-	1592	0.293	34		False	None	with_polyA	32	True	not_transduction
+craftSV.TPRT.INS.183	1	antisense	chr1	237124006	237124006	0	True	SVA_A	SVA	True	True	0.202	4369	4845	-	476	0.098	49	TAAATAATGC	True	None	with_polyA	1	True	not_transduction
+craftSV.TPRT.INS.184	1	antisense	chr1	161830993	161830994	1	True	SVA_A	SVA	True	True	0.134	4247	4741	-	494	0.104	67		False	None	with_polyA	68	True	not_transduction
+craftSV.TPRT.INS.185	2	antisense	chr1	160562741	160562742	1	True	SVA_A	SVA	True	False	1.0	2492	4488	-	1996	0.445	10		False	None	with_polyA	10	True	not_transduction
+craftSV.TPRT.INS.186	2	sense	chr1	117453193	117453193	0	True	SVA_A	SVA	True	True	0.374	3570	4741	+	1171	0.247	39		False	None	with_polyA	40	True	not_transduction
+craftSV.TPRT.INS.187	1	antisense	chr1	101540643	101540644	1	True	SVA_A	SVA	True	True	0.248	4188	4965	-	777	0.156	52		False	None	with_polyA	49	True	not_transduction
+craftSV.TPRT.INS.188	1	antisense	chr1	170164963	170164964	1	True	SVA_A	SVA	True	True	0.91	3237	5434	-	2197	0.404	66	CAAAACCCTCTTGCCGGGCTGGTCTCTAGCTCCTG	True	None	with_polyA	62	True	not_transduction
+craftSV.TPRT.INS.189	1	sense	chr1	103154222	103154221	1	True	SVA_A	SVA	True	True	0.241	3204	3719	+	515	0.138	55		False	None	with_polyA	54	True	not_transduction
+craftSV.TPRT.INS.190	1	antisense	chr1	193193215	193193211	4	True	SVA_A	SVA	True	False	1.0	2320	4517	-	2197	0.486	58		False	None	with_polyA	63	True	not_transduction
+craftSV.TPRT.INS.191	2	sense	chr1	94436572	94436572	0	True	SVA_A	SVA	True	True	0.9	3143	4965	+	1822	0.367	48		False	None	with_polyA	45	True	not_transduction
+craftSV.TPRT.INS.192	1	antisense	chr1	84645890			False	SVA_A			True	0.052						32							
+craftSV.TPRT.INS.193	2	sense	chr1	21453038			False	SVA_A			True	0.01						38							
+craftSV.TPRT.INS.194	1	antisense	chr1	151366585			False	SVA_A			True	0.243						77							
+craftSV.TPRT.INS.195	2	antisense	chr1	29838422	29838423	1	True	SVA_A	SVA	True	True	0.471	3077	4517	-	1440	0.319	42		False	None	with_polyA	43	True	not_transduction

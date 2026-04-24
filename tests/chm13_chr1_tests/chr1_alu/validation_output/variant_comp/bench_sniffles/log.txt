@@ -1,0 +1,89 @@
+2026-04-21 17:31:10,974 [INFO] Truvari v5.4.0
+2026-04-21 17:31:10,974 [INFO] Command /install/truvari_540/bin/truvari bench -b output_craftsv/truth.vcf.gz -c validation_output/sniffles.vcf.gz -o validation_output/variant_comp/bench_sniffles -f ../T2Tchm13/chr1.fa -r 500 -p 0.7 -P 0.7 --no-ref a --passonly
+2026-04-21 17:31:10,974 [INFO] Params:
+{
+    "base": "/data/hirsam/data_craftsv/chr1_alu2/output_craftsv/truth.vcf.gz",
+    "comp": "/data/hirsam/data_craftsv/chr1_alu2/validation_output/sniffles.vcf.gz",
+    "output": "validation_output/variant_comp/bench_sniffles",
+    "includebed": null,
+    "extend": 0,
+    "debug": false,
+    "reference": "/data/hirsam/data_craftsv/T2Tchm13/chr1.fa",
+    "refdist": 500,
+    "pctseq": 0.7,
+    "pctsize": 0.7,
+    "pctovl": 0.0,
+    "typeignore": false,
+    "no_roll": false,
+    "chunksize": 1000,
+    "bSample": "SAMPLE",
+    "cSample": "SAMPLE",
+    "dup_to_ins": false,
+    "bnddist": 100,
+    "sizemin": 50,
+    "sizefilt": 30,
+    "sizemax": 50000,
+    "passonly": true,
+    "no_ref": "a",
+    "pick": "single",
+    "ignore_monref": true,
+    "check_multi": true,
+    "check_monref": true,
+    "no_single_bnd": true,
+    "write_resolved": false,
+    "decompose": true,
+    "short_circuit": false,
+    "skip_gt": false,
+    "max_resolve": 25000
+}
+2026-04-21 17:31:11,033 [WARNING] Unable to fetch chr10 from b'/data/hirsam/data_craftsv/chr1_alu2/validation_output/sniffles.vcf.gz'
+2026-04-21 17:31:11,033 [WARNING] Unable to fetch chr11 from b'/data/hirsam/data_craftsv/chr1_alu2/validation_output/sniffles.vcf.gz'
+2026-04-21 17:31:11,033 [WARNING] Unable to fetch chr12 from b'/data/hirsam/data_craftsv/chr1_alu2/validation_output/sniffles.vcf.gz'
+2026-04-21 17:31:11,033 [WARNING] Unable to fetch chr13 from b'/data/hirsam/data_craftsv/chr1_alu2/validation_output/sniffles.vcf.gz'
+2026-04-21 17:31:11,033 [WARNING] Unable to fetch chr14 from b'/data/hirsam/data_craftsv/chr1_alu2/validation_output/sniffles.vcf.gz'
+2026-04-21 17:31:11,033 [WARNING] Unable to fetch chr15 from b'/data/hirsam/data_craftsv/chr1_alu2/validation_output/sniffles.vcf.gz'
+2026-04-21 17:31:11,033 [WARNING] Unable to fetch chr16 from b'/data/hirsam/data_craftsv/chr1_alu2/validation_output/sniffles.vcf.gz'
+2026-04-21 17:31:11,033 [WARNING] Unable to fetch chr17 from b'/data/hirsam/data_craftsv/chr1_alu2/validation_output/sniffles.vcf.gz'
+2026-04-21 17:31:11,033 [WARNING] Unable to fetch chr18 from b'/data/hirsam/data_craftsv/chr1_alu2/validation_output/sniffles.vcf.gz'
+2026-04-21 17:31:11,033 [WARNING] Unable to fetch chr19 from b'/data/hirsam/data_craftsv/chr1_alu2/validation_output/sniffles.vcf.gz'
+2026-04-21 17:31:11,033 [WARNING] Unable to fetch chr2 from b'/data/hirsam/data_craftsv/chr1_alu2/validation_output/sniffles.vcf.gz'
+2026-04-21 17:31:11,033 [WARNING] Unable to fetch chr20 from b'/data/hirsam/data_craftsv/chr1_alu2/validation_output/sniffles.vcf.gz'
+2026-04-21 17:31:11,033 [WARNING] Unable to fetch chr21 from b'/data/hirsam/data_craftsv/chr1_alu2/validation_output/sniffles.vcf.gz'
+2026-04-21 17:31:11,033 [WARNING] Unable to fetch chr22 from b'/data/hirsam/data_craftsv/chr1_alu2/validation_output/sniffles.vcf.gz'
+2026-04-21 17:31:11,033 [WARNING] Unable to fetch chr3 from b'/data/hirsam/data_craftsv/chr1_alu2/validation_output/sniffles.vcf.gz'
+2026-04-21 17:31:11,033 [WARNING] Unable to fetch chr4 from b'/data/hirsam/data_craftsv/chr1_alu2/validation_output/sniffles.vcf.gz'
+2026-04-21 17:31:11,033 [WARNING] Unable to fetch chr5 from b'/data/hirsam/data_craftsv/chr1_alu2/validation_output/sniffles.vcf.gz'
+2026-04-21 17:31:11,033 [WARNING] Unable to fetch chr6 from b'/data/hirsam/data_craftsv/chr1_alu2/validation_output/sniffles.vcf.gz'
+2026-04-21 17:31:11,033 [WARNING] Unable to fetch chr7 from b'/data/hirsam/data_craftsv/chr1_alu2/validation_output/sniffles.vcf.gz'
+2026-04-21 17:31:11,033 [WARNING] Unable to fetch chr8 from b'/data/hirsam/data_craftsv/chr1_alu2/validation_output/sniffles.vcf.gz'
+2026-04-21 17:31:11,033 [WARNING] Unable to fetch chr9 from b'/data/hirsam/data_craftsv/chr1_alu2/validation_output/sniffles.vcf.gz'
+2026-04-21 17:31:11,033 [WARNING] Unable to fetch chrM from b'/data/hirsam/data_craftsv/chr1_alu2/validation_output/sniffles.vcf.gz'
+2026-04-21 17:31:11,034 [WARNING] Unable to fetch chrX from b'/data/hirsam/data_craftsv/chr1_alu2/validation_output/sniffles.vcf.gz'
+2026-04-21 17:31:11,034 [WARNING] Unable to fetch chrY from b'/data/hirsam/data_craftsv/chr1_alu2/validation_output/sniffles.vcf.gz'
+2026-04-21 17:31:11,034 [INFO] Zipped 396 variants Counter({'base': 200, 'comp': 196})
+2026-04-21 17:31:11,034 [INFO] 200 chunks of 396 variants Counter({'base': 200, 'comp': 195, '__filtered': 1})
+2026-04-21 17:31:11,054 [INFO] Stats: {
+    "TP-base": 195,
+    "TP-comp": 195,
+    "FP": 0,
+    "FN": 5,
+    "precision": 1.0,
+    "recall": 0.975,
+    "f1": 0.9873417721518987,
+    "base cnt": 200,
+    "comp cnt": 195,
+    "TP-comp_TP-gt": 195,
+    "TP-comp_FP-gt": 0,
+    "TP-base_TP-gt": 195,
+    "TP-base_FP-gt": 0,
+    "gt_concordance": 1.0,
+    "gt_matrix": {
+        "(0, 1)": {
+            "(0, 1)": 84
+        },
+        "(1, 0)": {
+            "(0, 1)": 111
+        }
+    }
+}
+2026-04-21 17:31:11,054 [INFO] Finished bench

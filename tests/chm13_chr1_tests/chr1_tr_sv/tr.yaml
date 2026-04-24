@@ -1,0 +1,40 @@
+# craftSV — Tandem Repeat expansion/contraction benchmark, chr1 only
+#
+# Mechanism: population-informed TR expansion (insertion) and contraction
+# (deletion). Loci are drawn from the slim TR catalog (chm13.v2.slim.tsv),
+# which carries ref_copies, pop_min, and pop_max derived from population data.
+#
+# Size note: ~98% of catalog loci produce SVs < 50 bp at maximum delta.
+# The simulated set will therefore span a wide range, from single-bp to
+# multi-kb. Sniffles2 should be run with --minsvlen 1 for TR benchmarking
+# so that small events are called and can be evaluated at each size stratum.
+# Truvari evaluation: use --minsvlen 1 --refdist 500.
+#
+# Counts chosen so that ~4-8 events are expected >=500 bp, ~30-40 >=50 bp,
+# and the bulk represents the realistic small-TR distribution.
+
+genome:
+  path: /genome/chm13v2.0.fa
+  build: T2T-CHM13
+  index_dir: /data/hirsam/data_craftsv/T2Tchm13/index
+
+repeat_loci_catalog: /data/hirsam/data_craftsv/T2Tchm13/repeat_catalogue/chm13.v2.slim.tsv
+
+output_dir: /data/hirsam/data_craftsv/chr1_tr_sv/output_craftsv
+
+allowed_chromosomes: [chr1]
+
+seed: 42
+
+on_capacity_exceeded: reduce
+
+svs:
+  - type: tandem_repeat_expansion
+    count: 200
+    haplotype: random
+    min_svlen: 50
+
+  - type: tandem_repeat_contraction
+    count: 100
+    haplotype: random
+    min_svlen: 50

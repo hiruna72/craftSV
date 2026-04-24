@@ -1,0 +1,32 @@
+craftSV: 50 placed, 0 failed
+xTEA:    49 calls
+
+=================================================================
+SUMMARY
+=================================================================
+  craftSV placed SVs:       50
+  Detected by xTEA:         49  (98%)
+  Missed by xTEA:           1
+  Unmatched xTEA calls:     0
+
+HALLMARK SUMMARY (matched SVs)
+-----------------------------------------------------------------
+  TE type match   : 49/49
+  TSD detected    : 12/49
+  Poly-A detected : 48/49
+
+TRUNCATION (craftSV retained fraction)
+-----------------------------------------------------------------
+  Detected mean   : 0.628  (n=49)
+  Missed mean     : 0.091  (n=1)
+
+PER-SUBFAMILY DETECTION
+-----------------------------------------------------------------
+  L1HS        29/30
+  L1PA3       20/20
+
+MISSED SVs
+-----------------------------------------------------------------
+  craftSV.TPRT.INS.006  pos=145319893  hap=1  orient=sense  ret_frac=0.091
+
+Full results written to: validation_output/xtea_comp.tsv

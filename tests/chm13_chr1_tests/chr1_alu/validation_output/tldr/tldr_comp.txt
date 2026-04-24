@@ -1,0 +1,1225 @@
+craftSV: 200 placed, 0 failed
+tldr:    201 calls
+
+=================================================================
+SUMMARY
+=================================================================
+  craftSV placed SVs:       200
+  Detected by tldr:         200  (100%)
+  Missed by tldr:           0
+  Unmatched tldr calls:     1
+
+HALLMARK SUMMARY (matched SVs)
+-----------------------------------------------------------------
+  Subfamily match : 200/200
+  TSD match       : 179/192  (skipped 8 bleed-in, 0 no TSD reported)
+  Poly-A detected : 177/200  (any poly-A reported)
+  Poly-A match    : 148/200  (length within ±3 bp)
+
+HALLMARK DETAIL
+-----------------------------------------------------------------
+  craftSV.TPRT.INS.001  pos=70664676  hap=1  orient=sense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=AATACTTCACAG (12bp)  tldr=AATACTTCACAG (12bp)  OK  [exact]
+    Poly-A    : craftsv=32bp  tldr=28bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=32 tldr=28)]
+    TEMatch   : 99.41%  SpanReads=7  Filter=PASS
+
+  craftSV.TPRT.INS.002  pos=90990310  hap=1  orient=antisense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=GAAATATTTTTT (12bp)  tldr=GAAATATTTTTT (12bp)  OK  [exact]
+    Poly-A    : craftsv=28bp  tldr=28bp (poly-T (antisense))  OK  [exact]
+    TEMatch   : 99.41%  SpanReads=19  Filter=PASS
+
+  craftSV.TPRT.INS.003  pos=209477664  hap=2  orient=sense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=AAAATTTGAATTT (13bp)  tldr=AAAAATTTGAATT (13bp)  MISMATCH  [mismatch (craftsv=AAAATTTGAATTT tldr=AAAAATTTGAATT)]
+    Poly-A    : craftsv=20bp  tldr=17bp (poly-A (sense))  OK  [within_tolerance (diff=3)]
+    TEMatch   : 100.00%  SpanReads=11  Filter=PASS
+
+  craftSV.TPRT.INS.004  pos=162455503  hap=1  orient=antisense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=TTGTTTGTTTTT (12bp)  tldr=TTGTTTGTTTTT (12bp)  OK  [exact]
+    Poly-A    : craftsv=12bp  tldr=0bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=12 tldr=0)]
+    TEMatch   : 100.00%  SpanReads=13  Filter=PASS
+
+  craftSV.TPRT.INS.005  pos=78633786  hap=1  orient=antisense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=CAGTGTT (7bp)  tldr=CAGTGTT (7bp)  OK  [exact]
+    Poly-A    : craftsv=17bp  tldr=17bp (poly-T (antisense))  OK  [exact]
+    TEMatch   : 100.00%  SpanReads=16  Filter=PASS
+
+  craftSV.TPRT.INS.006  pos=175494533  hap=1  orient=sense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=AAAAAACAAAAACA (14bp)  tldr=AAAAAACAAAAAC (13bp)  OK  [substring (craftsv=14bp tldr=13bp)]
+    Poly-A    : craftsv=16bp  tldr=14bp (poly-A (sense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 100.00%  SpanReads=12  Filter=PASS
+
+  craftSV.TPRT.INS.007  pos=13705515  hap=1  orient=sense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=AAATGAGAT (9bp)  tldr=AAATGAGA (8bp)  OK  [substring (craftsv=9bp tldr=8bp)]
+    Poly-A    : craftsv=16bp  tldr=14bp (poly-A (sense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 100.00%  SpanReads=15  Filter=PASS
+
+  craftSV.TPRT.INS.008  pos=194250439  hap=1  orient=antisense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=TTGTCAAAATTTATTTT (17bp)  tldr=TTGTCAAAATTTATTTT (17bp)  OK  [exact]
+    Poly-A    : craftsv=32bp  tldr=31bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 99.42%  SpanReads=13  Filter=PASS
+
+  craftSV.TPRT.INS.009  pos=32626637  hap=2  orient=antisense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=GGCGGGGCTTGT (12bp)  tldr=GGCGGGGCTTGTA (13bp)  OK  [substring (craftsv=12bp tldr=13bp)]
+    Poly-A    : craftsv=25bp  tldr=25bp (poly-T (antisense))  OK  [exact]
+    TEMatch   : 99.40%  SpanReads=4  Filter=PASS
+
+  craftSV.TPRT.INS.010  pos=75209100  hap=1  orient=antisense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=ACCAGGTAATTTC (13bp)  tldr=ACCAGGTAATTTC (13bp)  OK  [exact]
+    Poly-A    : craftsv=26bp  tldr=26bp (poly-T (antisense))  OK  [exact]
+    TEMatch   : 99.41%  SpanReads=18  Filter=PASS
+
+  craftSV.TPRT.INS.011  pos=142353793  hap=1  orient=antisense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=TGAGGACCCACTGTCTTCTT (20bp)  tldr=T (1bp)  OK  [substring (craftsv=20bp tldr=1bp)]
+    Poly-A    : craftsv=10bp  tldr=9bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 100.00%  SpanReads=19  Filter=PASS
+
+  craftSV.TPRT.INS.012  pos=21903076  hap=1  orient=antisense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=TTTAGTAGAAACGGGGTTTT (20bp)  tldr=TTTAGTAGAAACGGGGTTTT (20bp)  OK  [exact]
+    Poly-A    : craftsv=40bp  tldr=0bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=40 tldr=0)]
+    TEMatch   : 99.45%  SpanReads=17  Filter=PASS
+
+  craftSV.TPRT.INS.013  pos=78543746  hap=1  orient=sense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=AAATTTGAAATTGT (14bp)  tldr=AAATTTGAAATTG (13bp)  OK  [substring (craftsv=14bp tldr=13bp)]
+    Poly-A    : craftsv=11bp  tldr=9bp (poly-A (sense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 100.00%  SpanReads=15  Filter=PASS
+
+  craftSV.TPRT.INS.014  pos=50762692  hap=1  orient=sense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=AAAATACAAA (10bp)  tldr=[bleed-in 53bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (53bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=19bp  tldr=16bp (poly-A (sense))  OK  [within_tolerance (diff=3)]
+    TEMatch   : 100.00%  SpanReads=7  Filter=PASS
+
+  craftSV.TPRT.INS.015  pos=201603875  hap=1  orient=antisense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=GCTTTTCT (8bp)  tldr=GCTTTTCTA (9bp)  OK  [substring (craftsv=8bp tldr=9bp)]
+    Poly-A    : craftsv=20bp  tldr=20bp (poly-T (antisense))  OK  [exact]
+    TEMatch   : 99.38%  SpanReads=11  Filter=PASS
+
+  craftSV.TPRT.INS.016  pos=105643565  hap=1  orient=antisense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=GTGTATATATAAGTATTTT (19bp)  tldr=GTGTATATATAAGTATTTT (19bp)  OK  [exact]
+    Poly-A    : craftsv=20bp  tldr=20bp (poly-T (antisense))  OK  [exact]
+    TEMatch   : 99.38%  SpanReads=12  Filter=PASS
+
+  craftSV.TPRT.INS.017  pos=33141458  hap=2  orient=antisense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=TTTGCTGTTAT (11bp)  tldr=TTTGCTGTTAT (11bp)  OK  [exact]
+    Poly-A    : craftsv=20bp  tldr=19bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 100.00%  SpanReads=14  Filter=PASS
+
+  craftSV.TPRT.INS.018  pos=229708093  hap=1  orient=antisense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=GGCCCTGTCTTCCCATTCT (19bp)  tldr=GGCCCTGTCTTCCCATTCTA (20bp)  OK  [substring (craftsv=19bp tldr=20bp)]
+    Poly-A    : craftsv=14bp  tldr=14bp (poly-T (antisense))  OK  [exact]
+    TEMatch   : 100.00%  SpanReads=17  Filter=PASS
+
+  craftSV.TPRT.INS.019  pos=114861067  hap=2  orient=sense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=GAAAGTGAATTCCTAG (16bp)  tldr=AAAGTGAATTCCTA (14bp)  OK  [substring (craftsv=16bp tldr=14bp)]
+    Poly-A    : craftsv=22bp  tldr=22bp (poly-A (sense))  OK  [exact]
+    TEMatch   : 99.39%  SpanReads=12  Filter=PASS
+
+  craftSV.TPRT.INS.020  pos=86345527  hap=2  orient=antisense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=GCTGTTTTT (9bp)  tldr=GCTGTTTTT (9bp)  OK  [exact]
+    Poly-A    : craftsv=42bp  tldr=0bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=42 tldr=0)]
+    TEMatch   : 99.45%  SpanReads=17  Filter=PASS
+
+  craftSV.TPRT.INS.021  pos=176340936  hap=1  orient=sense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=AAAAATGTTGCAGAGAGG (18bp)  tldr=AAAAATGTTGCA (12bp)  OK  [substring (craftsv=18bp tldr=12bp)]
+    Poly-A    : craftsv=24bp  tldr=21bp (poly-A (sense))  OK  [within_tolerance (diff=3)]
+    TEMatch   : 99.39%  SpanReads=8  Filter=PASS
+
+  craftSV.TPRT.INS.022  pos=105264253  hap=1  orient=sense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=TAAATTAATTTCTTGCTAC (19bp)  tldr=AAATTAATTTCTTGC (15bp)  OK  [substring (craftsv=19bp tldr=15bp)]
+    Poly-A    : craftsv=21bp  tldr=20bp (poly-A (sense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 99.38%  SpanReads=12  Filter=PASS
+
+  craftSV.TPRT.INS.023  pos=9027746  hap=2  orient=antisense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=TCTCTTTTCT (10bp)  tldr=TCTCTTTTCTATT (13bp)  OK  [substring (craftsv=10bp tldr=13bp)]
+    Poly-A    : craftsv=25bp  tldr=22bp (poly-T (antisense))  OK  [within_tolerance (diff=3)]
+    TEMatch   : 99.39%  SpanReads=13  Filter=PASS
+
+  craftSV.TPRT.INS.024  pos=117453193  hap=2  orient=sense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=AAAACTTTTTAAGTA (15bp)  tldr=AAAACTTTTTAAGT (14bp)  OK  [substring (craftsv=15bp tldr=14bp)]
+    Poly-A    : craftsv=36bp  tldr=32bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=36 tldr=32)]
+    TEMatch   : 99.43%  SpanReads=11  Filter=PASS
+
+  craftSV.TPRT.INS.025  pos=92027586  hap=2  orient=sense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=AAAAATGTCTTAATATG (17bp)  tldr=AAAAATGTCTT (11bp)  OK  [substring (craftsv=17bp tldr=11bp)]
+    Poly-A    : craftsv=23bp  tldr=20bp (poly-A (sense))  OK  [within_tolerance (diff=3)]
+    TEMatch   : 99.38%  SpanReads=13  Filter=PASS
+
+  craftSV.TPRT.INS.026  pos=226423731  hap=1  orient=sense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=AAATATGGCGAGTTGA (16bp)  tldr=AAATATGGCGAGTTGA (16bp)  OK  [exact]
+    Poly-A    : craftsv=11bp  tldr=9bp (poly-A (sense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 100.00%  SpanReads=9  Filter=PASS
+
+  craftSV.TPRT.INS.027  pos=18871361  hap=1  orient=antisense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=GCTTTTTGTTTTTTT (15bp)  tldr=[bleed-in 63bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (63bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=10bp  tldr=7bp (poly-T (antisense))  OK  [within_tolerance (diff=3)]
+    TEMatch   : 100.00%  SpanReads=19  Filter=PASS
+
+  craftSV.TPRT.INS.028  pos=151802209  hap=2  orient=antisense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=CTATGGAAAGATTTT (15bp)  tldr=AAAGATTTTTAGTTTT (16bp)  MISMATCH  [mismatch (craftsv=CTATGGAAAGATTTT tldr=AAAGATTTTTAGTTTT)]
+    Poly-A    : craftsv=20bp  tldr=16bp (poly-T (antisense))  MISMATCH  [mismatch (craftsv=20 tldr=16)]
+    TEMatch   : 100.00%  SpanReads=16  Filter=PASS
+
+  craftSV.TPRT.INS.029  pos=96670078  hap=1  orient=antisense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=TTAATTCTTTTTTTC (15bp)  tldr=[bleed-in 65bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (65bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=34bp  tldr=0bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=34 tldr=0)]
+    TEMatch   : 99.34%  SpanReads=14  Filter=PASS
+
+  craftSV.TPRT.INS.030  pos=219236813  hap=1  orient=sense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=AAAAATGAC (9bp)  tldr=AAAAATGA (8bp)  OK  [substring (craftsv=9bp tldr=8bp)]
+    Poly-A    : craftsv=26bp  tldr=24bp (poly-A (sense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 99.40%  SpanReads=14  Filter=PASS
+
+  craftSV.TPRT.INS.031  pos=144243421  hap=2  orient=antisense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=TCAGTGGTATTTTA (14bp)  tldr=CAGTGGTATTTTA (13bp)  OK  [substring (craftsv=14bp tldr=13bp)]
+    Poly-A    : craftsv=22bp  tldr=21bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 99.39%  SpanReads=14  Filter=PASS
+
+  craftSV.TPRT.INS.032  pos=152145364  hap=1  orient=sense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=AAAAAGGGAGTTAAACAGT (19bp)  tldr=AAAAAGGGAGTTAAACAG (18bp)  OK  [substring (craftsv=19bp tldr=18bp)]
+    Poly-A    : craftsv=18bp  tldr=15bp (poly-A (sense))  OK  [within_tolerance (diff=3)]
+    TEMatch   : 100.00%  SpanReads=17  Filter=PASS
+
+  craftSV.TPRT.INS.033  pos=237763862  hap=2  orient=antisense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=CTTTTTCAAATTTT (14bp)  tldr=CCCTTTTTCAAATTTTATTT (20bp)  OK  [substring (craftsv=14bp tldr=20bp)]
+    Poly-A    : craftsv=26bp  tldr=22bp (poly-T (antisense))  MISMATCH  [mismatch (craftsv=26 tldr=22)]
+    TEMatch   : 99.39%  SpanReads=11  Filter=PASS
+
+  craftSV.TPRT.INS.034  pos=11151986  hap=2  orient=antisense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=CAATAAAAACATTTTTTTT (19bp)  tldr=CAATAAAAACATTTTTTTT (19bp)  OK  [exact]
+    Poly-A    : craftsv=12bp  tldr=12bp (poly-T (antisense))  OK  [exact]
+    TEMatch   : 100.00%  SpanReads=16  Filter=PASS
+
+  craftSV.TPRT.INS.035  pos=74678497  hap=2  orient=antisense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=CAATGTCTACTAATTTT (17bp)  tldr=CAATGTCTACTAATTTT (17bp)  OK  [exact]
+    Poly-A    : craftsv=15bp  tldr=15bp (poly-T (antisense))  OK  [exact]
+    TEMatch   : 100.00%  SpanReads=18  Filter=PASS
+
+  craftSV.TPRT.INS.036  pos=68305687  hap=1  orient=sense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=AAAAAATAG (9bp)  tldr=AAAAA (5bp)  OK  [substring (craftsv=9bp tldr=5bp)]
+    Poly-A    : craftsv=24bp  tldr=23bp (poly-A (sense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 99.40%  SpanReads=17  Filter=PASS
+
+  craftSV.TPRT.INS.037  pos=193193215  hap=2  orient=antisense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=TGAGACTGTTCTTTTT (16bp)  tldr=TGAGACTGTTCTTTTT (16bp)  OK  [exact]
+    Poly-A    : craftsv=15bp  tldr=16bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 100.00%  SpanReads=10  Filter=PASS
+
+  craftSV.TPRT.INS.038  pos=102273673  hap=1  orient=sense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=AAATGTCTTTCCTA (14bp)  tldr=TCTTTCCT (8bp)  OK  [substring (craftsv=14bp tldr=8bp)]
+    Poly-A    : craftsv=26bp  tldr=24bp (poly-A (sense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 99.40%  SpanReads=13  Filter=PASS
+
+  craftSV.TPRT.INS.039  pos=101408204  hap=2  orient=antisense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=CTCCAACTGAATGGCATTTC (20bp)  tldr=CTCCAACTGAATGGCATTTCATT (23bp)  OK  [substring (craftsv=20bp tldr=23bp)]
+    Poly-A    : craftsv=20bp  tldr=18bp (poly-T (antisense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 100.00%  SpanReads=11  Filter=PASS
+
+  craftSV.TPRT.INS.040  pos=60748607  hap=1  orient=antisense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=ATTTTTAAGTATTTT (15bp)  tldr=ATTTTTAAGTATTTT (15bp)  OK  [exact]
+    Poly-A    : craftsv=31bp  tldr=0bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=31 tldr=0)]
+    TEMatch   : 99.42%  SpanReads=15  Filter=PASS
+
+  craftSV.TPRT.INS.041  pos=121192885  hap=2  orient=antisense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=GATGAGGTGTGGGATTTT (18bp)  tldr=GGATTTT (7bp)  OK  [substring (craftsv=18bp tldr=7bp)]
+    Poly-A    : craftsv=23bp  tldr=0bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=23 tldr=0)]
+    TEMatch   : 99.40%  SpanReads=12  Filter=PASS
+
+  craftSV.TPRT.INS.042  pos=211324242  hap=2  orient=antisense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=TGACTTGTTTGTTTTT (16bp)  tldr=TGACTTGTTTGTTTTT (16bp)  OK  [exact]
+    Poly-A    : craftsv=23bp  tldr=0bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=23 tldr=0)]
+    TEMatch   : 99.39%  SpanReads=10  Filter=PASS
+
+  craftSV.TPRT.INS.043  pos=85648206  hap=1  orient=sense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=AAGAAACATCA (11bp)  tldr=AAGAAACATC (10bp)  OK  [substring (craftsv=11bp tldr=10bp)]
+    Poly-A    : craftsv=18bp  tldr=15bp (poly-A (sense))  OK  [within_tolerance (diff=3)]
+    TEMatch   : 100.00%  SpanReads=13  Filter=PASS
+
+  craftSV.TPRT.INS.044  pos=85686702  hap=1  orient=sense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=AAAAGACATATGGTGTT (17bp)  tldr=AAATAAAAAGACATATG (17bp)  MISMATCH  [mismatch (craftsv=AAAAGACATATGGTGTT tldr=AAATAAAAAGACATATG)]
+    Poly-A    : craftsv=40bp  tldr=34bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=40 tldr=34)]
+    TEMatch   : 99.43%  SpanReads=15  Filter=PASS
+
+  craftSV.TPRT.INS.045  pos=118160429  hap=1  orient=sense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=AAAATTTACAAAACAGCCCA (20bp)  tldr=AAAAATTTACAAAACAGCCCA (21bp)  OK  [substring (craftsv=20bp tldr=21bp)]
+    Poly-A    : craftsv=22bp  tldr=20bp (poly-A (sense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 99.38%  SpanReads=14  Filter=PASS
+
+  craftSV.TPRT.INS.046  pos=51052327  hap=1  orient=antisense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=AGCCAAAGTATTAT (14bp)  tldr=CAGCCAAAGTATTATAT (17bp)  OK  [substring (craftsv=14bp tldr=17bp)]
+    Poly-A    : craftsv=24bp  tldr=22bp (poly-T (antisense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 99.39%  SpanReads=19  Filter=PASS
+
+  craftSV.TPRT.INS.047  pos=84645890  hap=2  orient=antisense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=CACCTATAACTTTA (14bp)  tldr=CACCTATAACTTTAAT (16bp)  OK  [substring (craftsv=14bp tldr=16bp)]
+    Poly-A    : craftsv=17bp  tldr=16bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 100.00%  SpanReads=12  Filter=PASS
+
+  craftSV.TPRT.INS.048  pos=3346594  hap=1  orient=sense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=TAAATCTTCTTTT (13bp)  tldr=AAATCTTCTTTTGG (14bp)  MISMATCH  [mismatch (craftsv=TAAATCTTCTTTT tldr=AAATCTTCTTTTGG)]
+    Poly-A    : craftsv=40bp  tldr=1bp (poly-T (antisense))  MISMATCH  [mismatch (craftsv=40 tldr=1)]
+    TEMatch   : 99.45%  SpanReads=17  Filter=PASS
+
+  craftSV.TPRT.INS.049  pos=63036038  hap=1  orient=sense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=AATATAAATGAATAAATAAA (20bp)  tldr=AATATAAATGAATAAATAA (19bp)  OK  [substring (craftsv=20bp tldr=19bp)]
+    Poly-A    : craftsv=21bp  tldr=19bp (poly-A (sense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 100.00%  SpanReads=8  Filter=PASS
+
+  craftSV.TPRT.INS.050  pos=220028544  hap=1  orient=sense
+    Subfamily : craftsv=AluYa5  tldr=AluYa5  OK
+    TSD       : craftsv=AAAAGTGGTA (10bp)  tldr=[bleed-in 53bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (53bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=21bp  tldr=0bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=21 tldr=0)]
+    TEMatch   : 100.00%  SpanReads=7  Filter=PASS
+
+  craftSV.TPRT.INS.051  pos=19605868  hap=2  orient=sense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=AAAATTC (7bp)  tldr=AAAA (4bp)  OK  [substring (craftsv=7bp tldr=4bp)]
+    Poly-A    : craftsv=24bp  tldr=22bp (poly-A (sense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 99.11%  SpanReads=14  Filter=PASS
+
+  craftSV.TPRT.INS.052  pos=48066830  hap=2  orient=sense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=AAAACAGAATA (11bp)  tldr=AAAACAGAATA (11bp)  OK  [exact]
+    Poly-A    : craftsv=35bp  tldr=31bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=35 tldr=31)]
+    TEMatch   : 96.37%  SpanReads=14  Filter=PASS
+
+  craftSV.TPRT.INS.053  pos=18262707  hap=2  orient=sense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=AAAAATTAGCC (11bp)  tldr=AAAAATAAAAATTAAAAAATTAGCCG (26bp)  OK  [substring (craftsv=11bp tldr=26bp)]
+    Poly-A    : craftsv=30bp  tldr=17bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=30 tldr=17)]
+    TEMatch   : 96.43%  SpanReads=17  Filter=PASS
+
+  craftSV.TPRT.INS.054  pos=94436572  hap=2  orient=sense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=AATAGAAGAACCAAAAT (17bp)  tldr=AATAG (5bp)  OK  [substring (craftsv=17bp tldr=5bp)]
+    Poly-A    : craftsv=18bp  tldr=16bp (poly-A (sense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 99.67%  SpanReads=16  Filter=PASS
+
+  craftSV.TPRT.INS.055  pos=113776221  hap=1  orient=sense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=CAAAAGATGCAGCTAAGTT (19bp)  tldr=AAAAGATGCAGCTAAGTT (18bp)  OK  [substring (craftsv=19bp tldr=18bp)]
+    Poly-A    : craftsv=10bp  tldr=0bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=10 tldr=0)]
+    TEMatch   : 99.66%  SpanReads=15  Filter=PASS
+
+  craftSV.TPRT.INS.056  pos=95225839  hap=2  orient=antisense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=GTGATTATTTT (11bp)  tldr=GTGATTATTTTGATTATT (18bp)  OK  [substring (craftsv=11bp tldr=18bp)]
+    Poly-A    : craftsv=12bp  tldr=6bp (poly-T (antisense))  MISMATCH  [mismatch (craftsv=12 tldr=6)]
+    TEMatch   : 99.66%  SpanReads=15  Filter=PASS
+
+  craftSV.TPRT.INS.057  pos=53930472  hap=2  orient=antisense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=TCCTTATTTTA (11bp)  tldr=TCCTTATTTTA (11bp)  OK  [exact]
+    Poly-A    : craftsv=19bp  tldr=19bp (poly-T (antisense))  OK  [exact]
+    TEMatch   : 99.67%  SpanReads=21  Filter=PASS
+
+  craftSV.TPRT.INS.058  pos=232026126  hap=1  orient=sense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=AAAACCCCTTTTAAAAGTGT (20bp)  tldr=AAATAAAACCCCTTTTAAAAGTG (23bp)  MISMATCH  [mismatch (craftsv=AAAACCCCTTTTAAAAGTGT tldr=AAATAAAACCCCTTTTAAAAGTG)]
+    Poly-A    : craftsv=29bp  tldr=23bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=29 tldr=23)]
+    TEMatch   : 99.11%  SpanReads=10  Filter=PASS
+
+  craftSV.TPRT.INS.059  pos=222162673  hap=2  orient=antisense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=AAACAGAAAATTTT (14bp)  tldr=AAACAGAAAATTTT (14bp)  OK  [exact]
+    Poly-A    : craftsv=24bp  tldr=0bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=24 tldr=0)]
+    TEMatch   : 99.12%  SpanReads=15  Filter=PASS
+
+  craftSV.TPRT.INS.060  pos=36124023  hap=1  orient=antisense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=CATTTTGGCTATATTAT (17bp)  tldr=CATTTTGGCTATATTAT (17bp)  OK  [exact]
+    Poly-A    : craftsv=25bp  tldr=24bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 99.12%  SpanReads=8  Filter=PASS
+
+  craftSV.TPRT.INS.061  pos=210104771  hap=1  orient=antisense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=ATGCCTGGCCAATATTTTC (19bp)  tldr=[bleed-in 56bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (56bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=25bp  tldr=0bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=25 tldr=0)]
+    TEMatch   : 95.77%  SpanReads=13  Filter=PASS
+
+  craftSV.TPRT.INS.062  pos=102435028  hap=1  orient=antisense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=AGTATTTT (8bp)  tldr=AGTATTTTA (9bp)  OK  [substring (craftsv=8bp tldr=9bp)]
+    Poly-A    : craftsv=17bp  tldr=17bp (poly-T (antisense))  OK  [exact]
+    TEMatch   : 99.67%  SpanReads=12  Filter=PASS
+
+  craftSV.TPRT.INS.063  pos=247709841  hap=1  orient=antisense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=TATAAACTTTCTTTTT (16bp)  tldr=CTATAAACTTTCTTTTT (17bp)  OK  [substring (craftsv=16bp tldr=17bp)]
+    Poly-A    : craftsv=12bp  tldr=12bp (poly-T (antisense))  OK  [exact]
+    TEMatch   : 96.38%  SpanReads=11  Filter=PASS
+
+  craftSV.TPRT.INS.064  pos=233086604  hap=2  orient=antisense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=AACAGATCTGCTCCTTTA (18bp)  tldr=CAACAGATCTGCTCCTTTAA (20bp)  OK  [substring (craftsv=18bp tldr=20bp)]
+    Poly-A    : craftsv=15bp  tldr=14bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 96.40%  SpanReads=13  Filter=PASS
+
+  craftSV.TPRT.INS.065  pos=206022123  hap=2  orient=sense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=AAACCGCCCTGCATTCTC (18bp)  tldr=AAACCGCCCTGCATTCT (17bp)  OK  [substring (craftsv=18bp tldr=17bp)]
+    Poly-A    : craftsv=24bp  tldr=21bp (poly-A (sense))  OK  [within_tolerance (diff=3)]
+    TEMatch   : 99.11%  SpanReads=11  Filter=PASS
+
+  craftSV.TPRT.INS.066  pos=80261319  hap=2  orient=antisense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=GTTACACTAAATTTATTTT (19bp)  tldr=GTTACACTAAATTTATTTT (19bp)  OK  [exact]
+    Poly-A    : craftsv=28bp  tldr=27bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 99.13%  SpanReads=20  Filter=PASS
+
+  craftSV.TPRT.INS.067  pos=8649698  hap=1  orient=antisense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=TTCTCCTTACCTCTTTTT (18bp)  tldr=CTTCTCCTTACCTCTTTTT (19bp)  OK  [substring (craftsv=18bp tldr=19bp)]
+    Poly-A    : craftsv=21bp  tldr=22bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 96.21%  SpanReads=10  Filter=PASS
+
+  craftSV.TPRT.INS.068  pos=173378371  hap=2  orient=antisense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=AGTGCTGCTTATAATGTTTT (20bp)  tldr=CTTATAATGTTTT (13bp)  OK  [substring (craftsv=20bp tldr=13bp)]
+    Poly-A    : craftsv=30bp  tldr=29bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 99.14%  SpanReads=15  Filter=PASS
+
+  craftSV.TPRT.INS.069  pos=154883926  hap=1  orient=antisense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=TAAATATACACAAGGATGTT (20bp)  tldr=CTAAATATACACAAGGATGTT (21bp)  OK  [substring (craftsv=20bp tldr=21bp)]
+    Poly-A    : craftsv=30bp  tldr=29bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 96.33%  SpanReads=14  Filter=PASS
+
+  craftSV.TPRT.INS.070  pos=97477375  hap=1  orient=sense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=AACACATCCTCCTCCA (16bp)  tldr=AAACACATCCTCCTCCA (17bp)  OK  [substring (craftsv=16bp tldr=17bp)]
+    Poly-A    : craftsv=22bp  tldr=20bp (poly-A (sense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 99.10%  SpanReads=15  Filter=PASS
+
+  craftSV.TPRT.INS.071  pos=188216928  hap=1  orient=antisense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=AATTTTTAAGGGATTTGT (18bp)  tldr=AATTTTTAAGGGATTTGT (18bp)  OK  [exact]
+    Poly-A    : craftsv=34bp  tldr=34bp (poly-T (antisense))  OK  [exact]
+    TEMatch   : 99.17%  SpanReads=8  Filter=PASS
+
+  craftSV.TPRT.INS.072  pos=174487892  hap=2  orient=antisense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=CTGTGGTATTTT (12bp)  tldr=CTGTGGTATTTT (12bp)  OK  [exact]
+    Poly-A    : craftsv=22bp  tldr=0bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=22 tldr=0)]
+    TEMatch   : 99.11%  SpanReads=10  Filter=PASS
+
+  craftSV.TPRT.INS.073  pos=217459897  hap=2  orient=antisense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=ATAATTT (7bp)  tldr=CATAATTTA (9bp)  OK  [substring (craftsv=7bp tldr=9bp)]
+    Poly-A    : craftsv=21bp  tldr=20bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 96.16%  SpanReads=14  Filter=PASS
+
+  craftSV.TPRT.INS.074  pos=230583832  hap=2  orient=sense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=AAAACTTTAGGGGTGT (16bp)  tldr=AAAAACTTTAGGGGTGTGG (19bp)  OK  [substring (craftsv=16bp tldr=19bp)]
+    Poly-A    : craftsv=38bp  tldr=34bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=38 tldr=34)]
+    TEMatch   : 96.41%  SpanReads=15  Filter=PASS
+
+  craftSV.TPRT.INS.075  pos=89895020  hap=1  orient=sense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=ATAAGTAGCAGTT (13bp)  tldr=ATAAGTAGCAGT (12bp)  OK  [substring (craftsv=13bp tldr=12bp)]
+    Poly-A    : craftsv=35bp  tldr=34bp (poly-A (sense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 99.17%  SpanReads=15  Filter=PASS
+
+  craftSV.TPRT.INS.076  pos=89860095  hap=1  orient=antisense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=CAAGACTTTT (10bp)  tldr=CAAGACTTTTA (11bp)  OK  [substring (craftsv=10bp tldr=11bp)]
+    Poly-A    : craftsv=28bp  tldr=27bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 99.13%  SpanReads=15  Filter=PASS
+
+  craftSV.TPRT.INS.077  pos=170164963  hap=2  orient=antisense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=AGGGTTTT (8bp)  tldr=AGGGTTTT (8bp)  OK  [exact]
+    Poly-A    : craftsv=17bp  tldr=0bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=17 tldr=0)]
+    TEMatch   : 99.67%  SpanReads=19  Filter=PASS
+
+  craftSV.TPRT.INS.078  pos=237124006  hap=1  orient=antisense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=TCGCTGCATTATTTA (15bp)  tldr=TCGCTGCATTATTTAA (16bp)  OK  [substring (craftsv=15bp tldr=16bp)]
+    Poly-A    : craftsv=36bp  tldr=37bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 99.18%  SpanReads=13  Filter=PASS
+
+  craftSV.TPRT.INS.079  pos=173565641  hap=2  orient=sense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=AAAATAA (7bp)  tldr=AAA (3bp)  OK  [substring (craftsv=7bp tldr=3bp)]
+    Poly-A    : craftsv=30bp  tldr=29bp (poly-A (sense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 99.14%  SpanReads=15  Filter=PASS
+
+  craftSV.TPRT.INS.080  pos=67076638  hap=2  orient=sense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=AAAATAGTGTGA (12bp)  tldr=AAAAATAGTGTGA (13bp)  OK  [substring (craftsv=12bp tldr=13bp)]
+    Poly-A    : craftsv=17bp  tldr=15bp (poly-A (sense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 99.67%  SpanReads=15  Filter=PASS
+
+  craftSV.TPRT.INS.081  pos=57781608  hap=2  orient=antisense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=GATTCCTTCATTGT (14bp)  tldr=GATTCCTTCATTGT (14bp)  OK  [exact]
+    Poly-A    : craftsv=24bp  tldr=23bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 99.11%  SpanReads=15  Filter=PASS
+
+  craftSV.TPRT.INS.082  pos=169135711  hap=1  orient=sense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=AAAAAGAAAGCAGG (14bp)  tldr=AAAAAAGAAAGCAG (14bp)  MISMATCH  [mismatch (craftsv=AAAAAGAAAGCAGG tldr=AAAAAAGAAAGCAG)]
+    Poly-A    : craftsv=35bp  tldr=30bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=35 tldr=30)]
+    TEMatch   : 99.15%  SpanReads=15  Filter=PASS
+
+  craftSV.TPRT.INS.083  pos=12024067  hap=2  orient=sense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=AACACAGAGACAGTGT (16bp)  tldr=AAACACAGAGACAGTGTG (18bp)  OK  [substring (craftsv=16bp tldr=18bp)]
+    Poly-A    : craftsv=24bp  tldr=22bp (poly-A (sense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 96.21%  SpanReads=18  Filter=PASS
+
+  craftSV.TPRT.INS.084  pos=29479345  hap=1  orient=sense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=AAAAAATTCAGTT (13bp)  tldr=AAAAAAATTCAGT (13bp)  MISMATCH  [mismatch (craftsv=AAAAAATTCAGTT tldr=AAAAAAATTCAGT)]
+    Poly-A    : craftsv=15bp  tldr=12bp (poly-A (sense))  OK  [within_tolerance (diff=3)]
+    TEMatch   : 99.67%  SpanReads=12  Filter=PASS
+
+  craftSV.TPRT.INS.085  pos=165378865  hap=1  orient=antisense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=GGTCATTGTCTT (12bp)  tldr=GGTCATTGTCTTAT (14bp)  OK  [substring (craftsv=12bp tldr=14bp)]
+    Poly-A    : craftsv=34bp  tldr=34bp (poly-T (antisense))  OK  [exact]
+    TEMatch   : 99.17%  SpanReads=5  Filter=PASS
+
+  craftSV.TPRT.INS.086  pos=44324457  hap=2  orient=antisense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=TATATAACTTTTTG (14bp)  tldr=TATATAACTTTTTG (14bp)  OK  [exact]
+    Poly-A    : craftsv=29bp  tldr=27bp (poly-T (antisense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 99.13%  SpanReads=15  Filter=PASS
+
+  craftSV.TPRT.INS.087  pos=211023784  hap=2  orient=antisense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=GACATATTAAAATGTT (16bp)  tldr=GACATATTAAAATGTT (16bp)  OK  [exact]
+    Poly-A    : craftsv=13bp  tldr=13bp (poly-T (antisense))  OK  [exact]
+    TEMatch   : 99.67%  SpanReads=15  Filter=PASS
+
+  craftSV.TPRT.INS.088  pos=217297843  hap=2  orient=antisense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=ATTTGACTTTC (11bp)  tldr=ATTT (4bp)  OK  [substring (craftsv=11bp tldr=4bp)]
+    Poly-A    : craftsv=10bp  tldr=10bp (poly-T (antisense))  OK  [exact]
+    TEMatch   : 99.66%  SpanReads=13  Filter=PASS
+
+  craftSV.TPRT.INS.089  pos=74034935  hap=2  orient=sense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=TAAAAATTATCCTACAT (17bp)  tldr=AAAAATTATCCTACA (15bp)  OK  [substring (craftsv=17bp tldr=15bp)]
+    Poly-A    : craftsv=15bp  tldr=14bp (poly-A (sense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 99.67%  SpanReads=22  Filter=PASS
+
+  craftSV.TPRT.INS.090  pos=24531157  hap=1  orient=antisense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=CTAGGATTCCTTTTA (15bp)  tldr=CTAGGATTCCTTTTA (15bp)  OK  [exact]
+    Poly-A    : craftsv=20bp  tldr=19bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 99.67%  SpanReads=6  Filter=PASS
+
+  craftSV.TPRT.INS.091  pos=122414783  hap=1  orient=antisense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=TTCAACTCACAGAGTTT (17bp)  tldr=TTCAACTCACAGAGTTT (17bp)  OK  [exact]
+    Poly-A    : craftsv=34bp  tldr=35bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 99.17%  SpanReads=12  Filter=PASS
+
+  craftSV.TPRT.INS.092  pos=51130236  hap=2  orient=antisense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=TTTCATAGCAGTTTTC (16bp)  tldr=TTTCATAGCAGTTTTC (16bp)  OK  [exact]
+    Poly-A    : craftsv=35bp  tldr=33bp (poly-T (antisense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 99.16%  SpanReads=13  Filter=PASS
+
+  craftSV.TPRT.INS.093  pos=224215701  hap=1  orient=sense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=TAAATTTT (8bp)  tldr=AAATTT (6bp)  OK  [substring (craftsv=8bp tldr=6bp)]
+    Poly-A    : craftsv=20bp  tldr=20bp (poly-A (sense))  OK  [exact]
+    TEMatch   : 99.10%  SpanReads=12  Filter=PASS
+
+  craftSV.TPRT.INS.094  pos=145319893  hap=1  orient=sense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=AAAAACAAAACCAGGG (16bp)  tldr=AAAAACAAAACCAGG (15bp)  OK  [substring (craftsv=16bp tldr=15bp)]
+    Poly-A    : craftsv=34bp  tldr=30bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=34 tldr=30)]
+    TEMatch   : 99.15%  SpanReads=15  Filter=PASS
+
+  craftSV.TPRT.INS.095  pos=120683128  hap=1  orient=antisense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=TGTACTAACTCTTTT (15bp)  tldr=TGTACTAACTCTTTT (15bp)  OK  [exact]
+    Poly-A    : craftsv=23bp  tldr=0bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=23 tldr=0)]
+    TEMatch   : 99.11%  SpanReads=15  Filter=PASS
+
+  craftSV.TPRT.INS.096  pos=218578233  hap=1  orient=antisense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=GGTTATCTTTT (11bp)  tldr=GGTTATCTTTT (11bp)  OK  [exact]
+    Poly-A    : craftsv=26bp  tldr=25bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 99.12%  SpanReads=17  Filter=PASS
+
+  craftSV.TPRT.INS.097  pos=109366482  hap=1  orient=sense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=AAAACCACAAT (11bp)  tldr=AAATAAAAACCACAAT (16bp)  OK  [substring (craftsv=11bp tldr=16bp)]
+    Poly-A    : craftsv=27bp  tldr=20bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=27 tldr=20)]
+    TEMatch   : 96.16%  SpanReads=16  Filter=PASS
+
+  craftSV.TPRT.INS.098  pos=226771159  hap=2  orient=antisense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=TTTTATTTTCTT (12bp)  tldr=TTTTATTTTCTTAATTT (17bp)  OK  [substring (craftsv=12bp tldr=17bp)]
+    Poly-A    : craftsv=26bp  tldr=22bp (poly-T (antisense))  MISMATCH  [mismatch (craftsv=26 tldr=22)]
+    TEMatch   : 99.11%  SpanReads=14  Filter=PASS
+
+  craftSV.TPRT.INS.099  pos=75376922  hap=1  orient=sense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=AAAACTCCAAGAG (13bp)  tldr=AAAACTCCAAGA (12bp)  OK  [substring (craftsv=13bp tldr=12bp)]
+    Poly-A    : craftsv=37bp  tldr=33bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=37 tldr=33)]
+    TEMatch   : 99.16%  SpanReads=12  Filter=PASS
+
+  craftSV.TPRT.INS.100  pos=114710424  hap=2  orient=sense
+    Subfamily : craftsv=AluYb8  tldr=AluYb8  OK
+    TSD       : craftsv=AACATGAAAAACAT (14bp)  tldr=AACATGAAAAACA (13bp)  OK  [substring (craftsv=14bp tldr=13bp)]
+    Poly-A    : craftsv=19bp  tldr=16bp (poly-A (sense))  OK  [within_tolerance (diff=3)]
+    TEMatch   : 99.67%  SpanReads=10  Filter=PASS
+
+  craftSV.TPRT.INS.101  pos=73784854  hap=2  orient=sense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=AATATGT (7bp)  tldr=AAATATGT (8bp)  OK  [substring (craftsv=7bp tldr=8bp)]
+    Poly-A    : craftsv=18bp  tldr=15bp (poly-A (sense))  OK  [within_tolerance (diff=3)]
+    TEMatch   : 100.00%  SpanReads=13  Filter=PASS
+
+  craftSV.TPRT.INS.102  pos=83833939  hap=2  orient=sense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=AGAAAGCTCAGGTGCTA (17bp)  tldr=AAGAAAGCTCAGGTGCTA (18bp)  OK  [substring (craftsv=17bp tldr=18bp)]
+    Poly-A    : craftsv=10bp  tldr=8bp (poly-A (sense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 100.00%  SpanReads=11  Filter=PASS
+
+  craftSV.TPRT.INS.103  pos=42126873  hap=2  orient=antisense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=ATTTTCTACTTTTT (14bp)  tldr=ATTTTCTACTTTTT (14bp)  OK  [exact]
+    Poly-A    : craftsv=20bp  tldr=19bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 100.00%  SpanReads=12  Filter=PASS
+
+  craftSV.TPRT.INS.104  pos=199395513  hap=1  orient=antisense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=TGCTTTTCTT (10bp)  tldr=GGCCTTGCTTTTCTT (15bp)  OK  [substring (craftsv=10bp tldr=15bp)]
+    Poly-A    : craftsv=35bp  tldr=0bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=35 tldr=0)]
+    TEMatch   : 96.82%  SpanReads=7  Filter=PASS
+
+  craftSV.TPRT.INS.105  pos=232808080  hap=1  orient=antisense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=TTCAAATCCTTTTGCTTTT (19bp)  tldr=TTCAAATCCTTTTGCTTTT (19bp)  OK  [exact]
+    Poly-A    : craftsv=14bp  tldr=0bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=14 tldr=0)]
+    TEMatch   : 100.00%  SpanReads=7  Filter=PASS
+
+  craftSV.TPRT.INS.106  pos=74207356  hap=2  orient=antisense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=CAGTTTTAGCAATTGT (16bp)  tldr=TCACAATGCTTTTTTTTTTTT (21bp)  MISMATCH  [mismatch (craftsv=CAGTTTTAGCAATTGT tldr=TCACAATGCTTTTTTTTTTTT)]
+    Poly-A    : craftsv=32bp  tldr=16bp (poly-T (antisense))  MISMATCH  [mismatch (craftsv=32 tldr=16)]
+    TEMatch   : 96.69%  SpanReads=14  Filter=PASS
+
+  craftSV.TPRT.INS.107  pos=175935458  hap=2  orient=sense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=AAAATGATATCTTA (14bp)  tldr=AAAATGATATCTT (13bp)  OK  [substring (craftsv=14bp tldr=13bp)]
+    Poly-A    : craftsv=23bp  tldr=20bp (poly-A (sense))  OK  [within_tolerance (diff=3)]
+    TEMatch   : 100.00%  SpanReads=15  Filter=PASS
+
+  craftSV.TPRT.INS.108  pos=57696929  hap=1  orient=sense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=GAAAAAGCACCAT (13bp)  tldr=AAAAAGCACCAT (12bp)  OK  [substring (craftsv=13bp tldr=12bp)]
+    Poly-A    : craftsv=34bp  tldr=32bp (poly-A (sense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 100.00%  SpanReads=15  Filter=PASS
+
+  craftSV.TPRT.INS.109  pos=134398601  hap=2  orient=sense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=GAAATCATCATCGAAT (16bp)  tldr=AAATCATCATCGAATG (16bp)  MISMATCH  [mismatch (craftsv=GAAATCATCATCGAAT tldr=AAATCATCATCGAATG)]
+    Poly-A    : craftsv=28bp  tldr=0bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=28 tldr=0)]
+    TEMatch   : 96.79%  SpanReads=18  Filter=PASS
+
+  craftSV.TPRT.INS.110  pos=163150585  hap=2  orient=antisense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=AGGTATTT (8bp)  tldr=AGGTATTTA (9bp)  OK  [substring (craftsv=8bp tldr=9bp)]
+    Poly-A    : craftsv=20bp  tldr=20bp (poly-T (antisense))  OK  [exact]
+    TEMatch   : 100.00%  SpanReads=14  Filter=PASS
+
+  craftSV.TPRT.INS.111  pos=230661167  hap=1  orient=sense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=AAAAGAAAATGAAAA (15bp)  tldr=AAAAGAAAATGAAAAG (16bp)  OK  [substring (craftsv=15bp tldr=16bp)]
+    Poly-A    : craftsv=11bp  tldr=8bp (poly-A (sense))  OK  [within_tolerance (diff=3)]
+    TEMatch   : 96.61%  SpanReads=12  Filter=PASS
+
+  craftSV.TPRT.INS.112  pos=187976434  hap=2  orient=sense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=AAAATAAA (8bp)  tldr=AAAAATATAAAATAA (15bp)  MISMATCH  [mismatch (craftsv=AAAATAAA tldr=AAAAATATAAAATAA)]
+    Poly-A    : craftsv=28bp  tldr=16bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=28 tldr=16)]
+    TEMatch   : 100.00%  SpanReads=13  Filter=PASS
+
+  craftSV.TPRT.INS.113  pos=185038958  hap=1  orient=sense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=AAAAATGTTTGTTGTATGAA (20bp)  tldr=AAAAATGTTTGTTGTATGA (19bp)  OK  [substring (craftsv=20bp tldr=19bp)]
+    Poly-A    : craftsv=29bp  tldr=25bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=29 tldr=25)]
+    TEMatch   : 100.00%  SpanReads=11  Filter=PASS
+
+  craftSV.TPRT.INS.114  pos=241302418  hap=2  orient=sense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=AAAAGTATTTGTGATAT (17bp)  tldr=AAAAGTATTTGTG (13bp)  OK  [substring (craftsv=17bp tldr=13bp)]
+    Poly-A    : craftsv=38bp  tldr=37bp (poly-A (sense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 100.00%  SpanReads=8  Filter=PASS
+
+  craftSV.TPRT.INS.115  pos=191838094  hap=1  orient=antisense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=ATTTGCTTTTATTTTG (16bp)  tldr=ATTTGCTTTTATTTTG (16bp)  OK  [exact]
+    Poly-A    : craftsv=36bp  tldr=37bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 100.00%  SpanReads=11  Filter=PASS
+
+  craftSV.TPRT.INS.116  pos=193992790  hap=1  orient=antisense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=CTCTGTTACTTTTGTT (16bp)  tldr=CCTCTGTTACTTTTGTT (17bp)  OK  [substring (craftsv=16bp tldr=17bp)]
+    Poly-A    : craftsv=31bp  tldr=29bp (poly-T (antisense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 96.81%  SpanReads=12  Filter=PASS
+
+  craftSV.TPRT.INS.117  pos=96563684  hap=2  orient=sense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=GAAAGAGTTTATCTAAAG (18bp)  tldr=AAAGAGTTTATCTAAA (16bp)  OK  [substring (craftsv=18bp tldr=16bp)]
+    Poly-A    : craftsv=35bp  tldr=33bp (poly-A (sense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 100.00%  SpanReads=12  Filter=PASS
+
+  craftSV.TPRT.INS.118  pos=61953120  hap=1  orient=antisense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=ATTTTTAAATTTA (13bp)  tldr=ATTTTTAAATTTA (13bp)  OK  [exact]
+    Poly-A    : craftsv=30bp  tldr=30bp (poly-T (antisense))  OK  [exact]
+    TEMatch   : 100.00%  SpanReads=17  Filter=PASS
+
+  craftSV.TPRT.INS.119  pos=61415374  hap=1  orient=antisense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=TTAGCATAGGGCTTTC (16bp)  tldr=TTAGCATAGGGCTTTC (16bp)  OK  [exact]
+    Poly-A    : craftsv=34bp  tldr=32bp (poly-T (antisense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 100.00%  SpanReads=9  Filter=PASS
+
+  craftSV.TPRT.INS.120  pos=120049554  hap=2  orient=antisense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=ACTAACATACTTCTTTT (17bp)  tldr=ACTAACATACTTCTTTT (17bp)  OK  [exact]
+    Poly-A    : craftsv=35bp  tldr=36bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 100.00%  SpanReads=8  Filter=PASS
+
+  craftSV.TPRT.INS.121  pos=148240859  hap=1  orient=antisense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=CACATTTAT (9bp)  tldr=CACATTTAT (9bp)  OK  [exact]
+    Poly-A    : craftsv=13bp  tldr=11bp (poly-T (antisense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 100.00%  SpanReads=16  Filter=PASS
+
+  craftSV.TPRT.INS.122  pos=151366585  hap=1  orient=antisense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=TAATTATTGTT (11bp)  tldr=TAATTATTGTT (11bp)  OK  [exact]
+    Poly-A    : craftsv=26bp  tldr=26bp (poly-T (antisense))  OK  [exact]
+    TEMatch   : 100.00%  SpanReads=16  Filter=PASS
+
+  craftSV.TPRT.INS.123  pos=30150408  hap=2  orient=antisense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=CAACTGGCCTTATTTTGT (18bp)  tldr=CAACTGGCCTTATTTTGT (18bp)  OK  [exact]
+    Poly-A    : craftsv=20bp  tldr=19bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 100.00%  SpanReads=9  Filter=PASS
+
+  craftSV.TPRT.INS.124  pos=29838422  hap=2  orient=antisense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=ATGTACTCATCCTTTTTT (18bp)  tldr=CATGTACTCATCCTTTTTTA (20bp)  OK  [substring (craftsv=18bp tldr=20bp)]
+    Poly-A    : craftsv=31bp  tldr=29bp (poly-T (antisense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 96.81%  SpanReads=17  Filter=PASS
+
+  craftSV.TPRT.INS.125  pos=113463304  hap=1  orient=sense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=ATAAGGAAAT (10bp)  tldr=AATAAGGAAAT (11bp)  OK  [substring (craftsv=10bp tldr=11bp)]
+    Poly-A    : craftsv=17bp  tldr=15bp (poly-A (sense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 100.00%  SpanReads=14  Filter=PASS
+
+  craftSV.TPRT.INS.126  pos=238631191  hap=1  orient=sense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=AAAATAGGCTTACTAG (16bp)  tldr=AAAAATAGGCTTACTAG (17bp)  OK  [substring (craftsv=16bp tldr=17bp)]
+    Poly-A    : craftsv=26bp  tldr=24bp (poly-A (sense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 100.00%  SpanReads=14  Filter=PASS
+
+  craftSV.TPRT.INS.127  pos=57346254  hap=2  orient=antisense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=CAGGTCATTTGT (12bp)  tldr=CCAGGTCATTTGT (13bp)  OK  [substring (craftsv=12bp tldr=13bp)]
+    Poly-A    : craftsv=37bp  tldr=38bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 96.72%  SpanReads=16  Filter=PASS
+
+  craftSV.TPRT.INS.128  pos=215951761  hap=2  orient=antisense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=ATTTCATGGAGCACAGTTTT (20bp)  tldr=ATTTCATGGAGCACAGTTTTAT (22bp)  OK  [substring (craftsv=20bp tldr=22bp)]
+    Poly-A    : craftsv=25bp  tldr=23bp (poly-T (antisense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 100.00%  SpanReads=14  Filter=PASS
+
+  craftSV.TPRT.INS.129  pos=107204313  hap=1  orient=sense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=AAAAACG (7bp)  tldr=AAAAA (5bp)  OK  [substring (craftsv=7bp tldr=5bp)]
+    Poly-A    : craftsv=23bp  tldr=22bp (poly-A (sense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 100.00%  SpanReads=17  Filter=PASS
+
+  craftSV.TPRT.INS.130  pos=164709527  hap=1  orient=sense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=AAATGTCACTCTGTGTTT (18bp)  tldr=AAAATGTCACTCTGTGTTT (19bp)  OK  [substring (craftsv=18bp tldr=19bp)]
+    Poly-A    : craftsv=21bp  tldr=18bp (poly-A (sense))  OK  [within_tolerance (diff=3)]
+    TEMatch   : 100.00%  SpanReads=15  Filter=PASS
+
+  craftSV.TPRT.INS.131  pos=135636141  hap=1  orient=antisense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=CTCGAATGGAATCATCTTCT (20bp)  tldr=CTCGAATGGAATCATCTTCT (20bp)  OK  [exact]
+    Poly-A    : craftsv=14bp  tldr=13bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 100.00%  SpanReads=15  Filter=PASS
+
+  craftSV.TPRT.INS.132  pos=161830993  hap=1  orient=antisense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=TTTTTTTTT (9bp)  tldr=[bleed-in 44bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (44bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=14bp  tldr=14bp (poly-T (antisense))  OK  [exact]
+    TEMatch   : 100.00%  SpanReads=11  Filter=PASS
+
+  craftSV.TPRT.INS.133  pos=124413476  hap=1  orient=sense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=AAACTCTGTGAG (12bp)  tldr=AAACTCTGTGA (11bp)  OK  [substring (craftsv=12bp tldr=11bp)]
+    Poly-A    : craftsv=32bp  tldr=31bp (poly-A (sense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 100.00%  SpanReads=14  Filter=PASS
+
+  craftSV.TPRT.INS.134  pos=21810731  hap=2  orient=antisense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=CTTCCTTATTTC (12bp)  tldr=TATTTC (6bp)  OK  [substring (craftsv=12bp tldr=6bp)]
+    Poly-A    : craftsv=28bp  tldr=27bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 100.00%  SpanReads=10  Filter=PASS
+
+  craftSV.TPRT.INS.135  pos=187739103  hap=1  orient=sense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=AGAAATTA (8bp)  tldr=AGAAATT (7bp)  OK  [substring (craftsv=8bp tldr=7bp)]
+    Poly-A    : craftsv=31bp  tldr=27bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=31 tldr=27)]
+    TEMatch   : 100.00%  SpanReads=13  Filter=PASS
+
+  craftSV.TPRT.INS.136  pos=233256066  hap=1  orient=antisense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=AGCATTTTAT (10bp)  tldr=AGCATTTTAT (10bp)  OK  [exact]
+    Poly-A    : craftsv=25bp  tldr=24bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 100.00%  SpanReads=17  Filter=PASS
+
+  craftSV.TPRT.INS.137  pos=27813583  hap=1  orient=antisense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=AGCTTCT (7bp)  tldr=CAGCTTCTA (9bp)  OK  [substring (craftsv=7bp tldr=9bp)]
+    Poly-A    : craftsv=32bp  tldr=30bp (poly-T (antisense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 96.82%  SpanReads=11  Filter=PASS
+
+  craftSV.TPRT.INS.138  pos=131369393  hap=2  orient=sense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=CAAAGGAATC (10bp)  tldr=AAAGGAAT (8bp)  OK  [substring (craftsv=10bp tldr=8bp)]
+    Poly-A    : craftsv=24bp  tldr=24bp (poly-A (sense))  OK  [exact]
+    TEMatch   : 100.00%  SpanReads=9  Filter=PASS
+
+  craftSV.TPRT.INS.139  pos=118006373  hap=1  orient=antisense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=AAGGGGCTTAT (11bp)  tldr=AAGGGGCTTAT (11bp)  OK  [exact]
+    Poly-A    : craftsv=20bp  tldr=18bp (poly-T (antisense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 100.00%  SpanReads=16  Filter=PASS
+
+  craftSV.TPRT.INS.140  pos=1226180  hap=2  orient=sense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=AAAAAAAT (8bp)  tldr=AAAAAA (6bp)  OK  [substring (craftsv=8bp tldr=6bp)]
+    Poly-A    : craftsv=28bp  tldr=28bp (poly-A (sense))  OK  [exact]
+    TEMatch   : 100.00%  SpanReads=10  Filter=PASS
+
+  craftSV.TPRT.INS.141  pos=245931355  hap=2  orient=sense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=AAAACATGAAGGT (13bp)  tldr=AAAACATGAAGG (12bp)  OK  [substring (craftsv=13bp tldr=12bp)]
+    Poly-A    : craftsv=23bp  tldr=20bp (poly-A (sense))  OK  [within_tolerance (diff=3)]
+    TEMatch   : 96.72%  SpanReads=11  Filter=PASS
+
+  craftSV.TPRT.INS.142  pos=48014221  hap=1  orient=sense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=AAAATGAG (8bp)  tldr=AAAATGA (7bp)  OK  [substring (craftsv=8bp tldr=7bp)]
+    Poly-A    : craftsv=30bp  tldr=26bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=30 tldr=26)]
+    TEMatch   : 100.00%  SpanReads=8  Filter=PASS
+
+  craftSV.TPRT.INS.143  pos=220199652  hap=1  orient=sense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=GAAAGTCCAGTC (12bp)  tldr=AAAGTCCAGTC (11bp)  OK  [substring (craftsv=12bp tldr=11bp)]
+    Poly-A    : craftsv=28bp  tldr=28bp (poly-A (sense))  OK  [exact]
+    TEMatch   : 100.00%  SpanReads=14  Filter=PASS
+
+  craftSV.TPRT.INS.144  pos=185941047  hap=2  orient=antisense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=CCTAAATAGCATTTTA (16bp)  tldr=[bleed-in 37bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (37bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=32bp  tldr=30bp (poly-T (antisense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 96.16%  SpanReads=15  Filter=PASS
+
+  craftSV.TPRT.INS.145  pos=114183599  hap=2  orient=antisense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=CTGATTTACATTTT (14bp)  tldr=CTGATTTACATTTT (14bp)  OK  [exact]
+    Poly-A    : craftsv=28bp  tldr=28bp (poly-T (antisense))  OK  [exact]
+    TEMatch   : 100.00%  SpanReads=15  Filter=PASS
+
+  craftSV.TPRT.INS.146  pos=207957174  hap=2  orient=sense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=ACAAGTTTTTCCT (13bp)  tldr=ACAAGTTTTTCC (12bp)  OK  [substring (craftsv=13bp tldr=12bp)]
+    Poly-A    : craftsv=28bp  tldr=25bp (poly-A (sense))  OK  [within_tolerance (diff=3)]
+    TEMatch   : 100.00%  SpanReads=19  Filter=PASS
+
+  craftSV.TPRT.INS.147  pos=186529992  hap=2  orient=antisense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=ATGCATTTT (9bp)  tldr=ATGCATTTTATT (12bp)  OK  [substring (craftsv=9bp tldr=12bp)]
+    Poly-A    : craftsv=25bp  tldr=23bp (poly-T (antisense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 100.00%  SpanReads=12  Filter=PASS
+
+  craftSV.TPRT.INS.148  pos=91050265  hap=2  orient=antisense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=ACTTAGAAGCTTCT (14bp)  tldr=ACTTAGAAGCTTCT (14bp)  OK  [exact]
+    Poly-A    : craftsv=32bp  tldr=32bp (poly-T (antisense))  OK  [exact]
+    TEMatch   : 100.00%  SpanReads=18  Filter=PASS
+
+  craftSV.TPRT.INS.149  pos=52585636  hap=1  orient=sense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=AAAAAGGCCGGGCATA (16bp)  tldr=[bleed-in 105bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (105bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=18bp  tldr=0bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=18 tldr=0)]
+    TEMatch   : 95.76%  SpanReads=16  Filter=TSDOver100bp
+
+  craftSV.TPRT.INS.150  pos=142584430  hap=1  orient=sense
+    Subfamily : craftsv=AluYb9  tldr=AluYb9  OK
+    TSD       : craftsv=AAAATCTAGAT (11bp)  tldr=AAAATCTAGA (10bp)  OK  [substring (craftsv=11bp tldr=10bp)]
+    Poly-A    : craftsv=17bp  tldr=14bp (poly-A (sense))  OK  [within_tolerance (diff=3)]
+    TEMatch   : 100.00%  SpanReads=17  Filter=PASS
+
+  craftSV.TPRT.INS.151  pos=194486555  hap=1  orient=sense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=AAAATCTATA (10bp)  tldr=AAAATCTAT (9bp)  OK  [substring (craftsv=10bp tldr=9bp)]
+    Poly-A    : craftsv=25bp  tldr=22bp (poly-A (sense))  OK  [within_tolerance (diff=3)]
+    TEMatch   : 99.39%  SpanReads=11  Filter=PASS
+
+  craftSV.TPRT.INS.152  pos=216293619  hap=1  orient=antisense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=TCTCACTCCCCATCTTTCT (19bp)  tldr=TCTCACTCCCCATCTTTCTA (20bp)  OK  [substring (craftsv=19bp tldr=20bp)]
+    Poly-A    : craftsv=22bp  tldr=22bp (poly-T (antisense))  OK  [exact]
+    TEMatch   : 99.39%  SpanReads=13  Filter=PASS
+
+  craftSV.TPRT.INS.153  pos=50573364  hap=2  orient=antisense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=ATGCTGGTTCCACAGTCTT (19bp)  tldr=ATGCTGGTTCCACAGTCTT (19bp)  OK  [exact]
+    Poly-A    : craftsv=11bp  tldr=10bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 100.00%  SpanReads=13  Filter=PASS
+
+  craftSV.TPRT.INS.154  pos=97586558  hap=1  orient=antisense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=TTTTTTTTT (9bp)  tldr=TTTTTTTT (8bp)  OK  [substring (craftsv=9bp tldr=8bp)]
+    Poly-A    : craftsv=26bp  tldr=0bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=26 tldr=0)]
+    TEMatch   : 99.40%  SpanReads=8  Filter=PASS
+
+  craftSV.TPRT.INS.155  pos=170008344  hap=1  orient=sense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=GAAAGAGACAAACATTCAAA (20bp)  tldr=AAAGAGACAAACATTCAA (18bp)  OK  [substring (craftsv=20bp tldr=18bp)]
+    Poly-A    : craftsv=29bp  tldr=29bp (poly-A (sense))  OK  [exact]
+    TEMatch   : 99.42%  SpanReads=14  Filter=PASS
+
+  craftSV.TPRT.INS.156  pos=89501643  hap=1  orient=sense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=AAAAAAGGCTTTA (13bp)  tldr=AAAAAAGGCTTT (12bp)  OK  [substring (craftsv=13bp tldr=12bp)]
+    Poly-A    : craftsv=29bp  tldr=28bp (poly-A (sense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 99.41%  SpanReads=16  Filter=PASS
+
+  craftSV.TPRT.INS.157  pos=81052016  hap=1  orient=antisense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=GTTAATACATATTTT (15bp)  tldr=GTTAATACATATTTT (15bp)  OK  [exact]
+    Poly-A    : craftsv=36bp  tldr=34bp (poly-T (antisense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 99.43%  SpanReads=15  Filter=PASS
+
+  craftSV.TPRT.INS.158  pos=206454206  hap=1  orient=sense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=AAAACAAT (8bp)  tldr=AAAAACAA (8bp)  MISMATCH  [mismatch (craftsv=AAAACAAT tldr=AAAAACAA)]
+    Poly-A    : craftsv=39bp  tldr=34bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=39 tldr=34)]
+    TEMatch   : 99.43%  SpanReads=15  Filter=PASS
+
+  craftSV.TPRT.INS.159  pos=153171327  hap=1  orient=sense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=AAATTCAG (8bp)  tldr=AAATTCA (7bp)  OK  [substring (craftsv=8bp tldr=7bp)]
+    Poly-A    : craftsv=22bp  tldr=19bp (poly-A (sense))  OK  [within_tolerance (diff=3)]
+    TEMatch   : 100.00%  SpanReads=17  Filter=PASS
+
+  craftSV.TPRT.INS.160  pos=130943557  hap=1  orient=sense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=AAATGGA (7bp)  tldr=AAATGG (6bp)  OK  [substring (craftsv=7bp tldr=6bp)]
+    Poly-A    : craftsv=24bp  tldr=22bp (poly-A (sense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 99.39%  SpanReads=11  Filter=PASS
+
+  craftSV.TPRT.INS.161  pos=95659257  hap=1  orient=sense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=TAAATGACAAATTGTGTC (18bp)  tldr=AAATGACAAATT (12bp)  OK  [substring (craftsv=18bp tldr=12bp)]
+    Poly-A    : craftsv=18bp  tldr=1bp (poly-T (antisense))  MISMATCH  [mismatch (craftsv=18 tldr=1)]
+    TEMatch   : 100.00%  SpanReads=12  Filter=PASS
+
+  craftSV.TPRT.INS.162  pos=239885889  hap=1  orient=antisense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=AGTATAAATTTTCTATTTT (19bp)  tldr=GTATAAATTTTCTATTTT (18bp)  OK  [substring (craftsv=19bp tldr=18bp)]
+    Poly-A    : craftsv=27bp  tldr=26bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 99.40%  SpanReads=12  Filter=PASS
+
+  craftSV.TPRT.INS.163  pos=34259943  hap=2  orient=antisense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=AAGAATATTTT (11bp)  tldr=AAGAATATTTT (11bp)  OK  [exact]
+    Poly-A    : craftsv=25bp  tldr=24bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 99.40%  SpanReads=17  Filter=PASS
+
+  craftSV.TPRT.INS.164  pos=216007633  hap=1  orient=sense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=AAAAAAAGAAAAGAAAG (17bp)  tldr=AAAAAAAGAAAAGAAAG (17bp)  OK  [exact]
+    Poly-A    : craftsv=35bp  tldr=34bp (poly-A (sense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 99.43%  SpanReads=13  Filter=PASS
+
+  craftSV.TPRT.INS.165  pos=67937303  hap=1  orient=sense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=CAAATTCAGAGA (12bp)  tldr=AAATTCAGAG (10bp)  OK  [substring (craftsv=12bp tldr=10bp)]
+    Poly-A    : craftsv=20bp  tldr=19bp (poly-A (sense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 100.00%  SpanReads=19  Filter=PASS
+
+  craftSV.TPRT.INS.166  pos=108417773  hap=2  orient=sense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=CAAATGTCAGTT (12bp)  tldr=GTCAGT (6bp)  OK  [substring (craftsv=12bp tldr=6bp)]
+    Poly-A    : craftsv=20bp  tldr=19bp (poly-A (sense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 100.00%  SpanReads=13  Filter=PASS
+
+  craftSV.TPRT.INS.167  pos=210207824  hap=2  orient=sense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=GAAAAACATT (10bp)  tldr=AAAAACAT (8bp)  OK  [substring (craftsv=10bp tldr=8bp)]
+    Poly-A    : craftsv=22bp  tldr=21bp (poly-A (sense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 99.39%  SpanReads=14  Filter=PASS
+
+  craftSV.TPRT.INS.168  pos=168579958  hap=1  orient=sense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=AATAGATTTT (10bp)  tldr=G (1bp)  OK  [substring (craftsv=10bp tldr=1bp)]
+    Poly-A    : craftsv=10bp  tldr=8bp (poly-A (sense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 100.00%  SpanReads=9  Filter=PASS
+
+  craftSV.TPRT.INS.169  pos=19036311  hap=1  orient=sense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=GAAACTCCT (9bp)  tldr=AAACTCCT (8bp)  OK  [substring (craftsv=9bp tldr=8bp)]
+    Poly-A    : craftsv=25bp  tldr=24bp (poly-A (sense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 99.40%  SpanReads=11  Filter=PASS
+
+  craftSV.TPRT.INS.170  pos=228802623  hap=2  orient=sense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=TAAAACTCAATGATATTG (18bp)  tldr=AAAACTCAATGATATTG (17bp)  OK  [substring (craftsv=18bp tldr=17bp)]
+    Poly-A    : craftsv=21bp  tldr=1bp (poly-T (antisense))  MISMATCH  [mismatch (craftsv=21 tldr=1)]
+    TEMatch   : 99.38%  SpanReads=10  Filter=PASS
+
+  craftSV.TPRT.INS.171  pos=105986339  hap=1  orient=sense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=AAATGTGCTA (10bp)  tldr=AAATGTGCT (9bp)  OK  [substring (craftsv=10bp tldr=9bp)]
+    Poly-A    : craftsv=32bp  tldr=28bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=32 tldr=28)]
+    TEMatch   : 99.41%  SpanReads=20  Filter=PASS
+
+  craftSV.TPRT.INS.172  pos=98372300  hap=2  orient=sense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=AAAGTATGCTGTAAATAT (18bp)  tldr=AAAG (4bp)  OK  [substring (craftsv=18bp tldr=4bp)]
+    Poly-A    : craftsv=18bp  tldr=15bp (poly-A (sense))  OK  [within_tolerance (diff=3)]
+    TEMatch   : 100.00%  SpanReads=14  Filter=PASS
+
+  craftSV.TPRT.INS.173  pos=57034618  hap=2  orient=antisense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=GAATATTTTTCCATTTTT (18bp)  tldr=GAATATTTTTCCATTTTT (18bp)  OK  [exact]
+    Poly-A    : craftsv=21bp  tldr=0bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=21 tldr=0)]
+    TEMatch   : 99.38%  SpanReads=15  Filter=PASS
+
+  craftSV.TPRT.INS.174  pos=160562741  hap=1  orient=antisense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=TGCTTAT (7bp)  tldr=TGCTTAT (7bp)  OK  [exact]
+    Poly-A    : craftsv=27bp  tldr=26bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 99.40%  SpanReads=17  Filter=PASS
+
+  craftSV.TPRT.INS.175  pos=103154222  hap=1  orient=sense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=AAAAATAAA (9bp)  tldr=AAAAAATAAAG (11bp)  OK  [substring (craftsv=9bp tldr=11bp)]
+    Poly-A    : craftsv=26bp  tldr=21bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=26 tldr=21)]
+    TEMatch   : 99.38%  SpanReads=18  Filter=PASS
+
+  craftSV.TPRT.INS.176  pos=65735639  hap=1  orient=antisense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=AACATTAATTT (11bp)  tldr=CAACATTAATTTA (13bp)  OK  [substring (craftsv=11bp tldr=13bp)]
+    Poly-A    : craftsv=22bp  tldr=22bp (poly-T (antisense))  OK  [exact]
+    TEMatch   : 99.39%  SpanReads=10  Filter=PASS
+
+  craftSV.TPRT.INS.177  pos=246088538  hap=2  orient=antisense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=GGTATTT (7bp)  tldr=GGTATTTAT (9bp)  OK  [substring (craftsv=7bp tldr=9bp)]
+    Poly-A    : craftsv=30bp  tldr=27bp (poly-T (antisense))  OK  [within_tolerance (diff=3)]
+    TEMatch   : 99.41%  SpanReads=13  Filter=PASS
+
+  craftSV.TPRT.INS.178  pos=204353260  hap=2  orient=antisense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=CAGTTACTTGT (11bp)  tldr=CCAGTTACTTGTA (13bp)  OK  [substring (craftsv=11bp tldr=13bp)]
+    Poly-A    : craftsv=35bp  tldr=33bp (poly-T (antisense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 99.43%  SpanReads=9  Filter=PASS
+
+  craftSV.TPRT.INS.179  pos=233159033  hap=2  orient=antisense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=TAAAAAAGCATTTT (14bp)  tldr=TAAAAAAGCATTTT (14bp)  OK  [exact]
+    Poly-A    : craftsv=32bp  tldr=0bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=32 tldr=0)]
+    TEMatch   : 99.42%  SpanReads=15  Filter=PASS
+
+  craftSV.TPRT.INS.180  pos=174209762  hap=2  orient=sense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=AAATCAAGTGGTATA (15bp)  tldr=AAAATCAAGTGGTATA (16bp)  OK  [substring (craftsv=15bp tldr=16bp)]
+    Poly-A    : craftsv=24bp  tldr=21bp (poly-A (sense))  OK  [within_tolerance (diff=3)]
+    TEMatch   : 99.39%  SpanReads=13  Filter=PASS
+
+  craftSV.TPRT.INS.181  pos=76534381  hap=2  orient=sense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=AAAATAGAGAAAAAAGAGTA (20bp)  tldr=AAAATAGAGAAAAAAGAGTA (20bp)  OK  [exact]
+    Poly-A    : craftsv=34bp  tldr=33bp (poly-A (sense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 99.43%  SpanReads=13  Filter=PASS
+
+  craftSV.TPRT.INS.182  pos=70162855  hap=1  orient=antisense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=TTTTAATGTATTTTG (15bp)  tldr=TTTTAATGTATTTTG (15bp)  OK  [exact]
+    Poly-A    : craftsv=24bp  tldr=23bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 99.39%  SpanReads=13  Filter=PASS
+
+  craftSV.TPRT.INS.183  pos=52752665  hap=1  orient=sense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=AAAAATTCTTTGTTT (15bp)  tldr=AAAAAATTCTTTGTT (15bp)  MISMATCH  [mismatch (craftsv=AAAAATTCTTTGTTT tldr=AAAAAATTCTTTGTT)]
+    Poly-A    : craftsv=36bp  tldr=31bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=36 tldr=31)]
+    TEMatch   : 99.42%  SpanReads=25  Filter=PASS
+
+  craftSV.TPRT.INS.184  pos=203662303  hap=1  orient=sense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=AAAAAACAAT (10bp)  tldr=AAAAAACAGAAAAGTTTAAAAAACAAT (27bp)  OK  [substring (craftsv=10bp tldr=27bp)]
+    Poly-A    : craftsv=36bp  tldr=19bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=36 tldr=19)]
+    TEMatch   : 100.00%  SpanReads=12  Filter=PASS
+
+  craftSV.TPRT.INS.185  pos=200377146  hap=2  orient=antisense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=TGTGCAAAGAACTTTCT (17bp)  tldr=TGTGCAAAGAACTTTCTAT (19bp)  OK  [substring (craftsv=17bp tldr=19bp)]
+    Poly-A    : craftsv=20bp  tldr=19bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 100.00%  SpanReads=12  Filter=PASS
+
+  craftSV.TPRT.INS.186  pos=109530059  hap=2  orient=antisense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=GCTTTTTT (8bp)  tldr=GCTTTTTT (8bp)  OK  [exact]
+    Poly-A    : craftsv=19bp  tldr=0bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=19 tldr=0)]
+    TEMatch   : 100.00%  SpanReads=15  Filter=PASS
+
+  craftSV.TPRT.INS.187  pos=70745037  hap=1  orient=antisense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=CAAGGTTTTT (10bp)  tldr=TT (2bp)  OK  [substring (craftsv=10bp tldr=2bp)]
+    Poly-A    : craftsv=14bp  tldr=0bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=14 tldr=0)]
+    TEMatch   : 100.00%  SpanReads=6  Filter=PASS
+
+  craftSV.TPRT.INS.188  pos=21453038  hap=1  orient=sense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=AAAGTACATGCCCTAGAG (18bp)  tldr=AAA (3bp)  OK  [substring (craftsv=18bp tldr=3bp)]
+    Poly-A    : craftsv=21bp  tldr=18bp (poly-A (sense))  OK  [within_tolerance (diff=3)]
+    TEMatch   : 100.00%  SpanReads=13  Filter=PASS
+
+  craftSV.TPRT.INS.189  pos=73167311  hap=1  orient=antisense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=AATGTTTTT (9bp)  tldr=AATGTTTTT (9bp)  OK  [exact]
+    Poly-A    : craftsv=24bp  tldr=24bp (poly-T (antisense))  OK  [exact]
+    TEMatch   : 99.40%  SpanReads=11  Filter=PASS
+
+  craftSV.TPRT.INS.190  pos=162314030  hap=1  orient=antisense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=CTGAAGGTTTTAT (13bp)  tldr=CTGAAGGTTTTAT (13bp)  OK  [exact]
+    Poly-A    : craftsv=33bp  tldr=33bp (poly-T (antisense))  OK  [exact]
+    TEMatch   : 99.43%  SpanReads=14  Filter=PASS
+
+  craftSV.TPRT.INS.191  pos=45571452  hap=2  orient=antisense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=CACTAAGAACCTCCTATT (18bp)  tldr=CACTAAGAACCTCCTATTATT (21bp)  OK  [substring (craftsv=18bp tldr=21bp)]
+    Poly-A    : craftsv=32bp  tldr=30bp (poly-T (antisense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 99.42%  SpanReads=12  Filter=PASS
+
+  craftSV.TPRT.INS.192  pos=217023907  hap=1  orient=sense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=ATAATCATTTATTGCA (16bp)  tldr=AAAATATAAAATTATAATCATT (22bp)  MISMATCH  [mismatch (craftsv=ATAATCATTTATTGCA tldr=AAAATATAAAATTATAATCATT)]
+    Poly-A    : craftsv=28bp  tldr=15bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=28 tldr=15)]
+    TEMatch   : 100.00%  SpanReads=12  Filter=PASS
+
+  craftSV.TPRT.INS.193  pos=101540643  hap=2  orient=antisense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=TATTTGGAATTTTT (14bp)  tldr=TATTTGGAATTTTT (14bp)  OK  [exact]
+    Poly-A    : craftsv=19bp  tldr=18bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 100.00%  SpanReads=12  Filter=PASS
+
+  craftSV.TPRT.INS.194  pos=31901038  hap=1  orient=antisense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=AGGGCTGTTTAAGATTTA (18bp)  tldr=CAGGGCTGTTTAAGATTTAA (20bp)  OK  [substring (craftsv=18bp tldr=20bp)]
+    Poly-A    : craftsv=20bp  tldr=20bp (poly-T (antisense))  OK  [exact]
+    TEMatch   : 99.38%  SpanReads=8  Filter=PASS
+
+  craftSV.TPRT.INS.195  pos=67157804  hap=2  orient=antisense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=GCTGTGGATATTTTA (15bp)  tldr=GCTGTGGATATTTTA (15bp)  OK  [exact]
+    Poly-A    : craftsv=28bp  tldr=28bp (poly-T (antisense))  OK  [exact]
+    TEMatch   : 99.41%  SpanReads=10  Filter=PASS
+
+  craftSV.TPRT.INS.196  pos=189306248  hap=2  orient=antisense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=TCTTGGAACATATTTC (16bp)  tldr=TCTTGGAACATATTTCA (17bp)  OK  [substring (craftsv=16bp tldr=17bp)]
+    Poly-A    : craftsv=17bp  tldr=17bp (poly-T (antisense))  OK  [exact]
+    TEMatch   : 100.00%  SpanReads=12  Filter=PASS
+
+  craftSV.TPRT.INS.197  pos=106359226  hap=1  orient=antisense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=TAATTTG (7bp)  tldr=TAATTTGA (8bp)  OK  [substring (craftsv=7bp tldr=8bp)]
+    Poly-A    : craftsv=28bp  tldr=27bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 99.41%  SpanReads=12  Filter=PASS
+
+  craftSV.TPRT.INS.198  pos=66805501  hap=1  orient=sense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=AAAATTTTAC (10bp)  tldr=AAAAATTTTAC (11bp)  OK  [substring (craftsv=10bp tldr=11bp)]
+    Poly-A    : craftsv=31bp  tldr=30bp (poly-A (sense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 99.42%  SpanReads=14  Filter=PASS
+
+  craftSV.TPRT.INS.199  pos=11285598  hap=2  orient=sense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=AACACCG (7bp)  tldr=AAACACCG (8bp)  OK  [substring (craftsv=7bp tldr=8bp)]
+    Poly-A    : craftsv=22bp  tldr=20bp (poly-A (sense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 99.38%  SpanReads=10  Filter=PASS
+
+  craftSV.TPRT.INS.200  pos=90721946  hap=1  orient=antisense
+    Subfamily : craftsv=AluYa8  tldr=AluYa8  OK
+    TSD       : craftsv=TTTGTTGAATGTTTT (15bp)  tldr=TTTGTTGAATGTTTTA (16bp)  OK  [substring (craftsv=15bp tldr=16bp)]
+    Poly-A    : craftsv=29bp  tldr=29bp (poly-T (antisense))  OK  [exact]
+    TEMatch   : 99.42%  SpanReads=12  Filter=PASS
+
+UNMATCHED TLDR CALLS (not in craftSV truth)
+-----------------------------------------------------------------
+  chr1:146134525-146134540  ALU:AluYb8  Filter=ZeroMapQ
+
+Full results written to: validation_output/tldr_comp_report.tsv

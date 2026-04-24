@@ -1,0 +1,201 @@
+craftsv_id	haplotype	orientation	chrom	craftsv_pos	xtea_pos	pos_offset	matched	craftsv_subfamily	xtea_te_type	type_match	craftsv_truncated	craftsv_ret_frac	xtea_cns_start	xtea_cns_end	xtea_cns_strand	xtea_cns_len	xtea_cov_frac	craftsv_poly_a	xtea_tsd	xtea_tsd_detected	xtea_structure_type	xtea_polya_flag	xtea_polya_len	polya_detected	xtea_transduction
+craftSV.TPRT.INS.001	1	sense	chr1	70664676	70664676	0	True	AluYa5	Alu	True	False	1.0	0	311	+	311	1.0	32		False	None	with_polyA	30	True	not_transduction
+craftSV.TPRT.INS.002	1	antisense	chr1	90990310	90990311	1	True	AluYa5	Alu	True	False	1.0	0	309	-	309	1.0	28		False	None	with_polyA	28	True	not_transduction
+craftSV.TPRT.INS.003	2	sense	chr1	209477664	209477663	1	True	AluYa5	Alu	True	False	1.0	0	300	+	300	1.0	20		False	None	with_polyA	19	True	not_transduction
+craftSV.TPRT.INS.004	1	antisense	chr1	162455503	162455504	1	True	AluYa5	Alu	True	False	1.0	0	293	-	293	1.0	12		False	None	with_polyA	12	True	not_transduction
+craftSV.TPRT.INS.005	1	antisense	chr1	78633786	78633787	1	True	AluYa5	Alu	True	False	1.0	0	298	-	298	1.0	17		False	None	with_polyA	18	True	not_transduction
+craftSV.TPRT.INS.006	1	sense	chr1	175494533	175494533	0	True	AluYa5	Alu	True	False	1.0	0	297	+	297	1.0	16		False	None	with_polyA	16	True	not_transduction
+craftSV.TPRT.INS.007	1	sense	chr1	13705515	13705515	0	True	AluYa5	Alu	True	False	1.0	0	297	+	297	1.0	16		False	None	with_polyA	16	True	not_transduction
+craftSV.TPRT.INS.008	1	antisense	chr1	194250439	194250436	3	True	AluYa5	Alu	True	False	1.0	0	315	-	315	1.0	32		False	None	with_polyA	34	True	not_transduction
+craftSV.TPRT.INS.009	2	antisense	chr1	32626637			False	AluYa5			False	1.0						25							
+craftSV.TPRT.INS.010	1	antisense	chr1	75209100	75209101	1	True	AluYa5	Alu	True	False	1.0	0	307	-	307	1.0	26		False	None	with_polyA	27	True	not_transduction
+craftSV.TPRT.INS.011	1	antisense	chr1	142353793	142353794	1	True	AluYa5	Alu	True	False	1.0	0	291	-	291	1.0	10	TAAGAAGACAGTGGGTCCTCA	True	None	with_polyA	10	True	not_transduction
+craftSV.TPRT.INS.012	1	antisense	chr1	21903076	21903077	1	True	AluYa5	Alu	True	False	1.0	0	319	-	319	1.0	40		False	None	with_polyA	38	True	not_transduction
+craftSV.TPRT.INS.013	1	sense	chr1	78543746	78543746	0	True	AluYa5	Alu	True	False	1.0	0	292	+	292	1.0	11		False	None	with_polyA	11	True	not_transduction
+craftSV.TPRT.INS.014	1	sense	chr1	50762692	50762691	1	True	AluYa5	Alu	True	False	1.0	0	298	+	298	1.0	19		False	None	with_polyA	17	True	not_transduction
+craftSV.TPRT.INS.015	1	antisense	chr1	201603875	201603876	1	True	AluYa5	Alu	True	False	1.0	0	301	-	301	1.0	20	TAGAAAAGC	True	None	with_polyA	21	True	not_transduction
+craftSV.TPRT.INS.016	1	antisense	chr1	105643565	105643562	3	True	AluYa5	Alu	True	False	1.0	0	304	-	304	1.0	20		False	None	with_polyA	23	True	not_transduction
+craftSV.TPRT.INS.017	2	antisense	chr1	33141458	33141459	1	True	AluYa5	Alu	True	False	1.0	0	300	-	300	1.0	20		False	None	with_polyA	19	True	not_transduction
+craftSV.TPRT.INS.018	1	antisense	chr1	229708093	229708094	1	True	AluYa5	Alu	True	False	1.0	0	295	-	295	1.0	14	TAGAATGGGAAGACAGGGCC	True	None	with_polyA	14	True	not_transduction
+craftSV.TPRT.INS.019	2	sense	chr1	114861067	114861068	1	True	AluYa5	Alu	True	False	1.0	0	304	+	304	1.0	22		False	None	with_polyA	23	True	not_transduction
+craftSV.TPRT.INS.020	2	antisense	chr1	86345527	86345528	1	True	AluYa5	Alu	True	False	1.0	0	321	-	321	1.0	42	TAAAAACAGC	True	None	with_polyA	40	True	not_transduction
+craftSV.TPRT.INS.021	1	sense	chr1	176340936	176340936	0	True	AluYa5	Alu	True	False	1.0	0	304	+	304	1.0	24		False	None	with_polyA	23	True	not_transduction
+craftSV.TPRT.INS.022	1	sense	chr1	105264253	105264254	1	True	AluYa5	Alu	True	False	1.0	0	302	+	302	1.0	21		False	None	with_polyA	21	True	not_transduction
+craftSV.TPRT.INS.023	2	antisense	chr1	9027746	9027747	1	True	AluYa5	Alu	True	False	1.0	0	305	-	305	1.0	25	TAGAAAAGAGA	True	None	with_polyA	24	True	not_transduction
+craftSV.TPRT.INS.024	2	sense	chr1	117453193	117453193	0	True	AluYa5	Alu	True	False	1.0	0	315	+	315	1.0	36		False	None	with_polyA	34	True	not_transduction
+craftSV.TPRT.INS.025	2	sense	chr1	92027586	92027586	0	True	AluYa5	Alu	True	False	1.0	0	303	+	303	1.0	23		False	None	with_polyA	22	True	not_transduction
+craftSV.TPRT.INS.026	1	sense	chr1	226423731	226423731	0	True	AluYa5	Alu	True	False	1.0	0	292	+	292	1.0	11		False	None	with_polyA	11	True	not_transduction
+craftSV.TPRT.INS.027	1	antisense	chr1	18871361	18871362	1	True	AluYa5	Alu	True	False	1.0	0	291	-	291	1.0	10		False	None	with_polyA	10	True	not_transduction
+craftSV.TPRT.INS.028	2	antisense	chr1	151802209	151802206	3	True	AluYa5	Alu	True	False	1.0	0	304	-	304	1.0	20		False	None	with_polyA	23	True	not_transduction
+craftSV.TPRT.INS.029	1	antisense	chr1	96670078	96670079	1	True	AluYa5	Alu	True	False	1.0	0	313	-	313	1.0	34		False	None	with_polyA	32	True	not_transduction
+craftSV.TPRT.INS.030	1	sense	chr1	219236813	219236813	0	True	AluYa5	Alu	True	False	1.0	0	307	+	307	1.0	26		False	None	with_polyA	26	True	not_transduction
+craftSV.TPRT.INS.031	2	antisense	chr1	144243421	144243421	0	True	AluYa5	Alu	True	False	1.0	0	302	-	302	1.0	22		False	None	with_polyA	21	True	not_transduction
+craftSV.TPRT.INS.032	1	sense	chr1	152145364	152145364	0	True	AluYa5	Alu	True	False	1.0	0	298	+	298	1.0	18		False	None	with_polyA	17	True	not_transduction
+craftSV.TPRT.INS.033	2	antisense	chr1	237763862	237763863	1	True	AluYa5	Alu	True	False	1.0	0	306	-	306	1.0	26		False	None	with_polyA	25	True	not_transduction
+craftSV.TPRT.INS.034	2	antisense	chr1	11151986	11151979	7	True	AluYa5	Alu	True	False	1.0	0	300	-	300	1.0	12		False	None	with_polyA	19	True	not_transduction
+craftSV.TPRT.INS.035	2	antisense	chr1	74678497	74678498	1	True	AluYa5	Alu	True	False	1.0	0	296	-	296	1.0	15		False	None	with_polyA	16	True	not_transduction
+craftSV.TPRT.INS.036	1	sense	chr1	68305687	68305687	0	True	AluYa5	Alu	True	False	1.0	0	305	+	305	1.0	24		False	None	with_polyA	24	True	not_transduction
+craftSV.TPRT.INS.037	2	antisense	chr1	193193215	193193211	4	True	AluYa5	Alu	True	False	1.0	0	301	-	301	1.0	15		False	None	with_polyA	20	True	not_transduction
+craftSV.TPRT.INS.038	1	sense	chr1	102273673	102273673	0	True	AluYa5	Alu	True	False	1.0	0	307	+	307	1.0	26		False	None	with_polyA	26	True	not_transduction
+craftSV.TPRT.INS.039	2	antisense	chr1	101408204	101408205	1	True	AluYa5	Alu	True	False	1.0	0	301	-	301	1.0	20	TGAAATGCCATTCAGTTGGAG	True	None	with_polyA	20	True	not_transduction
+craftSV.TPRT.INS.040	1	antisense	chr1	60748607	60748608	1	True	AluYa5	Alu	True	False	1.0	0	312	-	312	1.0	31		False	None	with_polyA	31	True	not_transduction
+craftSV.TPRT.INS.041	2	antisense	chr1	121192885	121192886	1	True	AluYa5	Alu	True	False	1.0	0	304	-	304	1.0	23		False	None	with_polyA	23	True	not_transduction
+craftSV.TPRT.INS.042	2	antisense	chr1	211324242	211324243	1	True	AluYa5	Alu	True	False	1.0	0	304	-	304	1.0	23		False	None	with_polyA	24	True	not_transduction
+craftSV.TPRT.INS.043	1	sense	chr1	85648206	85648206	0	True	AluYa5	Alu	True	False	1.0	0	298	+	298	1.0	18		False	None	with_polyA	17	True	not_transduction
+craftSV.TPRT.INS.044	1	sense	chr1	85686702	85686701	1	True	AluYa5	Alu	True	False	1.0	0	321	+	321	1.0	40		False	None	with_polyA	40	True	not_transduction
+craftSV.TPRT.INS.045	1	sense	chr1	118160429	118160429	0	True	AluYa5	Alu	True	False	1.0	0	303	+	303	1.0	22	AAAAATTTACAAAACAGCCCA	True	None	with_polyA	22	True	not_transduction
+craftSV.TPRT.INS.046	1	antisense	chr1	51052327	51052328	1	True	AluYa5	Alu	True	False	1.0	0	304	-	304	1.0	24	TATAATACTTTGGCT	True	None	with_polyA	23	True	not_transduction
+craftSV.TPRT.INS.047	2	antisense	chr1	84645890	84645890	0	True	AluYa5	Alu	True	False	1.0	0	298	-	298	1.0	17	TAAAGTTATAGGTG	True	None	with_polyA	18	True	not_transduction
+craftSV.TPRT.INS.048	1	sense	chr1	3346594	3346595	1	True	AluYa5	Alu	True	False	1.0	0	323	+	323	1.0	40	TAAATCTTCTTTT	True	None	with_polyA	42	True	not_transduction
+craftSV.TPRT.INS.049	1	sense	chr1	63036038	63036038	0	True	AluYa5	Alu	True	False	1.0	0	302	+	302	1.0	21		False	None	with_polyA	21	True	not_transduction
+craftSV.TPRT.INS.050	1	sense	chr1	220028544	220028544	0	True	AluYa5	Alu	True	False	1.0	0	302	+	302	1.0	21	AAAAAGTGGTA	True	None	with_polyA	21	True	not_transduction
+craftSV.TPRT.INS.051	2	sense	chr1	19605868	19605867	1	True	AluYb8	Alu	True	False	1.0	0	311	+	311	1.0	24		False	None	with_polyA	23	True	not_transduction
+craftSV.TPRT.INS.052	2	sense	chr1	48066830	48066830	0	True	AluYb8	Alu	True	False	1.0	0	321	+	321	1.0	35		False	None	with_polyA	33	True	not_transduction
+craftSV.TPRT.INS.053	2	sense	chr1	18262707	18262706	1	True	AluYb8	Alu	True	False	1.0	0	318	+	318	1.0	30		False	None	with_polyA	30	True	not_transduction
+craftSV.TPRT.INS.054	2	sense	chr1	94436572	94436572	0	True	AluYb8	Alu	True	False	1.0	0	306	+	306	1.0	18		False	None	with_polyA	18	True	not_transduction
+craftSV.TPRT.INS.055	1	sense	chr1	113776221	113776222	1	True	AluYb8	Alu	True	False	1.0	0	298	+	298	1.0	10	CAAAAGATGCAGCTAAGTT	True	None	with_polyA	10	True	not_transduction
+craftSV.TPRT.INS.056	2	antisense	chr1	95225839	95225840	1	True	AluYb8	Alu	True	False	1.0	0	300	-	300	1.0	12		False	None	with_polyA	12	True	not_transduction
+craftSV.TPRT.INS.057	2	antisense	chr1	53930472	53930472	0	True	AluYb8	Alu	True	False	1.0	0	307	-	307	1.0	19		False	None	with_polyA	19	True	not_transduction
+craftSV.TPRT.INS.058	1	sense	chr1	232026126	232026126	0	True	AluYb8	Alu	True	False	1.0	0	317	+	317	1.0	29		False	None	with_polyA	29	True	not_transduction
+craftSV.TPRT.INS.059	2	antisense	chr1	222162673	222162674	1	True	AluYb8	Alu	True	False	1.0	0	312	-	312	1.0	24		False	None	with_polyA	24	True	not_transduction
+craftSV.TPRT.INS.060	1	antisense	chr1	36124023	36124024	1	True	AluYb8	Alu	True	False	1.0	0	312	-	312	1.0	25		False	None	with_polyA	24	True	not_transduction
+craftSV.TPRT.INS.061	1	antisense	chr1	210104771	210104772	1	True	AluYb8	Alu	True	False	1.0	0	313	-	313	1.0	25		False	None	with_polyA	25	True	not_transduction
+craftSV.TPRT.INS.062	1	antisense	chr1	102435028	102435029	1	True	AluYb8	Alu	True	False	1.0	0	305	-	305	1.0	17		False	None	with_polyA	17	True	not_transduction
+craftSV.TPRT.INS.063	1	antisense	chr1	247709841	247709842	1	True	AluYb8	Alu	True	False	1.0	0	300	-	300	1.0	12		False	None	with_polyA	12	True	not_transduction
+craftSV.TPRT.INS.064	2	antisense	chr1	233086604	233086604	0	True	AluYb8	Alu	True	False	1.0	0	302	-	302	1.0	15	TAAAGGAGCAGATCTGTT	True	None	with_polyA	14	True	not_transduction
+craftSV.TPRT.INS.065	2	sense	chr1	206022123	206022123	0	True	AluYb8	Alu	True	False	1.0	0	311	+	311	1.0	24		False	None	with_polyA	23	True	not_transduction
+craftSV.TPRT.INS.066	2	antisense	chr1	80261319	80261320	1	True	AluYb8	Alu	True	False	1.0	0	316	-	316	1.0	28		False	None	with_polyA	29	True	not_transduction
+craftSV.TPRT.INS.067	1	antisense	chr1	8649698	8649694	4	True	AluYb8	Alu	True	False	1.0	0	314	-	314	1.0	21	AGAGGTAAGGAGAA	True	None	with_polyA	27	True	not_transduction
+craftSV.TPRT.INS.068	2	antisense	chr1	173378371	173378368	3	True	AluYb8	Alu	True	False	1.0	0	322	-	322	1.0	30		False	None	with_polyA	35	True	not_transduction
+craftSV.TPRT.INS.069	1	antisense	chr1	154883926	154883927	1	True	AluYb8	Alu	True	False	1.0	0	316	-	316	1.0	30		False	None	with_polyA	28	True	not_transduction
+craftSV.TPRT.INS.070	1	sense	chr1	97477375	97477375	0	True	AluYb8	Alu	True	False	1.0	0	310	+	310	1.0	22	AAACACATCCTCCTCCA	True	None	with_polyA	22	True	not_transduction
+craftSV.TPRT.INS.071	1	antisense	chr1	188216928	188216929	1	True	AluYb8	Alu	True	False	1.0	0	322	-	322	1.0	34		False	None	with_polyA	35	True	not_transduction
+craftSV.TPRT.INS.072	2	antisense	chr1	174487892	174487893	1	True	AluYb8	Alu	True	False	1.0	0	310	-	310	1.0	22		False	None	with_polyA	22	True	not_transduction
+craftSV.TPRT.INS.073	2	antisense	chr1	217459897	217459898	1	True	AluYb8	Alu	True	False	1.0	0	308	-	308	1.0	21	TAAATTAT	True	None	with_polyA	20	True	not_transduction
+craftSV.TPRT.INS.074	2	sense	chr1	230583832	230583832	0	True	AluYb8	Alu	True	False	1.0	0	324	+	324	1.0	38	AAAAACTTTAGGGGTGT	True	None	with_polyA	36	True	not_transduction
+craftSV.TPRT.INS.075	1	sense	chr1	89895020	89895020	0	True	AluYb8	Alu	True	False	1.0	0	324	+	324	1.0	35		False	None	with_polyA	36	True	not_transduction
+craftSV.TPRT.INS.076	1	antisense	chr1	89860095	89860096	1	True	AluYb8	Alu	True	False	1.0	0	315	-	315	1.0	28	AAAAAGTCTTG	True	None	with_polyA	27	True	not_transduction
+craftSV.TPRT.INS.077	2	antisense	chr1	170164963	170164964	1	True	AluYb8	Alu	True	False	1.0	0	305	-	305	1.0	17	CAAAACCCT	True	None	with_polyA	17	True	not_transduction
+craftSV.TPRT.INS.078	1	antisense	chr1	237124006	237124006	0	True	AluYb8	Alu	True	False	1.0	0	325	-	325	1.0	36	TAAATAATGCAGCGA	True	None	with_polyA	37	True	not_transduction
+craftSV.TPRT.INS.079	2	sense	chr1	173565641	173565641	0	True	AluYb8	Alu	True	False	1.0	0	318	+	318	1.0	30		False	None	with_polyA	30	True	not_transduction
+craftSV.TPRT.INS.080	2	sense	chr1	67076638	67076638	0	True	AluYb8	Alu	True	False	1.0	0	305	+	305	1.0	17	AAAAATAGTGTGA	True	None	with_polyA	17	True	not_transduction
+craftSV.TPRT.INS.081	2	antisense	chr1	57781608	57781609	1	True	AluYb8	Alu	True	False	1.0	0	311	-	311	1.0	24		False	None	with_polyA	23	True	not_transduction
+craftSV.TPRT.INS.082	1	sense	chr1	169135711	169135710	1	True	AluYb8	Alu	True	False	1.0	0	320	+	320	1.0	35		False	None	with_polyA	32	True	not_transduction
+craftSV.TPRT.INS.083	2	sense	chr1	12024067	12024067	0	True	AluYb8	Alu	True	False	1.0	0	312	+	312	1.0	24	AAACACAGAGACAGTGT	True	None	with_polyA	24	True	not_transduction
+craftSV.TPRT.INS.084	1	sense	chr1	29479345	29479344	1	True	AluYb8	Alu	True	False	1.0	0	302	+	302	1.0	15		False	None	with_polyA	14	True	not_transduction
+craftSV.TPRT.INS.085	1	antisense	chr1	165378865			False	AluYb8			False	1.0						34							
+craftSV.TPRT.INS.086	2	antisense	chr1	44324457	44324458	1	True	AluYb8	Alu	True	False	1.0	0	315	-	315	1.0	29		False	None	with_polyA	27	True	not_transduction
+craftSV.TPRT.INS.087	2	antisense	chr1	211023784	211023785	1	True	AluYb8	Alu	True	False	1.0	0	301	-	301	1.0	13		False	None	with_polyA	13	True	not_transduction
+craftSV.TPRT.INS.088	2	antisense	chr1	217297843	217297844	1	True	AluYb8	Alu	True	False	1.0	0	298	-	298	1.0	10		False	None	with_polyA	10	True	not_transduction
+craftSV.TPRT.INS.089	2	sense	chr1	74034935	74034936	1	True	AluYb8	Alu	True	False	1.0	0	303	+	303	1.0	15		False	None	with_polyA	15	True	not_transduction
+craftSV.TPRT.INS.090	1	antisense	chr1	24531157	24531157	0	True	AluYb8	Alu	True	False	1.0	0	307	-	307	1.0	20		False	None	with_polyA	19	True	not_transduction
+craftSV.TPRT.INS.091	1	antisense	chr1	122414783			False	AluYb8			False	1.0						34							
+craftSV.TPRT.INS.092	2	antisense	chr1	51130236	51130237	1	True	AluYb8	Alu	True	False	1.0	0	321	-	321	1.0	35		False	None	with_polyA	33	True	not_transduction
+craftSV.TPRT.INS.093	1	sense	chr1	224215701	224215702	1	True	AluYb8	Alu	True	False	1.0	0	309	+	309	1.0	20		False	None	with_polyA	21	True	not_transduction
+craftSV.TPRT.INS.094	1	sense	chr1	145319893	145319893	0	True	AluYb8	Alu	True	False	1.0	0	327	+	327	1.0	34		False	None	with_polyA	39	True	not_transduction
+craftSV.TPRT.INS.095	1	antisense	chr1	120683128	120683129	1	True	AluYb8	Alu	True	False	1.0	0	311	-	311	1.0	23		False	None	with_polyA	24	True	not_transduction
+craftSV.TPRT.INS.096	1	antisense	chr1	218578233	218578230	3	True	AluYb8	Alu	True	False	1.0	0	316	-	316	1.0	26		False	None	with_polyA	28	True	not_transduction
+craftSV.TPRT.INS.097	1	sense	chr1	109366482	109366481	1	True	AluYb8	Alu	True	False	1.0	0	314	+	314	1.0	27		False	None	with_polyA	26	True	not_transduction
+craftSV.TPRT.INS.098	2	antisense	chr1	226771159	226771160	1	True	AluYb8	Alu	True	False	1.0	0	313	-	313	1.0	26		False	None	with_polyA	25	True	not_transduction
+craftSV.TPRT.INS.099	1	sense	chr1	75376922	75376922	0	True	AluYb8	Alu	True	False	1.0	0	323	+	323	1.0	37		False	None	with_polyA	35	True	not_transduction
+craftSV.TPRT.INS.100	2	sense	chr1	114710424	114710424	0	True	AluYb8	Alu	True	False	1.0	0	306	+	306	1.0	19		False	None	with_polyA	18	True	not_transduction
+craftSV.TPRT.INS.101	2	sense	chr1	73784854	73784854	0	True	AluYb9	Alu	True	False	1.0	0	306	+	306	1.0	18	AAATATGT	True	None	with_polyA	18	True	not_transduction
+craftSV.TPRT.INS.102	2	sense	chr1	83833939	83833939	0	True	AluYb9	Alu	True	False	1.0	0	298	+	298	1.0	10	AAGAAAGCTCAGGTGCTA	True	None	with_polyA	10	True	not_transduction
+craftSV.TPRT.INS.103	2	antisense	chr1	42126873	42126874	1	True	AluYb9	Alu	True	False	1.0	0	307	-	307	1.0	20		False	None	with_polyA	19	True	not_transduction
+craftSV.TPRT.INS.104	1	antisense	chr1	199395513	199395514	1	True	AluYb9	Alu	True	False	1.0	0	321	-	321	1.0	35		False	None	with_polyA	33	True	not_transduction
+craftSV.TPRT.INS.105	1	antisense	chr1	232808080	232808081	1	True	AluYb9	Alu	True	False	1.0	0	301	-	301	1.0	14		False	None	with_polyA	13	True	not_transduction
+craftSV.TPRT.INS.106	2	antisense	chr1	74207356	74207357	1	True	AluYb9	Alu	True	False	1.0	0	318	-	318	1.0	32	TACAATTGCTAAAACTG	True	None	with_polyA	30	True	not_transduction
+craftSV.TPRT.INS.107	2	sense	chr1	175935458	175935458	0	True	AluYb9	Alu	True	False	1.0	0	315	+	315	1.0	23		False	None	with_polyA	27	True	not_transduction
+craftSV.TPRT.INS.108	1	sense	chr1	57696929	57696930	1	True	AluYb9	Alu	True	False	1.0	0	321	+	321	1.0	34	GAAAAAGCACCAT	True	None	with_polyA	33	True	not_transduction
+craftSV.TPRT.INS.109	2	sense	chr1	134398601			False	AluYb9			False	1.0						28							
+craftSV.TPRT.INS.110	2	antisense	chr1	163150585	163150586	1	True	AluYb9	Alu	True	False	1.0	0	308	-	308	1.0	20	TAAATACCT	True	None	with_polyA	20	True	not_transduction
+craftSV.TPRT.INS.111	1	sense	chr1	230661167	230661167	0	True	AluYb9	Alu	True	False	1.0	0	298	+	298	1.0	11		False	None	with_polyA	10	True	not_transduction
+craftSV.TPRT.INS.112	2	sense	chr1	187976434	187976434	0	True	AluYb9	Alu	True	False	1.0	0	314	+	314	1.0	28		False	None	with_polyA	26	True	not_transduction
+craftSV.TPRT.INS.113	1	sense	chr1	185038958	185038958	0	True	AluYb9	Alu	True	False	1.0	0	315	+	315	1.0	29		False	None	with_polyA	27	True	not_transduction
+craftSV.TPRT.INS.114	2	sense	chr1	241302418	241302418	0	True	AluYb9	Alu	True	False	1.0	0	324	+	324	1.0	38		False	None	with_polyA	36	True	not_transduction
+craftSV.TPRT.INS.115	1	antisense	chr1	191838094	191838095	1	True	AluYb9	Alu	True	False	1.0	0	325	-	325	1.0	36		False	None	with_polyA	37	True	not_transduction
+craftSV.TPRT.INS.116	1	antisense	chr1	193992790	193992791	1	True	AluYb9	Alu	True	False	1.0	0	317	-	317	1.0	31		False	None	with_polyA	29	True	not_transduction
+craftSV.TPRT.INS.117	2	sense	chr1	96563684	96563685	1	True	AluYb9	Alu	True	False	1.0	0	322	+	322	1.0	35		False	None	with_polyA	34	True	not_transduction
+craftSV.TPRT.INS.118	1	antisense	chr1	61953120	61953120	0	True	AluYb9	Alu	True	False	1.0	0	318	-	318	1.0	30		False	None	with_polyA	30	True	not_transduction
+craftSV.TPRT.INS.119	1	antisense	chr1	61415374	61415375	1	True	AluYb9	Alu	True	False	1.0	0	320	-	320	1.0	34		False	None	with_polyA	32	True	not_transduction
+craftSV.TPRT.INS.120	2	antisense	chr1	120049554	120049555	1	True	AluYb9	Alu	True	False	1.0	0	321	-	321	1.0	35		False	None	with_polyA	33	True	not_transduction
+craftSV.TPRT.INS.121	1	antisense	chr1	148240859	148240860	1	True	AluYb9	Alu	True	False	1.0	0	301	-	301	1.0	13		False	None	with_polyA	13	True	not_transduction
+craftSV.TPRT.INS.122	1	antisense	chr1	151366585	151366586	1	True	AluYb9	Alu	True	False	1.0	0	314	-	314	1.0	26		False	None	with_polyA	26	True	not_transduction
+craftSV.TPRT.INS.123	2	antisense	chr1	30150408	30150409	1	True	AluYb9	Alu	True	False	1.0	0	307	-	307	1.0	20		False	None	with_polyA	19	True	not_transduction
+craftSV.TPRT.INS.124	2	antisense	chr1	29838422	29838423	1	True	AluYb9	Alu	True	False	1.0	0	317	-	317	1.0	31		False	None	with_polyA	29	True	not_transduction
+craftSV.TPRT.INS.125	1	sense	chr1	113463304	113463304	0	True	AluYb9	Alu	True	False	1.0	0	305	+	305	1.0	17	AATAAGGAAAT	True	None	with_polyA	17	True	not_transduction
+craftSV.TPRT.INS.126	1	sense	chr1	238631191	238631191	0	True	AluYb9	Alu	True	False	1.0	0	318	+	318	1.0	26	AAAAATAGGCTTACTAG	True	None	with_polyA	30	True	not_transduction
+craftSV.TPRT.INS.127	2	antisense	chr1	57346254	57346255	1	True	AluYb9	Alu	True	False	1.0	0	325	-	325	1.0	37		False	None	with_polyA	38	True	not_transduction
+craftSV.TPRT.INS.128	2	antisense	chr1	215951761	215951762	1	True	AluYb9	Alu	True	False	1.0	0	312	-	312	1.0	25	TAAAACTGTGCTCCATGAAAT	True	None	with_polyA	24	True	not_transduction
+craftSV.TPRT.INS.129	1	sense	chr1	107204313	107204313	0	True	AluYb9	Alu	True	False	1.0	0	310	+	310	1.0	23	AAAAAACG	True	None	with_polyA	22	True	not_transduction
+craftSV.TPRT.INS.130	1	sense	chr1	164709527	164709527	0	True	AluYb9	Alu	True	False	1.0	0	308	+	308	1.0	21	AAAATGTCACTCTGTGTTT	True	None	with_polyA	20	True	not_transduction
+craftSV.TPRT.INS.131	1	antisense	chr1	135636141			False	AluYb9			False	1.0						14							
+craftSV.TPRT.INS.132	1	antisense	chr1	161830993	161830985	8	True	AluYb9	Alu	True	False	1.0	0	311	-	311	1.0	14		False	None	with_polyA	8	True	not_transduction
+craftSV.TPRT.INS.133	1	sense	chr1	124413476			False	AluYb9			False	1.0						32							
+craftSV.TPRT.INS.134	2	antisense	chr1	21810731	21810732	1	True	AluYb9	Alu	True	False	1.0	0	315	-	315	1.0	28		False	None	with_polyA	27	True	not_transduction
+craftSV.TPRT.INS.135	1	sense	chr1	187739103	187739103	0	True	AluYb9	Alu	True	False	1.0	0	317	+	317	1.0	31		False	None	with_polyA	29	True	not_transduction
+craftSV.TPRT.INS.136	1	antisense	chr1	233256066	233256067	1	True	AluYb9	Alu	True	False	1.0	0	313	-	313	1.0	25		False	None	with_polyA	25	True	not_transduction
+craftSV.TPRT.INS.137	1	antisense	chr1	27813583	27813584	1	True	AluYb9	Alu	True	False	1.0	0	318	-	318	1.0	32	TAGAAGCT	True	None	with_polyA	30	True	not_transduction
+craftSV.TPRT.INS.138	2	sense	chr1	131369393			False	AluYb9			False	1.0						24							
+craftSV.TPRT.INS.139	1	antisense	chr1	118006373	118006374	1	True	AluYb9	Alu	True	False	1.0	0	307	-	307	1.0	20		False	None	with_polyA	19	True	not_transduction
+craftSV.TPRT.INS.140	2	sense	chr1	1226180	1226180	0	True	AluYb9	Alu	True	False	1.0	0	317	+	317	1.0	28		False	None	with_polyA	29	True	not_transduction
+craftSV.TPRT.INS.141	2	sense	chr1	245931355	245931355	0	True	AluYb9	Alu	True	False	1.0	0	310	+	310	1.0	23		False	None	with_polyA	22	True	not_transduction
+craftSV.TPRT.INS.142	1	sense	chr1	48014221	48014221	0	True	AluYb9	Alu	True	False	1.0	0	318	+	318	1.0	30		False	None	with_polyA	30	True	not_transduction
+craftSV.TPRT.INS.143	1	sense	chr1	220199652	220199653	1	True	AluYb9	Alu	True	False	1.0	0	317	+	317	1.0	28	GAAAGTCCAGTC	True	None	with_polyA	29	True	not_transduction
+craftSV.TPRT.INS.144	2	antisense	chr1	185941047	185941047	0	True	AluYb9	Alu	True	False	1.0	0	318	-	318	1.0	32		False	None	with_polyA	30	True	not_transduction
+craftSV.TPRT.INS.145	2	antisense	chr1	114183599	114183600	1	True	AluYb9	Alu	True	False	1.0	0	316	-	316	1.0	28		False	None	with_polyA	28	True	not_transduction
+craftSV.TPRT.INS.146	2	sense	chr1	207957174	207957174	0	True	AluYb9	Alu	True	False	1.0	0	315	+	315	1.0	28		False	None	with_polyA	27	True	not_transduction
+craftSV.TPRT.INS.147	2	antisense	chr1	186529992	186529993	1	True	AluYb9	Alu	True	False	1.0	0	313	-	313	1.0	25		False	None	with_polyA	25	True	not_transduction
+craftSV.TPRT.INS.148	2	antisense	chr1	91050265	91050266	1	True	AluYb9	Alu	True	False	1.0	0	320	-	320	1.0	32		False	None	with_polyA	32	True	not_transduction
+craftSV.TPRT.INS.149	1	sense	chr1	52585636	52585636	0	True	AluYb9	Alu	True	False	1.0	0	306	+	306	1.0	18		False	None	with_polyA	18	True	not_transduction
+craftSV.TPRT.INS.150	1	sense	chr1	142584430	142584430	0	True	AluYb9	Alu	True	False	1.0	0	304	+	304	1.0	17		False	None	with_polyA	16	True	not_transduction
+craftSV.TPRT.INS.151	1	sense	chr1	194486555	194486555	0	True	AluYa8	Alu	True	False	1.0	0	304	+	304	1.0	25		False	None	with_polyA	24	True	not_transduction
+craftSV.TPRT.INS.152	1	antisense	chr1	216293619	216293620	1	True	AluYa8	Alu	True	False	1.0	0	302	-	302	1.0	22	TAGAAAGATGGGGAGTGAGA	True	None	with_polyA	22	True	not_transduction
+craftSV.TPRT.INS.153	2	antisense	chr1	50573364	50573365	1	True	AluYa8	Alu	True	False	1.0	0	291	-	291	1.0	11		False	None	with_polyA	11	True	not_transduction
+craftSV.TPRT.INS.154	1	antisense	chr1	97586558	97586559	1	True	AluYa8	Alu	True	False	1.0	0	306	-	306	1.0	26		False	None	with_polyA	26	True	not_transduction
+craftSV.TPRT.INS.155	1	sense	chr1	170008344	170008345	1	True	AluYa8	Alu	True	False	1.0	0	310	+	310	1.0	29		False	None	with_polyA	30	True	not_transduction
+craftSV.TPRT.INS.156	1	sense	chr1	89501643	89501643	0	True	AluYa8	Alu	True	False	1.0	0	308	+	308	1.0	29		False	None	with_polyA	28	True	not_transduction
+craftSV.TPRT.INS.157	1	antisense	chr1	81052016	81052017	1	True	AluYa8	Alu	True	False	1.0	0	316	-	316	1.0	36		False	None	with_polyA	37	True	not_transduction
+craftSV.TPRT.INS.158	1	sense	chr1	206454206	206454205	1	True	AluYa8	Alu	True	False	1.0	0	316	+	316	1.0	39		False	None	with_polyA	36	True	not_transduction
+craftSV.TPRT.INS.159	1	sense	chr1	153171327	153171327	0	True	AluYa8	Alu	True	False	1.0	0	301	+	301	1.0	22		False	None	with_polyA	21	True	not_transduction
+craftSV.TPRT.INS.160	1	sense	chr1	130943557	130943557	0	True	AluYa8	Alu	True	False	1.0	0	304	+	304	1.0	24		False	None	with_polyA	24	True	not_transduction
+craftSV.TPRT.INS.161	1	sense	chr1	95659257	95659258	1	True	AluYa8	Alu	True	False	1.0	0	298	+	298	1.0	18		False	None	with_polyA	18	True	not_transduction
+craftSV.TPRT.INS.162	1	antisense	chr1	239885889	239885890	1	True	AluYa8	Alu	True	False	1.0	0	306	-	306	1.0	27		False	None	with_polyA	26	True	not_transduction
+craftSV.TPRT.INS.163	2	antisense	chr1	34259943	34259940	3	True	AluYa8	Alu	True	False	1.0	0	307	-	307	1.0	25		False	None	with_polyA	27	True	not_transduction
+craftSV.TPRT.INS.164	1	sense	chr1	216007633	216007633	0	True	AluYa8	Alu	True	False	1.0	0	316	+	316	1.0	35		False	None	with_polyA	36	True	not_transduction
+craftSV.TPRT.INS.165	1	sense	chr1	67937303	67937304	1	True	AluYa8	Alu	True	False	1.0	0	300	+	300	1.0	20		False	None	with_polyA	20	True	not_transduction
+craftSV.TPRT.INS.166	2	sense	chr1	108417773	108417774	1	True	AluYa8	Alu	True	False	1.0	0	300	+	300	1.0	20		False	None	with_polyA	20	True	not_transduction
+craftSV.TPRT.INS.167	2	sense	chr1	210207824	210207825	1	True	AluYa8	Alu	True	False	1.0	0	302	+	302	1.0	22		False	None	with_polyA	22	True	not_transduction
+craftSV.TPRT.INS.168	1	sense	chr1	168579958	168579958	0	True	AluYa8	Alu	True	False	1.0	0	290	+	290	1.0	10	AAATAGATTTT	True	None	with_polyA	10	True	not_transduction
+craftSV.TPRT.INS.169	1	sense	chr1	19036311	19036312	1	True	AluYa8	Alu	True	False	1.0	0	305	+	305	1.0	25	GAAACTCCT	True	None	with_polyA	25	True	not_transduction
+craftSV.TPRT.INS.170	2	sense	chr1	228802623	228802624	1	True	AluYa8	Alu	True	False	1.0	0	302	+	302	1.0	21		False	None	with_polyA	22	True	not_transduction
+craftSV.TPRT.INS.171	1	sense	chr1	105986339	105986339	0	True	AluYa8	Alu	True	False	1.0	0	310	+	310	1.0	32		False	None	with_polyA	30	True	not_transduction
+craftSV.TPRT.INS.172	2	sense	chr1	98372300	98372300	0	True	AluYa8	Alu	True	False	1.0	0	297	+	297	1.0	18		False	None	with_polyA	17	True	not_transduction
+craftSV.TPRT.INS.173	2	antisense	chr1	57034618	57034619	1	True	AluYa8	Alu	True	False	1.0	0	300	-	300	1.0	21		False	None	with_polyA	20	True	not_transduction
+craftSV.TPRT.INS.174	1	antisense	chr1	160562741	160562742	1	True	AluYa8	Alu	True	False	1.0	0	306	-	306	1.0	27		False	None	with_polyA	26	True	not_transduction
+craftSV.TPRT.INS.175	1	sense	chr1	103154222	103154221	1	True	AluYa8	Alu	True	False	1.0	0	303	+	303	1.0	26		False	None	with_polyA	23	True	not_transduction
+craftSV.TPRT.INS.176	1	antisense	chr1	65735639	65735640	1	True	AluYa8	Alu	True	False	1.0	0	302	-	302	1.0	22	TAAATTAATGTT	True	None	with_polyA	22	True	not_transduction
+craftSV.TPRT.INS.177	2	antisense	chr1	246088538	246088539	1	True	AluYa8	Alu	True	False	1.0	0	308	-	308	1.0	30	TAAATACC	True	None	with_polyA	28	True	not_transduction
+craftSV.TPRT.INS.178	2	antisense	chr1	204353260	204353261	1	True	AluYa8	Alu	True	False	1.0	0	313	-	313	1.0	35	TACAAGTAACTG	True	None	with_polyA	33	True	not_transduction
+craftSV.TPRT.INS.179	2	antisense	chr1	233159033	233159034	1	True	AluYa8	Alu	True	False	1.0	0	310	-	310	1.0	32	TAAAATGCTTTTTTA	True	None	with_polyA	30	True	not_transduction
+craftSV.TPRT.INS.180	2	sense	chr1	174209762	174209762	0	True	AluYa8	Alu	True	False	1.0	0	303	+	303	1.0	24	AAAATCAAGTGGTATA	True	None	with_polyA	23	True	not_transduction
+craftSV.TPRT.INS.181	2	sense	chr1	76534381	76534381	0	True	AluYa8	Alu	True	False	1.0	0	312	+	312	1.0	34		False	None	with_polyA	32	True	not_transduction
+craftSV.TPRT.INS.182	1	antisense	chr1	70162855	70162856	1	True	AluYa8	Alu	True	False	1.0	0	303	-	303	1.0	24		False	None	with_polyA	23	True	not_transduction
+craftSV.TPRT.INS.183	1	sense	chr1	52752665	52752664	1	True	AluYa8	Alu	True	False	1.0	0	316	+	316	1.0	36		False	None	with_polyA	36	True	not_transduction
+craftSV.TPRT.INS.184	1	sense	chr1	203662303	203662303	0	True	AluYa8	Alu	True	False	1.0	0	314	+	314	1.0	36		False	None	with_polyA	34	True	not_transduction
+craftSV.TPRT.INS.185	2	antisense	chr1	200377146	200377147	1	True	AluYa8	Alu	True	False	1.0	0	300	-	300	1.0	20	TAGAAAGTTCTTTGCACA	True	None	with_polyA	20	True	not_transduction
+craftSV.TPRT.INS.186	2	antisense	chr1	109530059	109530060	1	True	AluYa8	Alu	True	False	1.0	0	299	-	299	1.0	19	TAAAAAAGC	True	None	with_polyA	19	True	not_transduction
+craftSV.TPRT.INS.187	1	antisense	chr1	70745037	70745038	1	True	AluYa8	Alu	True	False	1.0	0	294	-	294	1.0	14		False	None	with_polyA	14	True	not_transduction
+craftSV.TPRT.INS.188	1	sense	chr1	21453038	21453038	0	True	AluYa8	Alu	True	False	1.0	0	300	+	300	1.0	21		False	None	with_polyA	20	True	not_transduction
+craftSV.TPRT.INS.189	1	antisense	chr1	73167311	73167312	1	True	AluYa8	Alu	True	False	1.0	0	304	-	304	1.0	24		False	None	with_polyA	24	True	not_transduction
+craftSV.TPRT.INS.190	1	antisense	chr1	162314030	162314031	1	True	AluYa8	Alu	True	False	1.0	0	313	-	313	1.0	33		False	None	with_polyA	33	True	not_transduction
+craftSV.TPRT.INS.191	2	antisense	chr1	45571452	45571453	1	True	AluYa8	Alu	True	False	1.0	0	312	-	312	1.0	32	TAATAGGAGGTTCTTAGTG	True	None	with_polyA	33	True	not_transduction
+craftSV.TPRT.INS.192	1	sense	chr1	217023907	217023907	0	True	AluYa8	Alu	True	False	1.0	0	308	+	308	1.0	28	AATAATCATTTATTGCA	True	None	with_polyA	28	True	not_transduction
+craftSV.TPRT.INS.193	2	antisense	chr1	101540643	101540644	1	True	AluYa8	Alu	True	False	1.0	0	298	-	298	1.0	19		False	None	with_polyA	18	True	not_transduction
+craftSV.TPRT.INS.194	1	antisense	chr1	31901038	31901038	0	True	AluYa8	Alu	True	False	1.0	0	300	-	300	1.0	20	TAAATCTTAAACAGCCCT	True	None	with_polyA	20	True	not_transduction
+craftSV.TPRT.INS.195	2	antisense	chr1	67157804	67157804	0	True	AluYa8	Alu	True	False	1.0	0	308	-	308	1.0	28		False	None	with_polyA	28	True	not_transduction
+craftSV.TPRT.INS.196	2	antisense	chr1	189306248	189306249	1	True	AluYa8	Alu	True	False	1.0	0	297	-	297	1.0	17	TGAAATATGTTCCAAGA	True	None	with_polyA	18	True	not_transduction
+craftSV.TPRT.INS.197	1	antisense	chr1	106359226	106359227	1	True	AluYa8	Alu	True	False	1.0	0	308	-	308	1.0	28	TCAAATTA	True	None	with_polyA	28	True	not_transduction
+craftSV.TPRT.INS.198	1	sense	chr1	66805501	66805501	0	True	AluYa8	Alu	True	False	1.0	0	312	+	312	1.0	31	AAAAATTTTAC	True	None	with_polyA	32	True	not_transduction
+craftSV.TPRT.INS.199	2	sense	chr1	11285598	11285598	0	True	AluYa8	Alu	True	False	1.0	0	302	+	302	1.0	22	AAACACCG	True	None	with_polyA	22	True	not_transduction
+craftSV.TPRT.INS.200	1	antisense	chr1	90721946	90721947	1	True	AluYa8	Alu	True	False	1.0	0	309	-	309	1.0	29		False	None	with_polyA	29	True	not_transduction

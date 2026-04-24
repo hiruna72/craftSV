@@ -1,0 +1,49 @@
+craftSV: 195 placed, 0 failed
+xTEA:    181 calls
+
+=================================================================
+SUMMARY
+=================================================================
+  craftSV placed SVs:       195
+  Detected by xTEA:         181  (93%)
+  Missed by xTEA:           14
+  Unmatched xTEA calls:     0
+
+HALLMARK SUMMARY (matched SVs)
+-----------------------------------------------------------------
+  TE type match   : 181/181
+  TSD detected    : 31/181
+  Poly-A detected : 181/181
+
+TRUNCATION (craftSV retained fraction)
+-----------------------------------------------------------------
+  Detected mean   : 0.585  (n=181)
+  Missed mean     : 0.455  (n=14)
+
+PER-SUBFAMILY DETECTION
+-----------------------------------------------------------------
+  SVA_A       22/25
+  SVA_B       24/25
+  SVA_C       22/25
+  SVA_D       37/40
+  SVA_E       37/40
+  SVA_F       39/40
+
+MISSED SVs
+-----------------------------------------------------------------
+  craftSV.TPRT.INS.002  pos=134398601  hap=1  orient=sense  ret_frac=0.493
+  craftSV.TPRT.INS.017  pos=230583832  hap=2  orient=sense  ret_frac=0.101
+  craftSV.TPRT.INS.020  pos=108417773  hap=2  orient=sense  ret_frac=0.678
+  craftSV.TPRT.INS.070  pos=122414783  hap=1  orient=antisense  ret_frac=0.600
+  craftSV.TPRT.INS.082  pos=162314030  hap=1  orient=antisense  ret_frac=1.000
+  craftSV.TPRT.INS.086  pos=92027586  hap=2  orient=sense  ret_frac=0.251
+  craftSV.TPRT.INS.094  pos=124413476  hap=1  orient=sense  ret_frac=0.335
+  craftSV.TPRT.INS.121  pos=135636141  hap=1  orient=antisense  ret_frac=0.419
+  craftSV.TPRT.INS.124  pos=228802623  hap=2  orient=sense  ret_frac=1.000
+  craftSV.TPRT.INS.138  pos=131369393  hap=2  orient=sense  ret_frac=1.000
+  craftSV.TPRT.INS.149  pos=145319893  hap=1  orient=sense  ret_frac=0.194
+  craftSV.TPRT.INS.192  pos=84645890  hap=1  orient=antisense  ret_frac=0.052
+  craftSV.TPRT.INS.193  pos=21453038  hap=2  orient=sense  ret_frac=0.010
+  craftSV.TPRT.INS.194  pos=151366585  hap=1  orient=antisense  ret_frac=0.243
+
+Full results written to: validation_output/xtea_comp.tsv

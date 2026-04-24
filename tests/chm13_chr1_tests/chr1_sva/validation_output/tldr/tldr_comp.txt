@@ -1,0 +1,1164 @@
+craftSV: 195 placed, 0 failed
+tldr:    189 calls
+
+=================================================================
+SUMMARY
+=================================================================
+  craftSV placed SVs:       195
+  Detected by tldr:         189  (97%)
+  Missed by tldr:           6
+  Unmatched tldr calls:     0
+
+HALLMARK SUMMARY (matched SVs)
+-----------------------------------------------------------------
+  Subfamily match : 49/189
+  TSD match       : 50/67  (skipped 35 bleed-in, 87 no TSD reported)
+  Poly-A detected : 48/189  (any poly-A reported)
+  Poly-A match    : 37/189  (length within ±3 bp)
+
+HALLMARK DETAIL
+-----------------------------------------------------------------
+  craftSV.TPRT.INS.001  pos=224215701  hap=1  orient=sense
+    Subfamily : craftsv=SVA_D  tldr=NA  MISMATCH
+    TSD       : craftsv=TAAATTTTATTT (12bp)  tldr=[bleed-in 64bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (64bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=58bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=58 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=12  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.002  pos=134398601  hap=1  orient=sense
+    Subfamily : craftsv=SVA_D  tldr=SVA_D  OK
+    TSD       : craftsv=GAAATCATCATCGA (14bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=50bp  tldr=0bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=50 tldr=0)]
+    TEMatch   : 98.05%  SpanReads=4  Filter=UnmapCover<0.5
+
+  craftSV.TPRT.INS.003  pos=217297843  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_D  tldr=NA  MISMATCH
+    TSD       : craftsv=TTTGACTTTC (10bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=38bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=38 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=15  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.004  pos=48066830  hap=1  orient=sense
+    Subfamily : craftsv=SVA_D  tldr=SVA_D  OK
+    TSD       : craftsv=AAAACAGAATAG (12bp)  tldr=AAAACAGAATAG (12bp)  OK  [exact]
+    Poly-A    : craftsv=41bp  tldr=36bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=41 tldr=36)]
+    TEMatch   : 95.70%  SpanReads=14  Filter=PASS
+
+  craftSV.TPRT.INS.005  pos=105986339  hap=1  orient=sense
+    Subfamily : craftsv=SVA_D  tldr=NA  MISMATCH
+    TSD       : craftsv=AAATGTGCTATTG (13bp)  tldr=[bleed-in 69bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (69bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=37bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=37 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=9  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.006  pos=216007633  hap=1  orient=sense
+    Subfamily : craftsv=SVA_D  tldr=NA  MISMATCH
+    TSD       : craftsv=AAAAAAAGAAAA (12bp)  tldr=TTTCCTTTCTTTCCTAGT (18bp)  MISMATCH  [mismatch (craftsv=AAAAAAAGAAAA tldr=TTTCCTTTCTTTCCTAGT)]
+    Poly-A    : craftsv=63bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=63 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=11  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.007  pos=29479345  hap=1  orient=sense
+    Subfamily : craftsv=SVA_D  tldr=NA  MISMATCH
+    TSD       : craftsv=AAAAAATTCAG (11bp)  tldr=[bleed-in 60bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (60bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=45bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=45 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=6  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.008  pos=210207824  hap=1  orient=sense
+    Subfamily : craftsv=SVA_D  tldr=SVA_D  OK
+    TSD       : craftsv=GAAAAACA (8bp)  tldr=AAAAAC (6bp)  OK  [substring (craftsv=8bp tldr=6bp)]
+    Poly-A    : craftsv=45bp  tldr=46bp (poly-A (sense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 99.51%  SpanReads=4  Filter=PASS
+
+  craftSV.TPRT.INS.009  pos=105264253  hap=2  orient=sense
+    Subfamily : craftsv=SVA_D  tldr=NA  MISMATCH
+    TSD       : craftsv=TAAATTAATTTCTTGCT (17bp)  tldr=ACTCATTTAAATTAATTTCTTGC (23bp)  MISMATCH  [mismatch (craftsv=TAAATTAATTTCTTGCT tldr=ACTCATTTAAATTAATTTCTTGC)]
+    Poly-A    : craftsv=33bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=33 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=10  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.010  pos=97586558  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_D  tldr=NA  MISMATCH
+    TSD       : craftsv=GGAGAGTTTTTTTTTTTTTT (20bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=58bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=58 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=12  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.011  pos=96563684  hap=1  orient=sense
+    Subfamily : craftsv=SVA_D  tldr=NA  MISMATCH
+    TSD       : craftsv=GAAAGAGTTTATCTAAAG (18bp)  tldr=[bleed-in 66bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (66bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=59bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=59 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=8  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.012  pos=148240859  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_D  tldr=NA  MISMATCH
+    TSD       : craftsv=ACAGCACACATTTAT (15bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=62bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=62 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=10  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.013  pos=232808080  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_D  tldr=SVA_D  OK
+    TSD       : craftsv=AAATCCTTTTGCTTTT (16bp)  tldr=CAAATCCTTTTGCTTTT (17bp)  OK  [substring (craftsv=16bp tldr=17bp)]
+    Poly-A    : craftsv=64bp  tldr=0bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=64 tldr=0)]
+    TEMatch   : 95.99%  SpanReads=18  Filter=PASS
+
+  craftSV.TPRT.INS.014  pos=194250439  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_D  tldr=SVA_D  OK
+    TSD       : craftsv=TTGTCAAAATTTATTTT (17bp)  tldr=TTTGTCAAAATTTATTTT (18bp)  OK  [substring (craftsv=17bp tldr=18bp)]
+    Poly-A    : craftsv=34bp  tldr=33bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 98.27%  SpanReads=8  Filter=PASS
+
+  craftSV.TPRT.INS.015  pos=106359226  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_D  tldr=NA  MISMATCH
+    TSD       : craftsv=TGTGTAACGTAATTTG (16bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=11bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=11 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=10  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.016  pos=168579958  hap=1  orient=sense
+    Subfamily : craftsv=SVA_D  tldr=NA  MISMATCH
+    TSD       : craftsv=AATAGATTTTGGA (13bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=37bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=37 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=7  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.017  pos=230583832  hap=2  orient=sense
+    Subfamily : craftsv=SVA_D  tldr=SVA_C  MISMATCH
+    TSD       : craftsv=AAAACTTTAG (10bp)  tldr=AAAAACTTTAG (11bp)  OK  [substring (craftsv=10bp tldr=11bp)]
+    Poly-A    : craftsv=44bp  tldr=43bp (poly-A (sense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 94.12%  SpanReads=16  Filter=PASS
+
+  craftSV.TPRT.INS.018  pos=189306248  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_D  tldr=NA  MISMATCH
+    TSD       : craftsv=AGTATCTTGGAACATATTTC (20bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=10bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=10 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=11  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.020  pos=108417773  hap=2  orient=sense
+    Subfamily : craftsv=SVA_D  tldr=SVA_D  OK
+    TSD       : craftsv=CAAATGTCAG (10bp)  tldr=GTCA (4bp)  OK  [substring (craftsv=10bp tldr=4bp)]
+    Poly-A    : craftsv=41bp  tldr=42bp (poly-A (sense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 98.30%  SpanReads=3  Filter=PASS
+
+  craftSV.TPRT.INS.021  pos=215951761  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_D  tldr=SVA_D  OK
+    TSD       : craftsv=ACAGTTTT (8bp)  tldr=ACAGTTTTAT (10bp)  OK  [substring (craftsv=8bp tldr=10bp)]
+    Poly-A    : craftsv=45bp  tldr=45bp (poly-T (antisense))  OK  [exact]
+    TEMatch   : 96.58%  SpanReads=5  Filter=PASS
+
+  craftSV.TPRT.INS.022  pos=33141458  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_D  tldr=SVA_D  OK
+    TSD       : craftsv=TGCTGTTAT (9bp)  tldr=TGCTGTTAT (9bp)  OK  [exact]
+    Poly-A    : craftsv=49bp  tldr=50bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 95.56%  SpanReads=12  Filter=PASS
+
+  craftSV.TPRT.INS.023  pos=230661167  hap=2  orient=sense
+    Subfamily : craftsv=SVA_D  tldr=NA  MISMATCH
+    TSD       : craftsv=AAAAGAAAATGA (12bp)  tldr=CTGGATATTAAAAGAAAATG (20bp)  MISMATCH  [mismatch (craftsv=AAAAGAAAATGA tldr=CTGGATATTAAAAGAAAATG)]
+    Poly-A    : craftsv=38bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=38 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=13  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.024  pos=1226180  hap=2  orient=sense
+    Subfamily : craftsv=SVA_D  tldr=NA  MISMATCH
+    TSD       : craftsv=AAAAAAATGA (10bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=19bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=19 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=10  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.025  pos=44324457  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_D  tldr=NA  MISMATCH
+    TSD       : craftsv=TATAACTTTTTG (12bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=43bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=43 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=13  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.026  pos=36124023  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_D  tldr=SVA_D  OK
+    TSD       : craftsv=TTTGGCTATATTAT (14bp)  tldr=TTTTGGCTATATTAT (15bp)  OK  [substring (craftsv=14bp tldr=15bp)]
+    Poly-A    : craftsv=39bp  tldr=40bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 97.21%  SpanReads=10  Filter=PASS
+
+  craftSV.TPRT.INS.027  pos=142584430  hap=1  orient=sense
+    Subfamily : craftsv=SVA_D  tldr=NA  MISMATCH
+    TSD       : craftsv=AAAATCTA (8bp)  tldr=ACCTATTTTAAAATCTAG (18bp)  OK  [substring (craftsv=8bp tldr=18bp)]
+    Poly-A    : craftsv=53bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=53 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=9  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.028  pos=162455503  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_D  tldr=NA  MISMATCH
+    TSD       : craftsv=TTTTTTGTTTGTTTTT (16bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=39bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=39 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=15  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.029  pos=176340936  hap=1  orient=sense
+    Subfamily : craftsv=SVA_D  tldr=NA  MISMATCH
+    TSD       : craftsv=AAAAATGT (8bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=53bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=53 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=12  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.030  pos=216293619  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_D  tldr=NA  MISMATCH
+    TSD       : craftsv=ATCTTTCT (8bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=48bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=48 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=6  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.031  pos=218578233  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_D  tldr=SVA_D  OK
+    TSD       : craftsv=GGGTTATCTTTT (12bp)  tldr=GGGTTATCTTTT (12bp)  OK  [exact]
+    Poly-A    : craftsv=37bp  tldr=39bp (poly-T (antisense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 95.87%  SpanReads=14  Filter=PASS
+
+  craftSV.TPRT.INS.032  pos=241302418  hap=1  orient=sense
+    Subfamily : craftsv=SVA_D  tldr=NA  MISMATCH
+    TSD       : craftsv=AAAAGTATTTGTGATATA (18bp)  tldr=GGAATTATAAAAGTATTTGTG (21bp)  MISMATCH  [mismatch (craftsv=AAAAGTATTTGTGATATA tldr=GGAATTATAAAAGTATTTGTG)]
+    Poly-A    : craftsv=32bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=32 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=16  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.033  pos=187976434  hap=2  orient=sense
+    Subfamily : craftsv=SVA_D  tldr=NA  MISMATCH
+    TSD       : craftsv=AAAATAAATGT (11bp)  tldr=GATA (4bp)  MISMATCH  [mismatch (craftsv=AAAATAAATGT tldr=GATA)]
+    Poly-A    : craftsv=19bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=19 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=10  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.034  pos=121192885  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_D  tldr=SVA_D  OK
+    TSD       : craftsv=AGGTGTGGGATTTT (14bp)  tldr=GGATTTT (7bp)  OK  [substring (craftsv=14bp tldr=7bp)]
+    Poly-A    : craftsv=70bp  tldr=0bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=70 tldr=0)]
+    TEMatch   : 96.86%  SpanReads=11  Filter=PASS
+
+  craftSV.TPRT.INS.035  pos=233086604  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_D  tldr=SVA_D  OK
+    TSD       : craftsv=AACAGATCTGCTCCTTTA (18bp)  tldr=CAACAGATCTGCTCCTTTAA (20bp)  OK  [substring (craftsv=18bp tldr=20bp)]
+    Poly-A    : craftsv=57bp  tldr=54bp (poly-T (antisense))  OK  [within_tolerance (diff=3)]
+    TEMatch   : 96.81%  SpanReads=17  Filter=PASS
+
+  craftSV.TPRT.INS.036  pos=68305687  hap=1  orient=sense
+    Subfamily : craftsv=SVA_D  tldr=SVA_D  OK
+    TSD       : craftsv=AAAAAATAGAAAAAT (15bp)  tldr=AAAAAATAGAAAAA (14bp)  OK  [substring (craftsv=15bp tldr=14bp)]
+    Poly-A    : craftsv=35bp  tldr=34bp (poly-A (sense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 97.89%  SpanReads=9  Filter=PASS
+
+  craftSV.TPRT.INS.037  pos=173565641  hap=2  orient=sense
+    Subfamily : craftsv=SVA_D  tldr=NA  MISMATCH
+    TSD       : craftsv=AAAATAAAA (9bp)  tldr=[bleed-in 57bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (57bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=28bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=28 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=8  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.038  pos=165378865  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_D  tldr=NA  MISMATCH
+    TSD       : craftsv=TTGTCTT (7bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=76bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=76 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=15  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.039  pos=75209100  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_D  tldr=NA  MISMATCH
+    TSD       : craftsv=TCTAACCAGGTAATTTC (17bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=51bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=51 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=11  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.040  pos=226423731  hap=1  orient=sense
+    Subfamily : craftsv=SVA_D  tldr=NA  MISMATCH
+    TSD       : craftsv=AAATATGG (8bp)  tldr=AAGTTTTTTCTTAAATATGGCGA (23bp)  OK  [substring (craftsv=8bp tldr=23bp)]
+    Poly-A    : craftsv=15bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=15 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=10  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.041  pos=199395513  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_F  tldr=NA  MISMATCH
+    TSD       : craftsv=GCTTTTCTT (9bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=50bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=50 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=12  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.042  pos=19036311  hap=2  orient=sense
+    Subfamily : craftsv=SVA_F  tldr=NA  MISMATCH
+    TSD       : craftsv=GAAACTCCTACTGCAA (16bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=44bp  tldr=0bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=44 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=9  Filter=RightFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.043  pos=247709841  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_F  tldr=NA  MISMATCH
+    TSD       : craftsv=ACTTTCTTTTT (11bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=40bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=40 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=9  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.044  pos=211023784  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_F  tldr=NA  MISMATCH
+    TSD       : craftsv=CATATTAAAATGTT (14bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=52bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=52 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=7  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.045  pos=66805501  hap=1  orient=sense
+    Subfamily : craftsv=SVA_F  tldr=NA  MISMATCH
+    TSD       : craftsv=AAAATTTTA (9bp)  tldr=[bleed-in 58bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (58bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=55bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=55 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=13  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.046  pos=19605868  hap=1  orient=sense
+    Subfamily : craftsv=SVA_F  tldr=NA  MISMATCH
+    TSD       : craftsv=AAAATTCCCTGAACT (15bp)  tldr=[bleed-in 65bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (65bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=37bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=37 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=9  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.047  pos=57781608  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_F  tldr=NA  MISMATCH
+    TSD       : craftsv=TCATTGT (7bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=59bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=59 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=8  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.048  pos=217459897  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_F  tldr=NA  MISMATCH
+    TSD       : craftsv=ACATAATTT (9bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=55bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=55 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=13  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.049  pos=67076638  hap=1  orient=sense
+    Subfamily : craftsv=SVA_F  tldr=SVA_F  OK
+    TSD       : craftsv=AAAATAGTGTGAATCTCACT (20bp)  tldr=AAAAATAGTGTGAATCTCACT (21bp)  OK  [substring (craftsv=20bp tldr=21bp)]
+    Poly-A    : craftsv=42bp  tldr=37bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=42 tldr=37)]
+    TEMatch   : 96.07%  SpanReads=11  Filter=PASS
+
+  craftSV.TPRT.INS.050  pos=81052016  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_F  tldr=NA  MISMATCH
+    TSD       : craftsv=TTTAAGTTAATACATATTTT (20bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=23bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=23 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=16  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.052  pos=102435028  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_F  tldr=NA  MISMATCH
+    TSD       : craftsv=ATGAGTATTTT (11bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=54bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=54 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=18  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.053  pos=73784854  hap=2  orient=sense
+    Subfamily : craftsv=SVA_F  tldr=NA  MISMATCH
+    TSD       : craftsv=AATATGTTCTTCTACAAAC (19bp)  tldr=[bleed-in 67bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (67bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=38bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=38 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=14  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.054  pos=32626637  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_F  tldr=SVA_F  OK
+    TSD       : craftsv=CTCCACAGGCGGGGCTTGT (19bp)  tldr=CCTCCACAGGCGGGGCTTGTA (21bp)  OK  [substring (craftsv=19bp tldr=21bp)]
+    Poly-A    : craftsv=42bp  tldr=40bp (poly-T (antisense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 83.36%  SpanReads=16  Filter=PASS
+
+  craftSV.TPRT.INS.055  pos=174209762  hap=1  orient=sense
+    Subfamily : craftsv=SVA_F  tldr=NA  MISMATCH
+    TSD       : craftsv=AAATCAAGTGGTATAA (16bp)  tldr=[bleed-in 64bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (64bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=55bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=55 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=13  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.056  pos=152145364  hap=2  orient=sense
+    Subfamily : craftsv=SVA_F  tldr=NA  MISMATCH
+    TSD       : craftsv=AAAAAGGGAGTTAAACAGT (19bp)  tldr=[bleed-in 49bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (49bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=45bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=45 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=14  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.057  pos=12024067  hap=2  orient=sense
+    Subfamily : craftsv=SVA_F  tldr=NA  MISMATCH
+    TSD       : craftsv=AACACAGAGACAGTGTGAGG (20bp)  tldr=[bleed-in 70bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (70bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=20bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=20 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=9  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.058  pos=61953120  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_F  tldr=NA  MISMATCH
+    TSD       : craftsv=ATAATTTTTAAATTTA (16bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=29bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=29 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=11  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.059  pos=153171327  hap=2  orient=sense
+    Subfamily : craftsv=SVA_F  tldr=NA  MISMATCH
+    TSD       : craftsv=AAATTCAGTTTGCT (14bp)  tldr=[bleed-in 62bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (62bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=33bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=33 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=9  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.060  pos=114183599  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_F  tldr=NA  MISMATCH
+    TSD       : craftsv=ATTTACATTTT (11bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=30bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=30 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=12  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.061  pos=105643565  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_F  tldr=SVA_F  OK
+    TSD       : craftsv=ATATATAAGTATTTT (15bp)  tldr=ATATATAAGTATTTT (15bp)  OK  [exact]
+    Poly-A    : craftsv=44bp  tldr=42bp (poly-T (antisense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 95.96%  SpanReads=9  Filter=PASS
+
+  craftSV.TPRT.INS.062  pos=201603875  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_F  tldr=NA  MISMATCH
+    TSD       : craftsv=CAGTGGCTTTTCT (13bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=40bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=40 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=11  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.063  pos=70162855  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_F  tldr=SVA_F  OK
+    TSD       : craftsv=TATTTTG (7bp)  tldr=TATTTTG (7bp)  OK  [exact]
+    Poly-A    : craftsv=47bp  tldr=48bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 94.71%  SpanReads=15  Filter=PASS
+
+  craftSV.TPRT.INS.064  pos=200377146  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_F  tldr=SVA_F  OK
+    TSD       : craftsv=GAACTTTCT (9bp)  tldr=GAACTTTCTAT (11bp)  OK  [substring (craftsv=9bp tldr=11bp)]
+    Poly-A    : craftsv=43bp  tldr=40bp (poly-T (antisense))  OK  [within_tolerance (diff=3)]
+    TEMatch   : 94.73%  SpanReads=6  Filter=PASS
+
+  craftSV.TPRT.INS.065  pos=50573364  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_F  tldr=SVA_F  OK
+    TSD       : craftsv=TTCCACAGTCTT (12bp)  tldr=TTCCACAGTCTT (12bp)  OK  [exact]
+    Poly-A    : craftsv=23bp  tldr=22bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 95.22%  SpanReads=10  Filter=PASS
+
+  craftSV.TPRT.INS.066  pos=237763862  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_F  tldr=NA  MISMATCH
+    TSD       : craftsv=TTCAAATTTT (10bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=70bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=70 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=12  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.067  pos=97477375  hap=1  orient=sense
+    Subfamily : craftsv=SVA_F  tldr=NA  MISMATCH
+    TSD       : craftsv=AACACATCCTCC (12bp)  tldr=[bleed-in 60bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (60bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=55bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=55 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=6  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.068  pos=226771159  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_F  tldr=SVA_F  OK
+    TSD       : craftsv=TATTTTCTT (9bp)  tldr=TTATTTTCTTAATTT (15bp)  OK  [substring (craftsv=9bp tldr=15bp)]
+    Poly-A    : craftsv=35bp  tldr=32bp (poly-T (antisense))  OK  [within_tolerance (diff=3)]
+    TEMatch   : 89.90%  SpanReads=7  Filter=PASS
+
+  craftSV.TPRT.INS.069  pos=113776221  hap=1  orient=sense
+    Subfamily : craftsv=SVA_F  tldr=NA  MISMATCH
+    TSD       : craftsv=CAAAAGATGCAGCTAAG (17bp)  tldr=CCTATTTCAGAATATTTTAGAGAAAATTCA (30bp)  MISMATCH  [mismatch (craftsv=CAAAAGATGCAGCTAAG tldr=CCTATTTCAGAATATTTTAGAGAAAATTCA)]
+    Poly-A    : craftsv=44bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=44 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=11  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.070  pos=122414783  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_F  tldr=NA  MISMATCH
+    TSD       : craftsv=TTCAACTCACAGAGTTT (17bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=23bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=23 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=5  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.071  pos=18262707  hap=1  orient=sense
+    Subfamily : craftsv=SVA_F  tldr=NA  MISMATCH
+    TSD       : craftsv=AAAAATTAGCCGGGT (15bp)  tldr=[bleed-in 66bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (66bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=15bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=15 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=8  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.072  pos=65735639  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_F  tldr=NA  MISMATCH
+    TSD       : craftsv=GGCAACATTAATTT (14bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=25bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=25 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=12  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.073  pos=144243421  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_F  tldr=SVA_F  OK
+    TSD       : craftsv=CTGTTCAGTGGTATTTTA (18bp)  tldr=CAGTGGTATTTTA (13bp)  OK  [substring (craftsv=18bp tldr=13bp)]
+    Poly-A    : craftsv=43bp  tldr=44bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 93.69%  SpanReads=8  Filter=PASS
+
+  craftSV.TPRT.INS.074  pos=109530059  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_F  tldr=NA  MISMATCH
+    TSD       : craftsv=GCTTTTTT (8bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=32bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=32 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=14  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.075  pos=187739103  hap=1  orient=sense
+    Subfamily : craftsv=SVA_F  tldr=NA  MISMATCH
+    TSD       : craftsv=AGAAATTAAATTAAAAAC (18bp)  tldr=[bleed-in 66bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (66bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=55bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=55 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=6  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.076  pos=61415374  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_F  tldr=NA  MISMATCH
+    TSD       : craftsv=GGCTTTC (7bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=25bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=25 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=8  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.077  pos=217023907  hap=2  orient=sense
+    Subfamily : craftsv=SVA_F  tldr=NA  MISMATCH
+    TSD       : craftsv=ATAATCATTTATT (13bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=67bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=67 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=16  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.078  pos=114710424  hap=1  orient=sense
+    Subfamily : craftsv=SVA_F  tldr=NA  MISMATCH
+    TSD       : craftsv=AACATGAAAAACATTC (16bp)  tldr=[bleed-in 64bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (64bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=50bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=50 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=6  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.079  pos=209477664  hap=2  orient=sense
+    Subfamily : craftsv=SVA_F  tldr=NA  MISMATCH
+    TSD       : craftsv=AAAATTTGAATTTTGT (16bp)  tldr=TTAACTCAAATTTTAAAAATTTGAATTTTG (30bp)  MISMATCH  [mismatch (craftsv=AAAATTTGAATTTTGT tldr=TTAACTCAAATTTTAAAAATTTGAATTTTG)]
+    Poly-A    : craftsv=26bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=26 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=6  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.080  pos=74034935  hap=2  orient=sense
+    Subfamily : craftsv=SVA_F  tldr=SVA_F  OK
+    TSD       : craftsv=TAAAAATTATC (11bp)  tldr=AAAAATTAT (9bp)  OK  [substring (craftsv=11bp tldr=9bp)]
+    Poly-A    : craftsv=34bp  tldr=32bp (poly-A (sense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 96.45%  SpanReads=13  Filter=PASS
+
+  craftSV.TPRT.INS.081  pos=3346594  hap=2  orient=sense
+    Subfamily : craftsv=SVA_E  tldr=NA  MISMATCH
+    TSD       : craftsv=TAAATCTTCTTTTG (14bp)  tldr=[bleed-in 65bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (65bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=56bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=56 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=16  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.082  pos=162314030  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_E  tldr=NA  MISMATCH
+    TSD       : craftsv=GGTTTTAT (8bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=41bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=41 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=9  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.083  pos=50762692  hap=2  orient=sense
+    Subfamily : craftsv=SVA_E  tldr=NA  MISMATCH
+    TSD       : craftsv=AAAATACAAAAATT (14bp)  tldr=[bleed-in 63bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (63bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=67bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=67 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=10  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.084  pos=51052327  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_E  tldr=NA  MISMATCH
+    TSD       : craftsv=AGAAACAGCCAAAGTATTAT (20bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=20bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=20 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=14  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.085  pos=31901038  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_E  tldr=SVA_E  OK
+    TSD       : craftsv=TGTTTAAGATTTA (13bp)  tldr=TGTTTAAGATTTAA (14bp)  OK  [substring (craftsv=13bp tldr=14bp)]
+    Poly-A    : craftsv=31bp  tldr=31bp (poly-T (antisense))  OK  [exact]
+    TEMatch   : 96.24%  SpanReads=16  Filter=PASS
+
+  craftSV.TPRT.INS.086  pos=92027586  hap=2  orient=sense
+    Subfamily : craftsv=SVA_E  tldr=SVA_E  OK
+    TSD       : craftsv=AAAAATGTCTTA (12bp)  tldr=AAAAATGTCTT (11bp)  OK  [substring (craftsv=12bp tldr=11bp)]
+    Poly-A    : craftsv=55bp  tldr=54bp (poly-A (sense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 92.79%  SpanReads=10  Filter=PASS
+
+  craftSV.TPRT.INS.087  pos=73167311  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_E  tldr=NA  MISMATCH
+    TSD       : craftsv=AAATGTTTTT (10bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=17bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=17 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=11  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.088  pos=109366482  hap=2  orient=sense
+    Subfamily : craftsv=SVA_E  tldr=NA  MISMATCH
+    TSD       : craftsv=AAAACCAC (8bp)  tldr=[bleed-in 57bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (57bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=46bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=46 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=9  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.089  pos=174487892  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_E  tldr=NA  MISMATCH
+    TSD       : craftsv=CAATTGCTCTGTGGTATTTT (20bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=43bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=43 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=9  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.090  pos=89501643  hap=1  orient=sense
+    Subfamily : craftsv=SVA_E  tldr=NA  MISMATCH
+    TSD       : craftsv=AAAAAAGGCTTTAAAAATT (19bp)  tldr=ACTGTTTGAAAATATATTTGTTTTTAGAA (29bp)  MISMATCH  [mismatch (craftsv=AAAAAAGGCTTTAAAAATT tldr=ACTGTTTGAAAATATATTTGTTTTTAGAA)]
+    Poly-A    : craftsv=37bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=37 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=15  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.091  pos=85686702  hap=1  orient=sense
+    Subfamily : craftsv=SVA_E  tldr=NA  MISMATCH
+    TSD       : craftsv=AAAAGAC (7bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=31bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=31 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=11  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.092  pos=107204313  hap=2  orient=sense
+    Subfamily : craftsv=SVA_E  tldr=NA  MISMATCH
+    TSD       : craftsv=AAAAACGTTCTAGAGAT (17bp)  tldr=[bleed-in 65bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (65bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=47bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=47 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=14  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.093  pos=70664676  hap=1  orient=sense
+    Subfamily : craftsv=SVA_E  tldr=SVA_E  OK
+    TSD       : craftsv=AATACTTCACA (11bp)  tldr=AATACTTCAC (10bp)  OK  [substring (craftsv=11bp tldr=10bp)]
+    Poly-A    : craftsv=50bp  tldr=45bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=50 tldr=45)]
+    TEMatch   : 93.85%  SpanReads=14  Filter=PASS
+
+  craftSV.TPRT.INS.094  pos=124413476  hap=1  orient=sense
+    Subfamily : craftsv=SVA_E  tldr=NA  MISMATCH
+    TSD       : craftsv=AAACTCTGTG (10bp)  tldr=[bleed-in 58bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (58bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=39bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=39 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=4  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.095  pos=60748607  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_E  tldr=NA  MISMATCH
+    TSD       : craftsv=ACTCTATTTTTAAGTATTTT (20bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=43bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=43 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=15  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.096  pos=52752665  hap=1  orient=sense
+    Subfamily : craftsv=SVA_E  tldr=SVA_E  OK
+    TSD       : craftsv=AAAAATTCTTTGT (13bp)  tldr=AAAAAATTCTTTG (13bp)  MISMATCH  [mismatch (craftsv=AAAAATTCTTTGT tldr=AAAAAATTCTTTG)]
+    Poly-A    : craftsv=61bp  tldr=54bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=61 tldr=54)]
+    TEMatch   : 93.58%  SpanReads=9  Filter=PASS
+
+  craftSV.TPRT.INS.097  pos=11151986  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_E  tldr=SVA_E  OK
+    TSD       : craftsv=CATTTTTTTT (10bp)  tldr=TTTTTTT (7bp)  OK  [substring (craftsv=10bp tldr=7bp)]
+    Poly-A    : craftsv=24bp  tldr=22bp (poly-T (antisense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 99.72%  SpanReads=13  Filter=PASS
+
+  craftSV.TPRT.INS.098  pos=89895020  hap=2  orient=sense
+    Subfamily : craftsv=SVA_E  tldr=NA  MISMATCH
+    TSD       : craftsv=ATAAGTAGC (9bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=49bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=49 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=16  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.099  pos=219236813  hap=1  orient=sense
+    Subfamily : craftsv=SVA_E  tldr=NA  MISMATCH
+    TSD       : craftsv=AAAAATGACAGGCGTAAA (18bp)  tldr=[bleed-in 39bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (39bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=40bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=40 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=11  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.100  pos=118160429  hap=2  orient=sense
+    Subfamily : craftsv=SVA_E  tldr=NA  MISMATCH
+    TSD       : craftsv=AAAATTTACAAAACAGCCC (19bp)  tldr=[bleed-in 67bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (67bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=30bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=30 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=6  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.101  pos=246088538  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_E  tldr=NA  MISMATCH
+    TSD       : craftsv=TCTGAATCTTCTTGGTATTT (20bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=49bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=49 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=8  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.102  pos=51130236  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_E  tldr=SVA_E  OK
+    TSD       : craftsv=GCAGTTTTC (9bp)  tldr=AGCAGTTTTC (10bp)  OK  [substring (craftsv=9bp tldr=10bp)]
+    Poly-A    : craftsv=59bp  tldr=56bp (poly-T (antisense))  OK  [within_tolerance (diff=3)]
+    TEMatch   : 92.69%  SpanReads=11  Filter=PASS
+
+  craftSV.TPRT.INS.103  pos=83833939  hap=2  orient=sense
+    Subfamily : craftsv=SVA_E  tldr=NA  MISMATCH
+    TSD       : craftsv=AGAAAGCTCA (10bp)  tldr=AAGCAGAAAGACAAAAATAACACC (24bp)  MISMATCH  [mismatch (craftsv=AGAAAGCTCA tldr=AAGCAGAAAGACAAAAATAACACC)]
+    Poly-A    : craftsv=32bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=32 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=11  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.104  pos=186529992  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_E  tldr=NA  MISMATCH
+    TSD       : craftsv=TTTTGATGCATTTT (14bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=25bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=25 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=13  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.105  pos=120683128  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_E  tldr=NA  MISMATCH
+    TSD       : craftsv=CTAACTCTTTT (11bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=22bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=22 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=9  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.106  pos=101408204  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_E  tldr=SVA_E  OK
+    TSD       : craftsv=CTCCAACTGAATGGCATTTC (20bp)  tldr=CTCCAACTGAATGGCATTTCATT (23bp)  OK  [substring (craftsv=20bp tldr=23bp)]
+    Poly-A    : craftsv=28bp  tldr=25bp (poly-T (antisense))  OK  [within_tolerance (diff=3)]
+    TEMatch   : 93.53%  SpanReads=17  Filter=PASS
+
+  craftSV.TPRT.INS.107  pos=52585636  hap=2  orient=sense
+    Subfamily : craftsv=SVA_E  tldr=NA  MISMATCH
+    TSD       : craftsv=AAAAAGG (7bp)  tldr=[bleed-in 60bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (60bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=20bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=20 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=10  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.108  pos=239885889  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_E  tldr=NA  MISMATCH
+    TSD       : craftsv=TTCTATTTT (9bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=47bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=47 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=10  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.109  pos=8649698  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_E  tldr=SVA_E  OK
+    TSD       : craftsv=TTACCTCTTTTT (12bp)  tldr=TTACCTCTTTTT (12bp)  OK  [exact]
+    Poly-A    : craftsv=46bp  tldr=44bp (poly-T (antisense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 94.52%  SpanReads=11  Filter=PASS
+
+  craftSV.TPRT.INS.110  pos=57034618  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_E  tldr=NA  MISMATCH
+    TSD       : craftsv=TTTTCCATTTTT (12bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=39bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=39 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=13  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.111  pos=90990310  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_E  tldr=NA  MISMATCH
+    TSD       : craftsv=TAAGAAATATTTTTT (15bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=60bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=60 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=8  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.112  pos=86345527  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_E  tldr=NA  MISMATCH
+    TSD       : craftsv=GATCATGCTGTTTTT (15bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=39bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=39 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=16  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.113  pos=130943557  hap=1  orient=sense
+    Subfamily : craftsv=SVA_E  tldr=NA  MISMATCH
+    TSD       : craftsv=AAATGGAC (8bp)  tldr=[bleed-in 56bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (56bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=21bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=21 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=6  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.114  pos=173378371  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_E  tldr=NA  MISMATCH
+    TSD       : craftsv=TGCTGCTTATAATGTTTT (18bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=48bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=48 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=12  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.115  pos=27813583  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_E  tldr=NA  MISMATCH
+    TSD       : craftsv=TGGTCCTCAGCTTCT (15bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=33bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=33 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=13  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.116  pos=191838094  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_E  tldr=SVA_E  OK
+    TSD       : craftsv=TGCTTTTATTTTG (13bp)  tldr=TGCTTTTATTTTG (13bp)  OK  [exact]
+    Poly-A    : craftsv=43bp  tldr=44bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 92.07%  SpanReads=12  Filter=PASS
+
+  craftSV.TPRT.INS.117  pos=70745037  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_E  tldr=NA  MISMATCH
+    TSD       : craftsv=TTATACAAGGTTTTT (15bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=42bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=42 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=10  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.118  pos=80261319  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_E  tldr=NA  MISMATCH
+    TSD       : craftsv=CACTAAATTTATTTT (15bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=60bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=60 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=12  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.119  pos=163150585  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_E  tldr=NA  MISMATCH
+    TSD       : craftsv=GAGGTTAAAGGTATTT (16bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=37bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=37 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=14  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.120  pos=233159033  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_E  tldr=NA  MISMATCH
+    TSD       : craftsv=AAAGCATTTT (10bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=31bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=31 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=6  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.121  pos=135636141  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_C  tldr=SVA_C  OK
+    TSD       : craftsv=AATGGAATCATCTTCT (16bp)  tldr=AATGGAATCATCTTCT (16bp)  OK  [exact]
+    Poly-A    : craftsv=37bp  tldr=37bp (poly-T (antisense))  OK  [exact]
+    TEMatch   : 95.90%  SpanReads=7  Filter=PASS
+
+  craftSV.TPRT.INS.122  pos=118006373  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_C  tldr=NA  MISMATCH
+    TSD       : craftsv=GGAAGGGGCTTAT (13bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=34bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=34 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=11  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.124  pos=228802623  hap=2  orient=sense
+    Subfamily : craftsv=SVA_C  tldr=NA  MISMATCH
+    TSD       : craftsv=TAAAACTCAATGATATTGGT (20bp)  tldr=[bleed-in 70bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (70bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=37bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=37 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=10  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.125  pos=206022123  hap=1  orient=sense
+    Subfamily : craftsv=SVA_C  tldr=NA  MISMATCH
+    TSD       : craftsv=AAACCGCC (8bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=45bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=45 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=13  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.126  pos=74678497  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_C  tldr=NA  MISMATCH
+    TSD       : craftsv=TGTCTACTAATTTT (14bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=36bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=36 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=11  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.127  pos=188216928  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_C  tldr=NA  MISMATCH
+    TSD       : craftsv=TTTTAAGGGATTTGT (15bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=29bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=29 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=12  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.128  pos=75376922  hap=2  orient=sense
+    Subfamily : craftsv=SVA_C  tldr=NA  MISMATCH
+    TSD       : craftsv=AAAACTCCAAGAG (13bp)  tldr=TGAG (4bp)  MISMATCH  [mismatch (craftsv=AAAACTCCAAGAG tldr=TGAG)]
+    Poly-A    : craftsv=60bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=60 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=8  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.129  pos=151802209  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_C  tldr=NA  MISMATCH
+    TSD       : craftsv=TTTTGCTATGGAAAGATTTT (20bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=28bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=28 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=9  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.130  pos=57346254  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_C  tldr=NA  MISMATCH
+    TSD       : craftsv=TCATTTGT (8bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=52bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=52 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=7  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.131  pos=206454206  hap=1  orient=sense
+    Subfamily : craftsv=SVA_C  tldr=NA  MISMATCH
+    TSD       : craftsv=AAAACAATATTCTACTTAA (19bp)  tldr=AATTTATGTAAAAGTTTGGAACA (23bp)  MISMATCH  [mismatch (craftsv=AAAACAATATTCTACTTAA tldr=AATTTATGTAAAAGTTTGGAACA)]
+    Poly-A    : craftsv=45bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=45 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=12  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.132  pos=89860095  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_C  tldr=NA  MISMATCH
+    TSD       : craftsv=TTTAGAAGGCAAGACTTTT (19bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=42bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=42 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=6  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.133  pos=232026126  hap=1  orient=sense
+    Subfamily : craftsv=SVA_C  tldr=NA  MISMATCH
+    TSD       : craftsv=AAAACCCCTTTTAAAA (16bp)  tldr=[bleed-in 64bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (64bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=22bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=22 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=10  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.134  pos=102273673  hap=2  orient=sense
+    Subfamily : craftsv=SVA_C  tldr=NA  MISMATCH
+    TSD       : craftsv=AAATGTCTTTCCT (13bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=44bp  tldr=1bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=44 tldr=1)]
+    TEMatch   : 0.00%  SpanReads=9  Filter=RightFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.135  pos=185941047  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_C  tldr=NA  MISMATCH
+    TSD       : craftsv=CATTTTA (7bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=29bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=29 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=14  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.136  pos=53930472  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_C  tldr=NA  MISMATCH
+    TSD       : craftsv=GGTTTTAGTTCCTTATTTTA (20bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=29bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=29 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=13  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.137  pos=170008344  hap=1  orient=sense
+    Subfamily : craftsv=SVA_C  tldr=NA  MISMATCH
+    TSD       : craftsv=GAAAGAGACAAAC (13bp)  tldr=[bleed-in 61bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (61bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=57bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=57 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=10  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.138  pos=131369393  hap=2  orient=sense
+    Subfamily : craftsv=SVA_C  tldr=NA  MISMATCH
+    TSD       : craftsv=CAAAGGAATC (10bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=30bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=30 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=5  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.140  pos=113463304  hap=2  orient=sense
+    Subfamily : craftsv=SVA_C  tldr=NA  MISMATCH
+    TSD       : craftsv=ATAAGGAAATAGACATCAA (19bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=31bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=31 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=13  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.141  pos=85648206  hap=2  orient=sense
+    Subfamily : craftsv=SVA_C  tldr=NA  MISMATCH
+    TSD       : craftsv=AAGAAACAT (9bp)  tldr=[bleed-in 57bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (57bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=34bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=34 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=11  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.142  pos=63036038  hap=1  orient=sense
+    Subfamily : craftsv=SVA_C  tldr=SVA_C  OK
+    TSD       : craftsv=AATATAAATGAATAAATA (18bp)  tldr=AATATAAATGAATAAATAA (19bp)  OK  [substring (craftsv=18bp tldr=19bp)]
+    Poly-A    : craftsv=23bp  tldr=20bp (poly-A (sense))  OK  [within_tolerance (diff=3)]
+    TEMatch   : 100.00%  SpanReads=16  Filter=PASS
+
+  craftSV.TPRT.INS.143  pos=95659257  hap=1  orient=sense
+    Subfamily : craftsv=SVA_C  tldr=NA  MISMATCH
+    TSD       : craftsv=TAAATGACAAATTGTG (16bp)  tldr=TTGTAATTTAAAATAAGGT (19bp)  MISMATCH  [mismatch (craftsv=TAAATGACAAATTGTG tldr=TTGTAATTTAAAATAAGGT)]
+    Poly-A    : craftsv=42bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=42 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=11  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.144  pos=21810731  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_C  tldr=SVA_C  OK
+    TSD       : craftsv=TCCTTATTTC (10bp)  tldr=TATTTC (6bp)  OK  [substring (craftsv=10bp tldr=6bp)]
+    Poly-A    : craftsv=50bp  tldr=51bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 95.51%  SpanReads=17  Filter=PASS
+
+  craftSV.TPRT.INS.145  pos=91050265  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_C  tldr=NA  MISMATCH
+    TSD       : craftsv=TTAGAAGCTTCT (12bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=38bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=38 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=11  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.146  pos=67157804  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_B  tldr=SVA_B  OK
+    TSD       : craftsv=TCTCTGCTGTGGATATTTTA (20bp)  tldr=TCTCTGCTGTGGATATTTTA (20bp)  OK  [exact]
+    Poly-A    : craftsv=36bp  tldr=37bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 94.60%  SpanReads=9  Filter=PASS
+
+  craftSV.TPRT.INS.147  pos=142353793  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_B  tldr=NA  MISMATCH
+    TSD       : craftsv=CCCACTGTCTTCTT (14bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=32bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=32 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=19  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.148  pos=175935458  hap=2  orient=sense
+    Subfamily : craftsv=SVA_B  tldr=NA  MISMATCH
+    TSD       : craftsv=AAAATGATATCTTATT (16bp)  tldr=[bleed-in 64bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (64bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=22bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=22 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=10  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.149  pos=145319893  hap=1  orient=sense
+    Subfamily : craftsv=SVA_B  tldr=NA  MISMATCH
+    TSD       : craftsv=AAAAACAAAACCA (13bp)  tldr=TGCTTATTAAAACAAAACCAG (21bp)  MISMATCH  [mismatch (craftsv=AAAAACAAAACCA tldr=TGCTTATTAAAACAAAACCAG)]
+    Poly-A    : craftsv=30bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=30 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=19  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.150  pos=238631191  hap=1  orient=sense
+    Subfamily : craftsv=SVA_B  tldr=NA  MISMATCH
+    TSD       : craftsv=AAAATAGGCT (10bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=54bp  tldr=1bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=54 tldr=1)]
+    TEMatch   : 0.00%  SpanReads=15  Filter=RightFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.151  pos=114861067  hap=1  orient=sense
+    Subfamily : craftsv=SVA_B  tldr=SVA_B  OK
+    TSD       : craftsv=GAAAGTGAAT (10bp)  tldr=AAAGTGAA (8bp)  OK  [substring (craftsv=10bp tldr=8bp)]
+    Poly-A    : craftsv=16bp  tldr=15bp (poly-A (sense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 99.81%  SpanReads=8  Filter=PASS
+
+  craftSV.TPRT.INS.152  pos=207957174  hap=1  orient=sense
+    Subfamily : craftsv=SVA_B  tldr=NA  MISMATCH
+    TSD       : craftsv=ACAAGTTTTTCCTTTA (16bp)  tldr=[bleed-in 64bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (64bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=58bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=58 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=9  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.153  pos=164709527  hap=2  orient=sense
+    Subfamily : craftsv=SVA_B  tldr=SVA_B  OK
+    TSD       : craftsv=AAATGTCACTCTGT (14bp)  tldr=AAAATGTCACTCTGT (15bp)  OK  [substring (craftsv=14bp tldr=15bp)]
+    Poly-A    : craftsv=42bp  tldr=37bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=42 tldr=37)]
+    TEMatch   : 97.46%  SpanReads=13  Filter=PASS
+
+  craftSV.TPRT.INS.154  pos=78633786  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_B  tldr=SVA_B  OK
+    TSD       : craftsv=TCAGTGTT (8bp)  tldr=TCAGTGTT (8bp)  OK  [exact]
+    Poly-A    : craftsv=50bp  tldr=51bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 95.89%  SpanReads=12  Filter=PASS
+
+  craftSV.TPRT.INS.155  pos=9027746  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_B  tldr=NA  MISMATCH
+    TSD       : craftsv=ATCTCTTTTCT (11bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=60bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=60 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=11  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.156  pos=220199652  hap=1  orient=sense
+    Subfamily : craftsv=SVA_B  tldr=NA  MISMATCH
+    TSD       : craftsv=GAAAGTCCAGTC (12bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=33bp  tldr=0bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=33 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=11  Filter=RightFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.157  pos=11285598  hap=1  orient=sense
+    Subfamily : craftsv=SVA_B  tldr=SVA_B  OK
+    TSD       : craftsv=AACACCGTTTATCACTTC (18bp)  tldr=AAACACCGTTTATCACTTC (19bp)  OK  [substring (craftsv=18bp tldr=19bp)]
+    Poly-A    : craftsv=56bp  tldr=51bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=56 tldr=51)]
+    TEMatch   : 95.59%  SpanReads=14  Filter=PASS
+
+  craftSV.TPRT.INS.158  pos=78543746  hap=1  orient=sense
+    Subfamily : craftsv=SVA_B  tldr=NA  MISMATCH
+    TSD       : craftsv=AAATTTGAAAT (11bp)  tldr=[bleed-in 42bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (42bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=47bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=47 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=9  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.159  pos=222162673  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_B  tldr=NA  MISMATCH
+    TSD       : craftsv=AAAATTTT (8bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=10bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=10 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=9  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.160  pos=74207356  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_B  tldr=NA  MISMATCH
+    TSD       : craftsv=TTAGCAATTGT (11bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=54bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=54 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=7  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.161  pos=233256066  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_B  tldr=NA  MISMATCH
+    TSD       : craftsv=GCTAGAGCATTTTAT (15bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=32bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=32 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=6  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.162  pos=98372300  hap=1  orient=sense
+    Subfamily : craftsv=SVA_B  tldr=NA  MISMATCH
+    TSD       : craftsv=AAAGTATGCTGTAAATAT (18bp)  tldr=TAAAAGACATATTTAAAAAATTCCTTAAAG (30bp)  MISMATCH  [mismatch (craftsv=AAAGTATGCTGTAAATAT tldr=TAAAAGACATATTTAAAAAATTCCTTAAAG)]
+    Poly-A    : craftsv=66bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=66 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=17  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.163  pos=194486555  hap=2  orient=sense
+    Subfamily : craftsv=SVA_B  tldr=NA  MISMATCH
+    TSD       : craftsv=AAAATCTATAATT (13bp)  tldr=[bleed-in 61bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (61bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=30bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=30 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=11  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.164  pos=203662303  hap=1  orient=sense
+    Subfamily : craftsv=SVA_B  tldr=NA  MISMATCH
+    TSD       : craftsv=AAAAAACAATGT (12bp)  tldr=[bleed-in 62bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (62bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=38bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=38 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=8  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.165  pos=211324242  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_B  tldr=NA  MISMATCH
+    TSD       : craftsv=ACTTGTTTGTTTTT (14bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=41bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=41 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=14  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.166  pos=24531157  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_B  tldr=NA  MISMATCH
+    TSD       : craftsv=TAGGATTCCTTTTA (14bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=29bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=29 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=11  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.167  pos=34259943  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_B  tldr=NA  MISMATCH
+    TSD       : craftsv=GAGTCCATAAGAATATTTT (19bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=65bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=65 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=14  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.168  pos=229708093  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_B  tldr=SVA_B  OK
+    TSD       : craftsv=TTCCCATTCT (10bp)  tldr=TTCCCATTCTA (11bp)  OK  [substring (craftsv=10bp tldr=11bp)]
+    Poly-A    : craftsv=36bp  tldr=37bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 95.09%  SpanReads=8  Filter=PASS
+
+  craftSV.TPRT.INS.169  pos=13705515  hap=1  orient=sense
+    Subfamily : craftsv=SVA_B  tldr=NA  MISMATCH
+    TSD       : craftsv=AAATGAGATAAA (12bp)  tldr=TGGGTTTAAATGAGATAAA (19bp)  OK  [substring (craftsv=12bp tldr=19bp)]
+    Poly-A    : craftsv=72bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=72 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=9  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.170  pos=95225839  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_B  tldr=NA  MISMATCH
+    TSD       : craftsv=TCTATGTGATTATTTT (16bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=26bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=26 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=16  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.171  pos=185038958  hap=1  orient=sense
+    Subfamily : craftsv=SVA_A  tldr=SVA_A  OK
+    TSD       : craftsv=AAAAATGTTTGTTGTATGAA (20bp)  tldr=AAAAATGTTTGTTGTATGAA (20bp)  OK  [exact]
+    Poly-A    : craftsv=43bp  tldr=38bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=43 tldr=38)]
+    TEMatch   : 95.81%  SpanReads=14  Filter=PASS
+
+  craftSV.TPRT.INS.172  pos=154883926  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_A  tldr=NA  MISMATCH
+    TSD       : craftsv=AAGGATGTT (9bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=41bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=41 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=7  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.173  pos=96670078  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_A  tldr=NA  MISMATCH
+    TSD       : craftsv=CTTTAATTCTTTTTTTC (17bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=49bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=49 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=18  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.174  pos=67937303  hap=1  orient=sense
+    Subfamily : craftsv=SVA_A  tldr=NA  MISMATCH
+    TSD       : craftsv=CAAATTCAGAGAACCC (16bp)  tldr=[bleed-in 64bp — skipped]  SKIPPED  [SKIPPED: tldr tsd_boundary_bleed (64bp > 30bp, tldr artefact)]
+    Poly-A    : craftsv=43bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=43 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=7  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.175  pos=30150408  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_A  tldr=SVA_A  OK
+    TSD       : craftsv=AACTGGCCTTATTTTGT (17bp)  tldr=AACTGGCCTTATTTTGT (17bp)  OK  [exact]
+    Poly-A    : craftsv=36bp  tldr=37bp (poly-T (antisense))  OK  [within_tolerance (diff=1)]
+    TEMatch   : 90.30%  SpanReads=16  Filter=PASS
+
+  craftSV.TPRT.INS.176  pos=245931355  hap=1  orient=sense
+    Subfamily : craftsv=SVA_A  tldr=NA  MISMATCH
+    TSD       : craftsv=AAAACATGAAGG (12bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=43bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=43 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=6  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.177  pos=45571452  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_A  tldr=NA  MISMATCH
+    TSD       : craftsv=AAGAACCTCCTATT (14bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=76bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=76 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=8  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.178  pos=90721946  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_A  tldr=SVA_A  OK
+    TSD       : craftsv=AATGTTTT (8bp)  tldr=AATGTTTTA (9bp)  OK  [substring (craftsv=8bp tldr=9bp)]
+    Poly-A    : craftsv=22bp  tldr=22bp (poly-T (antisense))  OK  [exact]
+    TEMatch   : 100.00%  SpanReads=11  Filter=PASS
+
+  craftSV.TPRT.INS.179  pos=76534381  hap=2  orient=sense
+    Subfamily : craftsv=SVA_A  tldr=SVA_A  OK
+    TSD       : craftsv=AAAATAGAGAA (11bp)  tldr=AAAATAGAGA (10bp)  OK  [substring (craftsv=11bp tldr=10bp)]
+    Poly-A    : craftsv=53bp  tldr=48bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=53 tldr=48)]
+    TEMatch   : 95.83%  SpanReads=14  Filter=PASS
+
+  craftSV.TPRT.INS.180  pos=57696929  hap=2  orient=sense
+    Subfamily : craftsv=SVA_A  tldr=NA  MISMATCH
+    TSD       : craftsv=GAAAAAGCACCATA (14bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=45bp  tldr=0bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=45 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=20  Filter=RightFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.181  pos=42126873  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_A  tldr=NA  MISMATCH
+    TSD       : craftsv=TTCAAATTTTCTACTTTTT (19bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=38bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=38 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=11  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.182  pos=210104771  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_A  tldr=NA  MISMATCH
+    TSD       : craftsv=GCCTGGCCAATATTTTC (17bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=34bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=34 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=8  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.183  pos=237124006  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_A  tldr=SVA_A  OK
+    TSD       : craftsv=GCATTATTTA (10bp)  tldr=CTGCATTATTTAA (13bp)  OK  [substring (craftsv=10bp tldr=13bp)]
+    Poly-A    : craftsv=49bp  tldr=46bp (poly-T (antisense))  OK  [within_tolerance (diff=3)]
+    TEMatch   : 95.69%  SpanReads=9  Filter=PASS
+
+  craftSV.TPRT.INS.184  pos=161830993  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_A  tldr=SVA_A  OK
+    TSD       : craftsv=TTTTTTTTTTTTTTTT (16bp)  tldr=TTTTCTTTTTTTTTTTTTTTTTT (23bp)  OK  [substring (craftsv=16bp tldr=23bp)]
+    Poly-A    : craftsv=67bp  tldr=0bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=67 tldr=0)]
+    TEMatch   : 96.07%  SpanReads=13  Filter=PASS
+
+  craftSV.TPRT.INS.185  pos=160562741  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_A  tldr=NA  MISMATCH
+    TSD       : craftsv=AATTTTTGTTGCTTAT (16bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=10bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=10 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=10  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.186  pos=117453193  hap=2  orient=sense
+    Subfamily : craftsv=SVA_A  tldr=NA  MISMATCH
+    TSD       : craftsv=AAAACTTTTTAAGTAAATTT (20bp)  tldr=ATAATTTTACT (11bp)  MISMATCH  [mismatch (craftsv=AAAACTTTTTAAGTAAATTT tldr=ATAATTTTACT)]
+    Poly-A    : craftsv=39bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=39 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=13  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns
+
+  craftSV.TPRT.INS.187  pos=101540643  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_A  tldr=NA  MISMATCH
+    TSD       : craftsv=GAATTTTT (8bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=52bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=52 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=7  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.188  pos=170164963  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_A  tldr=SVA_A  OK
+    TSD       : craftsv=CAAGAGGGTTTT (12bp)  tldr=CAAGAGGGTTTT (12bp)  OK  [exact]
+    Poly-A    : craftsv=66bp  tldr=0bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=66 tldr=0)]
+    TEMatch   : 90.09%  SpanReads=9  Filter=PASS
+
+  craftSV.TPRT.INS.189  pos=103154222  hap=1  orient=sense
+    Subfamily : craftsv=SVA_A  tldr=SVA_A  OK
+    TSD       : craftsv=AAAAATAAAGGGCAAT (16bp)  tldr=AAAAAATAAAGGGCAA (16bp)  MISMATCH  [mismatch (craftsv=AAAAATAAAGGGCAAT tldr=AAAAAATAAAGGGCAA)]
+    Poly-A    : craftsv=55bp  tldr=53bp (poly-A (sense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 96.06%  SpanReads=13  Filter=PASS
+
+  craftSV.TPRT.INS.190  pos=193193215  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_A  tldr=SVA_A  OK
+    TSD       : craftsv=GACTGTTCTTTTT (13bp)  tldr=GACTGTTCTTTTT (13bp)  OK  [exact]
+    Poly-A    : craftsv=58bp  tldr=60bp (poly-T (antisense))  OK  [within_tolerance (diff=2)]
+    TEMatch   : 90.67%  SpanReads=7  Filter=PASS
+
+  craftSV.TPRT.INS.191  pos=94436572  hap=2  orient=sense
+    Subfamily : craftsv=SVA_A  tldr=NA  MISMATCH
+    TSD       : craftsv=AATAGAAGAACCAAAAT (17bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=48bp  tldr=1bp (poly-A (sense))  MISMATCH  [mismatch (craftsv=48 tldr=1)]
+    TEMatch   : 0.00%  SpanReads=17  Filter=RightFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.194  pos=151366585  hap=1  orient=antisense
+    Subfamily : craftsv=SVA_A  tldr=NA  MISMATCH
+    TSD       : craftsv=AATTATTGTT (10bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=77bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=77 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=17  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+  craftSV.TPRT.INS.195  pos=29838422  hap=2  orient=antisense
+    Subfamily : craftsv=SVA_A  tldr=NA  MISMATCH
+    TSD       : craftsv=CATCCTTTTTT (11bp)  tldr=[no TSD reported by tldr — skipped]  SKIPPED  [SKIPPED: tldr no TSD reported]
+    Poly-A    : craftsv=42bp  tldr=0bp (None)  MISMATCH  [mismatch (craftsv=42 tldr=0)]
+    TEMatch   : 0.00%  SpanReads=12  Filter=LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,NonRemappable,ShortIns
+
+MISSED SVs
+-----------------------------------------------------------------
+  craftSV.TPRT.INS.019  pos=18871361  hap=2  orient=antisense
+  craftSV.TPRT.INS.051  pos=21903076  hap=2  orient=antisense
+  craftSV.TPRT.INS.123  pos=220028544  hap=2  orient=sense
+  craftSV.TPRT.INS.139  pos=169135711  hap=1  orient=sense
+  craftSV.TPRT.INS.192  pos=84645890  hap=1  orient=antisense
+  craftSV.TPRT.INS.193  pos=21453038  hap=2  orient=sense
+
+Full results written to: validation_output/tldr_comp_report.tsv
