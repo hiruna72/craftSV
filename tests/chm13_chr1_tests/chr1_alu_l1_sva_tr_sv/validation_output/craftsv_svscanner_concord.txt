@@ -1,0 +1,139 @@
+======================================================================
+craftSV vs SVscanner — annotation concordance
+======================================================================
+  Truth variants : 745
+  Detected (TP)  : 705  (94.6%)
+  Missed   (FN)  : 40  (5.4%)
+  Spurious (FP)  : 0
+
+DETECTION BY MECHANISM
+----------------------------------------------------------------------
+  Mechanism                            Truth     TP     FN   Recall
+  retrotransposition_alu                 200    194      6    0.970
+  retrotransposition_l1                   50     45      5    0.900
+  retrotransposition_sva                 195    170     25    0.872
+  tandem_repeat_contraction              100    100      0    1.000
+  tandem_repeat_expansion                200    196      4    0.980
+
+SVSCANNER CONCORDANCE (matched variants only)
+----------------------------------------------------------------------
+  retrotransposition_alu  (n=194, expected → SINE)
+    correct=187 (96%)  ambiguous=7 (4%)  wrong=0 (0%)
+     184  ✓  Repetitive/Mobile/SINE
+       7  ~  Repetitive/Mixed/TR
+       3  ✓  Repetitive/Mixed/SINE
+
+  retrotransposition_l1  (n=45, expected → LINE)
+    correct=44 (98%)  ambiguous=1 (2%)  wrong=0 (0%)
+      44  ✓  Repetitive/Mobile/LINE
+       1  ~  Repetitive/Mobile
+
+  retrotransposition_sva  (n=170, expected → Retroposon)
+    correct=96 (56%)  ambiguous=71 (42%)  wrong=3 (2%)
+      96  ✓  Repetitive/Mobile/Retroposon
+      36  ~  Repetitive/Mobile
+      20  ~  Repetitive/Mixed
+      12  ~  Repetitive/Tandem
+       3  ~  Repetitive/Mixed/VNTR
+       3  ✗  Repetitive/Tandem/VNTR
+
+  tandem_repeat_contraction  (n=100, expected → Tandem)
+    correct=80 (80%)  ambiguous=8 (8%)  wrong=12 (12%)
+      41  ✓  Repetitive/Tandem/VNTR
+      34  ✓  Repetitive/Tandem/STR
+       9  ✗  NON_REPETITIVE
+       8  ~  Repetitive/Mixed/VNTR
+       4  ✓  Repetitive/Tandem
+       2  ✗  Repetitive/Mobile/LTR
+       1  ✓  Repetitive/Tandem/TR
+       1  ✗  Repetitive/Mobile/Retroposon
+
+  tandem_repeat_expansion  (n=196, expected → Tandem)
+    correct=176 (90%)  ambiguous=17 (9%)  wrong=3 (2%)
+     118  ✓  Repetitive/Tandem/VNTR
+      52  ✓  Repetitive/Tandem/STR
+      16  ~  Repetitive/Mixed/VNTR
+       5  ✓  Repetitive/Tandem/HOMO
+       2  ✗  Repetitive/Mobile/LTR
+       1  ✗  NON_REPETITIVE
+       1  ~  Repetitive/Mixed/STR
+       1  ✓  Repetitive/Tandem/TR
+
+CONCORDANCE MATRIX (count  mechanism → FINAL_CLASSIFICATION)
+----------------------------------------------------------------------
+     3  ✓  retrotransposition_alu              Repetitive/Mixed/SINE
+     7  ~  retrotransposition_alu              Repetitive/Mixed/TR
+   184  ✓  retrotransposition_alu              Repetitive/Mobile/SINE
+     1  ~  retrotransposition_l1               Repetitive/Mobile
+    44  ✓  retrotransposition_l1               Repetitive/Mobile/LINE
+    20  ~  retrotransposition_sva              Repetitive/Mixed
+     3  ~  retrotransposition_sva              Repetitive/Mixed/VNTR
+    36  ~  retrotransposition_sva              Repetitive/Mobile
+    96  ✓  retrotransposition_sva              Repetitive/Mobile/Retroposon
+    12  ~  retrotransposition_sva              Repetitive/Tandem
+     3  ✗  retrotransposition_sva              Repetitive/Tandem/VNTR
+     9  ✗  tandem_repeat_contraction           NON_REPETITIVE
+     8  ~  tandem_repeat_contraction           Repetitive/Mixed/VNTR
+     2  ✗  tandem_repeat_contraction           Repetitive/Mobile/LTR
+     1  ✗  tandem_repeat_contraction           Repetitive/Mobile/Retroposon
+     4  ✓  tandem_repeat_contraction           Repetitive/Tandem
+    34  ✓  tandem_repeat_contraction           Repetitive/Tandem/STR
+     1  ✓  tandem_repeat_contraction           Repetitive/Tandem/TR
+    41  ✓  tandem_repeat_contraction           Repetitive/Tandem/VNTR
+     1  ✗  tandem_repeat_expansion             NON_REPETITIVE
+     1  ~  tandem_repeat_expansion             Repetitive/Mixed/STR
+    16  ~  tandem_repeat_expansion             Repetitive/Mixed/VNTR
+     2  ✗  tandem_repeat_expansion             Repetitive/Mobile/LTR
+     5  ✓  tandem_repeat_expansion             Repetitive/Tandem/HOMO
+    52  ✓  tandem_repeat_expansion             Repetitive/Tandem/STR
+     1  ✓  tandem_repeat_expansion             Repetitive/Tandem/TR
+   118  ✓  tandem_repeat_expansion             Repetitive/Tandem/VNTR
+
+FALSE NEGATIVES (missed by Sniffles2)
+----------------------------------------------------------------------
+  retrotransposition_alu: 6
+    craftSV.TPRT.INS.118  chr1:131369394  SVLEN=338  subfamily=AluYb9
+    craftSV.TPRT.INS.018  chr1:125182822  SVLEN=334  subfamily=AluYa5
+    craftSV.TPRT.INS.081  chr1:132922245  SVLEN=329  subfamily=AluYb8
+    craftSV.TPRT.INS.188  chr1:11151987  SVLEN=320  subfamily=AluYa8
+    craftSV.TPRT.INS.011  chr1:122414784  SVLEN=319  subfamily=AluYa5
+    craftSV.TPRT.INS.077  chr1:133056276  SVLEN=311  subfamily=AluYb8
+  retrotransposition_l1: 5
+    craftSV.TPRT.INS.227  chr1:241302419  SVLEN=6085  subfamily=L1HS
+    craftSV.TPRT.INS.245  chr1:31000412  SVLEN=5592  subfamily=L1PA3
+    craftSV.TPRT.INS.225  chr1:118160430  SVLEN=4922  subfamily=L1HS
+    craftSV.TPRT.INS.222  chr1:162314031  SVLEN=3898  subfamily=L1HS
+    craftSV.TPRT.INS.210  chr1:212066187  SVLEN=2105  subfamily=L1HS
+  retrotransposition_sva: 25
+    craftSV.TPRT.INS.272  chr1:145319894  SVLEN=3400  subfamily=SVA_D
+    craftSV.TPRT.INS.384  chr1:141656044  SVLEN=3208  subfamily=SVA_C
+    craftSV.TPRT.INS.289  chr1:135636142  SVLEN=2799  subfamily=SVA_D
+    craftSV.TPRT.INS.335  chr1:105986340  SVLEN=2487  subfamily=SVA_E
+    craftSV.TPRT.INS.388  chr1:108417774  SVLEN=2418  subfamily=SVA_C
+    craftSV.TPRT.INS.266  chr1:211126483  SVLEN=2342  subfamily=SVA_D
+    craftSV.TPRT.INS.287  chr1:217023908  SVLEN=2333  subfamily=SVA_D
+    craftSV.TPRT.INS.393  chr1:175935459  SVLEN=2280  subfamily=SVA_C
+    craftSV.TPRT.INS.432  chr1:200377147  SVLEN=2279  subfamily=SVA_A
+    craftSV.TPRT.INS.390  chr1:188248355  SVLEN=2028  subfamily=SVA_C
+    craftSV.TPRT.INS.340  chr1:220028545  SVLEN=1969  subfamily=SVA_E
+    craftSV.TPRT.INS.258  chr1:135895611  SVLEN=1929  subfamily=SVA_D
+    craftSV.TPRT.INS.373  chr1:219236814  SVLEN=1885  subfamily=SVA_C
+    craftSV.TPRT.INS.339  chr1:103610150  SVLEN=1807  subfamily=SVA_E
+    craftSV.TPRT.INS.298  chr1:210104772  SVLEN=1732  subfamily=SVA_F
+    craftSV.TPRT.INS.350  chr1:144918393  SVLEN=1632  subfamily=SVA_E
+    craftSV.TPRT.INS.299  chr1:114710425  SVLEN=1547  subfamily=SVA_F
+    craftSV.TPRT.INS.259  chr1:151366586  SVLEN=1438  subfamily=SVA_D
+    craftSV.TPRT.INS.356  chr1:35256616  SVLEN=1260  subfamily=SVA_E
+    craftSV.TPRT.INS.439  chr1:124413477  SVLEN=1213  subfamily=SVA_A
+    craftSV.TPRT.INS.333  chr1:134398602  SVLEN=853  subfamily=SVA_E
+    craftSV.TPRT.INS.292  chr1:211023785  SVLEN=821  subfamily=SVA_F
+    craftSV.TPRT.INS.355  chr1:168579959  SVLEN=739  subfamily=SVA_E
+    craftSV.TPRT.INS.260  chr1:19605869  SVLEN=676  subfamily=SVA_D
+    craftSV.TPRT.INS.293  chr1:236804214  SVLEN=645  subfamily=SVA_F
+  tandem_repeat_expansion: 4
+    craftSV.TREXP.INS.458  chr1:5532648  SVLEN=38608  subfamily=.
+    craftSV.TREXP.INS.457  chr1:175006052  SVLEN=2311  subfamily=.
+    craftSV.TREXP.INS.639  chr1:47622516  SVLEN=1227  subfamily=.
+    craftSV.TREXP.INS.532  chr1:19697557  SVLEN=53  subfamily=.
+
+Variant-to-variant table → validation_output/craftsv_svscanner_concord.tsv

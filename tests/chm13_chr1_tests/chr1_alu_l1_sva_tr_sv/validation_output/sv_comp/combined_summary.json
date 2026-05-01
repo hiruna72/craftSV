@@ -1,0 +1,87 @@
+[
+  {
+    "caller": "dipcall",
+    "summary": {
+      "TP-base": 745,
+      "TP-comp": 745,
+      "FP": 0,
+      "FN": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "base cnt": 745,
+      "comp cnt": 745,
+      "TP-comp_TP-gt": 745,
+      "TP-comp_FP-gt": 0,
+      "TP-base_TP-gt": 745,
+      "TP-base_FP-gt": 0,
+      "gt_concordance": 1.0,
+      "gt_matrix": {
+        "(1, 0)": {
+          "(1, 0)": 375
+        },
+        "(0, 1)": {
+          "(0, 1)": 370
+        }
+      }
+    }
+  },
+  {
+    "caller": "sniffles",
+    "summary": {
+      "TP-base": 705,
+      "TP-comp": 705,
+      "FP": 0,
+      "FN": 40,
+      "precision": 1.0,
+      "recall": 0.9463087248322147,
+      "f1": 0.9724137931034482,
+      "base cnt": 745,
+      "comp cnt": 705,
+      "TP-comp_TP-gt": 695,
+      "TP-comp_FP-gt": 10,
+      "TP-base_TP-gt": 695,
+      "TP-base_FP-gt": 10,
+      "gt_concordance": 0.9858156028368794,
+      "gt_matrix": {
+        "(1, 0)": {
+          "(0, 1)": 349,
+          "(1, 1)": 6
+        },
+        "(0, 1)": {
+          "(0, 1)": 346,
+          "(1, 1)": 4
+        }
+      }
+    }
+  },
+  {
+    "caller": "sniffles_svscanner",
+    "summary": {
+      "TP-base": 705,
+      "TP-comp": 705,
+      "FP": 0,
+      "FN": 40,
+      "precision": 1.0,
+      "recall": 0.9463087248322147,
+      "f1": 0.9724137931034482,
+      "base cnt": 745,
+      "comp cnt": 705,
+      "TP-comp_TP-gt": 695,
+      "TP-comp_FP-gt": 10,
+      "TP-base_TP-gt": 695,
+      "TP-base_FP-gt": 10,
+      "gt_concordance": 0.9858156028368794,
+      "gt_matrix": {
+        "(1, 0)": {
+          "(0, 1)": 349,
+          "(1, 1)": 6
+        },
+        "(0, 1)": {
+          "(0, 1)": 346,
+          "(1, 1)": 4
+        }
+      }
+    }
+  }
+]

@@ -85,9 +85,9 @@ Evaluated with Truvari v5.4.0 (`--refdist 500 --pctseq 0.7 --pctsize 0.7 --no-re
 | F1 | 0.947 |
 | Genotype concordance | 0.956 |
 
-Lowest recall across the three benchmarks (Alu 0.975, SVA 0.933, L1 0.900). L1 insertions span a wide size range (~220 bp–6 kb depending on truncation depth), making them harder for Sniffles2 to call consistently, particularly at very short and very long extremes.
+Lowest recall across the three benchmarks (Alu 0.975, SVA 0.918, L1 0.900). L1 insertions span a wide size range (~220 bp–6 kb depending on truncation depth).
 
-**Genotype note:** GT concordance is 0.956 (not 1.0), lower than the other benchmarks. The GT matrix shows 2 calls where Sniffles2 returned homozygous `1/1` where the truth is heterozygous — (1,0)→(1,1): 1 and (0,1)→(1,1): 1. At these two loci, reads from both haplotypes likely pile up at the insertion site (possible due to the repetitive nature of the L1 locus or read mismapping), causing Sniffles2 to call a homozygous insertion. The remaining 43/45 matched calls have unphased `0/1` genotypes, consistent with Sniffles2's standard behaviour.
+**Genotype note:** GT concordance is 0.956 (not 1.0), lower than the other benchmarks. The GT matrix shows 2 calls where Sniffles2 returned homozygous `1/1` where the truth is heterozygous — (1,0)→(1,1): 1 and (0,1)→(1,1): 1. The remaining 43/45 matched calls have unphased `0/1` genotypes, consistent with Sniffles2's standard behaviour.
 
 ### MEI callers — annotation capabilities
 
@@ -109,7 +109,7 @@ TLDR provides rich per-insertion annotation when it passes its assembly filter, 
 
 #### Detection and subfamily concordance
 
-TLDR misses 1 insertion: INS.043 (L1PA3, full-length = 6148 bp), likely a locus-specific failure at that position.
+TLDR misses 1 insertion: INS.043 (L1PA3, full-length = 6148 bp).
 
 Of the 30 L1HS insertions, 16 are correctly classified as `L1Ta` (all with PASS filter). The remaining 14 L1HS pass as calls but receive `NA` subfamily with filter `LeftFlankSize,UnmapCoverNA,NoFamily,NoTEAlignment,ShortIns`. Of the 19 detected L1PA3 insertions, 14 are mislabeled as `L1Ta` and 5 as `NA` — expected since L1PA3 is absent from TLDR's reference.
 
@@ -117,17 +117,15 @@ Of the 30 L1HS insertions, 16 are correctly classified as `L1Ta` (all with PASS 
 
 TLDR's PASS rate for L1HS shows a non-monotonic relationship with truncation depth:
 
-| Retained fraction | Behavior |
+| Retained fraction | Filter result |
 |---|---|
-| ≤9% (~200–550 bp) | PASS — 3' end stubs (3' UTR + poly-A) align cleanly to the L1Ta reference |
-| 11–58% | Predominantly FAIL (NoTEAlignment) — partial ORF2 without sufficient flanking context |
-| >53% | Predominantly PASS — enough ORF1+ORF2 present for confident alignment |
-
-The failure zone corresponds to insertions retaining primarily the ORF2 reverse transcriptase domain without the landmark 3' UTR or enough ORF1 for anchor. The bimodal structure of PASS recalls (very short stubs + near-full-length) is the defining characteristic of TLDR's L1 failure mode.
+| ≤9% (~200–550 bp) | Predominantly PASS |
+| 11–58% | Predominantly FAIL (NoTEAlignment) |
+| >53% | Predominantly PASS |
 
 #### TSD and poly-A
 
-Of the 49 matched insertions, 5 TSDs were flagged as bleed-in artefacts (>30 bp) and 11 had no TSD reported by TLDR, leaving 33 evaluable. Among those, 27/33 (82%) matched — the same rate as Alu (82%) when evaluated on eligible cases. Binary poly-A detection (any poly-A in the assembled consensus) succeeds for 25/49 (51%), lower than Alu (89%). The low poly-A rate tracks TLDR's assembly failures: the 24 non-PASS/NA calls uniformly return 0 bp poly-A. Poly-A length concordance within ±3 bp is 11/49 (22%).
+Of the 49 matched insertions, 5 TSDs were flagged as bleed-in artefacts (>30 bp) and 11 had no TSD reported by TLDR, leaving 33 evaluable. Among those, 27/33 (82%) matched. Binary poly-A detection (any poly-A in the assembled consensus) succeeds for 25/49 (51%), lower than Alu (89%); the 24 non-PASS/NA calls uniformly return 0 bp poly-A. Poly-A length concordance within ±3 bp is 11/49 (22%).
 
 ### MEI caller — xTEA
 

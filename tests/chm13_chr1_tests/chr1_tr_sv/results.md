@@ -79,12 +79,12 @@ Evaluated with Truvari v5.4.0 (`--refdist 500 --pctseq 0.7 --pctsize 0.7 --no-re
 | F1 | 0.997 |
 | Genotype concordance | 0.993 |
 
-Near-perfect performance. Sniffles2 reports all heterozygous calls as unphased `0/1`; Truvari counts these as concordant. The GT matrix shows 2 homozygous miscalls (truth het → called `1/1`): (1,0)→(1,1):1 and (0,1)→(1,1):1, likely at loci where reads from both haplotypes pile up at the insertion site due to the repetitive nature of the expanded TR.
+Near-perfect performance. Sniffles2 reports all heterozygous calls as unphased `0/1`; Truvari counts these as concordant. The GT matrix shows 2 homozygous miscalls (truth het → called `1/1`): (1,0)→(1,1):1 and (0,1)→(1,1):1.
 
 #### False negative
 
-The one missed insertion is **INS.171** (chr1:5,532,648, 11,066 bp, motif `CACACTCCACCCTCACCCCTCAGCTCAGCTCCCACA`, haplotype 1). At 11 kb, this is the largest simulated TR expansion and exceeds the typical span of individual HiFi reads, making it difficult for Sniffles2 to recover enough reads bridging the full insertion for a confident call.
+The one missed insertion is **INS.171** (chr1:5,532,648, 11,066 bp, motif `CACACTCCACCCTCACCCCTCAGCTCAGCTCCCACA`, haplotype 1) — the largest simulated TR expansion.
 
 #### False positive
 
-The one spurious call is a 5,776 bp `CACACTCCCCC` insertion at chr1:304,804 (Sniffles2 support: 6 reads, VAF=0.395). The nearest truth variant is INS.147 (chr1:306,357, 7,302 bp, same CACACTCCCCC motif). The two positions are 1,553 bp apart — outside Truvari's 500 bp refdist window — so they cannot be matched. This is a positional displacement artifact: for very large TR expansions, reads spanning the insertion do not anchor reliably at the exact breakpoint, causing Sniffles2 to place the call at an incorrect but nearby position and with a smaller recovered size (5,776 vs 7,302 bp, below the 70% size match threshold).
+The one spurious call is a 5,776 bp `CACACTCCCCC` insertion at chr1:304,804 (Sniffles2 support: 6 reads, VAF=0.395). The nearest truth variant is INS.147 (chr1:306,357, 7,302 bp, same `CACACTCCCCC` motif), 1,553 bp away — outside Truvari's 500 bp refdist window — and the recovered size (5,776 vs 7,302 bp) is below the 70% size match threshold.

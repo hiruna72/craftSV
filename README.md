@@ -119,7 +119,7 @@ The genome index and EN sites cache are built once and reused on all subsequent 
 | File | Description |
 |------|-------------|
 | `craftsv_output.json` | Source of truth. All requested SVs — placed and failed — with full sequence, metadata, and failure reasons. |
-| `truth.vcf` | Placed SVs in VCF 4.2 format. Full inserted sequences in ALT field. Phased genotypes (`1\|0` haplotype 1, `0\|1` haplotype 2). Compatible with `bcftools sort` / `tabix`. |
+| `truth.vcf` | Placed SVs in VCF 4.2 format. Full inserted sequences in ALT field. Phased genotypes (`1\|0` haplotype 1, `0\|1` haplotype 2). All SVs are heterozygous — craftSV does not simulate homozygous variants. Compatible with `bcftools sort` / `tabix`. |
 | `truth.h1.bed` | Placed SVs on haplotype 1 in VISOR HACK BED format (6 columns, 1-based closed). |
 | `truth.h2.bed` | Placed SVs on haplotype 2 in VISOR HACK BED format (6 columns, 1-based closed). |
 

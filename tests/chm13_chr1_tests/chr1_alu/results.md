@@ -84,7 +84,7 @@ Evaluated with Truvari v5.4.0 (`--refdist 500 --pctseq 0.7 --pctsize 0.7 --no-re
 | F1 | 0.987 |
 | Genotype concordance | 1.000 |
 
-Sniffles2 achieves near-perfect recall on Alu. Alu insertions (~280–300 bp) are compact and uniformly full-length, making them the easiest ME class to span with HiFi reads — consistent with Sniffles2's best per-class recall across the three benchmarks.
+Sniffles2 achieves near-perfect recall on Alu, the highest per-class recall across the three benchmarks (Alu 0.975, SVA 0.918, L1 0.900).
 
 **Genotype note:** Sniffles2 reports all heterozygous calls as unphased `0/1` regardless of which haplotype carried the insertion. Truvari counts these as concordant (gt_concordance=1.0) since both truth and call are heterozygous. The GT matrix reflects this: (0,1)→(0,1): 84, (1,0)→(0,1): 111 — all hap1 truth entries match to Sniffles2 `0/1` calls.
 
@@ -107,13 +107,13 @@ TLDR provides full per-insertion annotation (subfamily, TSD sequence, poly-A len
 
 #### Detection and subfamily concordance
 
-TLDR detects all 200 insertions and correctly classifies the subfamily for all of them. Unlike SVA (where VNTR repetitiveness limits PASS assembly to 26% of calls), Alu insertions are compact and low-complexity relative to the consensus, allowing TLDR to assemble and annotate every insertion.
+TLDR detects all 200 insertions and correctly classifies the subfamily for all of them.
 
 The one unmatched TLDR call is a false positive (no corresponding craftSV truth entry within ±50 bp).
 
 #### TSD and poly-A
 
-Of the 200 matched insertions, 8 TSDs were flagged as bleed-in artefacts (TSD > 30 bp), leaving 192 evaluable. Among those, 179/192 (93%) matched. Binary poly-A detection (any poly-A in the assembled consensus) succeeds for 177/200 (89%); the 23 failures are cases where TLDR's consensus assembly truncates before the poly-A tail. Poly-A length concordance within ±3 bp is 148/200 (74%), reflecting inherent fuzziness in measuring soft-clipped poly-A boundaries.
+Of the 200 matched insertions, 8 TSDs were flagged as bleed-in artefacts (TSD > 30 bp), leaving 192 evaluable. Among those, 179/192 (93%) matched. Binary poly-A detection (any poly-A in the assembled consensus) succeeds for 177/200 (89%). Poly-A length concordance within ±3 bp is 148/200 (74%).
 
 ### MEI caller — xTEA
 
@@ -127,8 +127,8 @@ Of the 200 matched insertions, 8 TSDs were flagged as bleed-in artefacts (TSD > 
 
 #### Missed insertions
 
-All 200 Alu insertions simulated by craftSV are full-length (retained fraction = 1.000) — the Alu mechanism does not simulate 5′ truncation. The 7 missed insertions therefore cannot be attributed to truncation. All misses are positional: xTEA's clip-read assembly either fails to reach minimum coverage at those loci or is confounded by local sequence context. Detection is slightly uneven across subfamilies: AluYa5 49/50 (98%), AluYa8 50/50 (100%), AluYb8 48/50 (96%), AluYb9 46/50 (92%).
+All 200 Alu insertions simulated by craftSV are full-length (retained fraction = 1.000) — the Alu mechanism does not simulate 5′ truncation. Detection is slightly uneven across subfamilies: AluYa5 49/50 (98%), AluYa8 50/50 (100%), AluYb8 48/50 (96%), AluYb9 46/50 (92%).
 
 #### TSD
 
-xTEA attempts TSD detection via clip-read analysis at the insertion breakpoint. The 26% success rate (51/193) is substantially lower than TLDR's 93% on evaluable calls. Since all Alu insertions are full-length and compact, the lower TSD rate is not explained by size-related assembly failure; it likely reflects the clip-read approach being less precise than TLDR's consensus-assembly boundary estimation for short (~10–15 bp) TSDs.
+xTEA attempts TSD detection via clip-read analysis at the insertion breakpoint. The 26% success rate (51/193) is substantially lower than TLDR's 93% on evaluable calls.

@@ -104,9 +104,9 @@ Evaluated with Truvari v5.4.0 (`--refdist 500 --pctseq 0.7 --pctsize 0.7 --no-re
 | F1 | 0.957 |
 | Genotype concordance | 0.966 |
 
-Better recall than L1 (0.900) but lower than Alu (0.975). SVA insertions are large (median ~1–4 kb), making them harder to span than Alu but more size-consistent than L1 whose truncation produces a wider range (~60 bp–6 kb).
+Better recall than L1 (0.900) but lower than Alu (0.975).
 
-**Genotype note:** GT concordance is 0.966 (not 1.0). The GT matrix shows 6 calls where Sniffles2 returned homozygous `1/1` where the truth is heterozygous — (0,1)→(1,1):2 and (1,0)→(1,1):4. At these loci, reads from both haplotypes likely pile up at the SVA insertion site due to VNTR repetitiveness, causing Sniffles2 to call a homozygous insertion. The remaining 173/179 matched calls report unphased `0/1`, consistent with Sniffles2's standard behaviour.
+**Genotype note:** GT concordance is 0.966 (not 1.0). The GT matrix shows 6 calls where Sniffles2 returned homozygous `1/1` where the truth is heterozygous — (0,1)→(1,1):2 and (1,0)→(1,1):4. The remaining 173/179 matched calls report unphased `0/1`, consistent with Sniffles2's standard behaviour.
 
 ### MEI callers — annotation capabilities
 
@@ -129,7 +129,7 @@ TLDR provides richer per-insertion annotation (subfamily, TSD sequence, poly-A l
 
 All 140 subfamily mismatches report `NA` (not a wrong subfamily label). The 49 correctly classified insertions correspond almost exactly to the 49 TLDR `PASS`-filtered calls: TLDR assigns a subfamily only when it passes its internal assembly and alignment filters, so the filter is the gating factor.
 
-The low pass rate (49/189 = 26%) is driven by the VNTR domain. SVA's VNTR consists of tandemly repeated 49 bp units (7–52 copies; 343–2548 bp), making consensus assembly and TE alignment difficult for TLDR. Insertions that pass tend to have lower retained fractions (mean ~39% of the element body), retaining primarily the SINE-R and partial VNTR region — the most distinctive and alignment-friendly portion. Insertions with higher retained fractions (mean ~66%) include more of the repetitive VNTR core, which impairs TLDR's consensus assembly. This non-monotonic truncation effect mirrors the pattern observed in the L1 benchmark.
+The low pass rate (49/189 = 26%) is driven by the VNTR domain. SVA's VNTR consists of tandemly repeated 49 bp units (7–52 copies; 343–2548 bp), making consensus assembly and TE alignment difficult for TLDR. Insertions that pass tend to have lower retained fractions (mean ~39% of the element body); insertions that fail have higher retained fractions (mean ~66%).
 
 #### TSD and poly-A
 
@@ -147,10 +147,10 @@ Of the 189 matched insertions, 87 had no TSD reported by TLDR and 35 were flagge
 
 #### Truncation failure mode
 
-xTEA's misses (14 insertions) show a different pattern from TLDR. Detected insertions have a mean retained fraction of 0.585; missed insertions have a lower mean of 0.455, but three full-length insertions (retained fraction = 1.0) are also missed. This suggests a **U-shaped failure pattern**: very short insertions fall below xTEA's minimum recoverable length, while full-length SVA insertions (~3–5 kb with maximal VNTR) are too large for reliable clip-read assembly. TLDR's failure mode is mid-truncation (the VNTR core impairs consensus alignment); xTEA's failure mode is size extremes. The two tools fail on largely non-overlapping subsets.
+xTEA's misses (14 insertions) show a different pattern from TLDR. Detected insertions have a mean retained fraction of 0.585; missed insertions have a lower mean of 0.455, but three full-length insertions (retained fraction = 1.0) are also missed.
 
 Detection is uniform across all six subfamilies (SVA_A 88%, SVA_B 96%, SVA_C 88%, SVA_D 93%, SVA_E 93%, SVA_F 98%), unlike TLDR where all non-PASS calls return `NA` regardless of subfamily.
 
 #### TSD
 
-xTEA attempts TSD detection via clip-read analysis at the insertion breakpoint. The 17% success rate (31/181) is substantially lower than TLDR's 75% on evaluable calls. The VNTR repetitiveness likely disrupts the clip-read signal at the flanking boundaries, preventing TSD identification for most insertions.
+xTEA attempts TSD detection via clip-read analysis at the insertion breakpoint. The 17% success rate (31/181) is substantially lower than TLDR's 75% on evaluable calls.

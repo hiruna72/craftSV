@@ -1,0 +1,99 @@
+# craftSV — Alu retrotransposition benchmark v2, chr1 only
+#
+# Restricts subfamilies to those present in TLDR's teref.human.fa:
+#   AluYa5, AluYb8, AluYb9, AluYa8
+# This allows unambiguous subfamily concordance evaluation.
+#
+# Counts maintain the same relative activity ordering as chr1_alu run.
+# AluYb9 and AluYa8 added at similar counts to AluYb8/AluYa5.
+
+genome:
+  path: /genome/chm13v2.0.fa
+  build: T2T-CHM13
+  index_dir: /data/hirsam/data_craftsv/T2Tchm13/index
+
+element_db: /data/hirsam/craftSV/craftsv/data/element_db
+repeat_loci_catalog: /data/hirsam/data_craftsv/T2Tchm13/repeat_catalogue/chm13.v2.slim.tsv
+
+output_dir: /data/hirsam/data_craftsv/chr1_alu_l1_sva_tr_sv/output_craftsv
+allowed_chromosomes: [chr1]
+min_en_site_quality: 0.833  # at most 1 mismatch
+seed: 42
+
+on_capacity_exceeded: reduce
+
+svs:
+  # AluYa5 — most active young subfamily
+  - type: retrotransposition_alu
+    count: 50
+    haplotype: random
+    subfamily: AluYa5
+
+  # AluYb8 — similarly active to AluYa5
+  - type: retrotransposition_alu
+    count: 50
+    haplotype: random
+    subfamily: AluYb8
+
+  # AluYb9 — closely related to AluYb8, similarly active
+  - type: retrotransposition_alu
+    count: 50
+    haplotype: random
+    subfamily: AluYb9
+
+  # AluYa8 — closely related to AluYa5, similarly active
+  - type: retrotransposition_alu
+    count: 50
+    haplotype: random
+    subfamily: AluYa8
+  # L1HS — youngest, most active; maps to TLDR's L1Ta (full evaluation)
+  - type: retrotransposition_l1
+    count: 30
+    haplotype: random
+    subfamily: L1HS
+
+  # L1PA3 — slightly older; not in TLDR reference (subfamily mismatch expected)
+  - type: retrotransposition_l1
+    count: 20
+    haplotype: random
+    subfamily: L1PA3
+  
+  - type: retrotransposition_sva
+    count: 40
+    haplotype: random
+    subfamily: SVA_D          # youngest; most actively mobile in humans
+  
+  - type: retrotransposition_sva
+    count: 40
+    haplotype: random
+    subfamily: SVA_F
+
+  - type: retrotransposition_sva
+    count: 40
+    haplotype: random
+    subfamily: SVA_E
+
+  - type: retrotransposition_sva
+    count: 25
+    haplotype: random
+    subfamily: SVA_C
+
+  - type: retrotransposition_sva
+    count: 25
+    haplotype: random
+    subfamily: SVA_B
+
+  - type: retrotransposition_sva
+    count: 25
+    haplotype: random
+    subfamily: SVA_A
+
+  - type: tandem_repeat_expansion
+    count: 200
+    haplotype: random
+    min_svlen: 50
+
+  - type: tandem_repeat_contraction
+    count: 100
+    haplotype: random
+    min_svlen: 50
