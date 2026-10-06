@@ -27,3 +27,5 @@ docs/basic
 # __pycache__ folders
 __pycache__/
 tests/realdata_test
+tests/svscanner_tldr
+tests/chm13_chr1_tests

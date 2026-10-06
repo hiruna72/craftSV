@@ -23,6 +23,7 @@ from typing import Any
 import yaml
 
 from craftsv.config.schema import ExplicitEntry, MechanismType
+from craftsv.mechanisms.primitives.stochastic import DistributionSpec
 from craftsv.validation.types import Severity, ValidationResult
 
 
@@ -89,8 +90,27 @@ def _check_entry_params(
 
         param_type = spec.get("type")
 
-        # Distribution specs are internal to the mechanism — never user-supplied.
+        # Distribution specs are internal to the mechanism unless the YAML
+        # marks them user_overridable; then a user value is validated here.
         if param_type == "distribution":
+            if name in entry.params:
+                if spec.get("user_overridable"):
+                    try:
+                        DistributionSpec.from_user(entry.params[name], spec)
+                    except ValueError as exc:
+                        result.add(
+                            Severity.ERROR,
+                            "param_distribution_invalid",
+                            f"{entry.id}: parameter '{name}': {exc}."
+                        )
+                else:
+                    result.add(
+                        Severity.WARNING,
+                        "param_not_overridable",
+                        f"{entry.id}: parameter '{name}' is a fixed distribution "
+                        f"of mechanism '{entry.type.value}' and cannot be "
+                        f"overridden; the value will be ignored."
+                    )
             continue
 
         if name not in entry.params:

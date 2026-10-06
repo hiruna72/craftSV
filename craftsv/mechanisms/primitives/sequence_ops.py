@@ -371,3 +371,40 @@ def extract_at_site(
         )
 
     return genome.fetch(chrom, start, end)
+
+def random_sequence(length: int, gc: float, rng: random.Random) -> str:
+    """Return a random DNA sequence of ``length`` bases at GC fraction ``gc``.
+
+    Each base is drawn independently: G and C with probability gc/2 each,
+    A and T with probability (1 - gc)/2 each. No CpG depletion or other
+    dinucleotide structure is modelled. Used by random_insertion as a
+    negative-control sequence.
+
+    >>> import random
+    >>> len(random_sequence(10, 0.41, random.Random(0)))
+    10
+    """
+    length = int(length)
+    gc = float(gc)
+    if length < 0:
+        raise ValueError(f"random_sequence: length must be >= 0, got {length}")
+    if not 0.0 <= gc <= 1.0:
+        raise ValueError(f"random_sequence: gc must be in [0, 1], got {gc}")
+    if length == 0:
+        return ""
+    at, cg = (1.0 - gc) / 2.0, gc / 2.0
+    return "".join(rng.choices("ACGT", weights=(at, cg, cg, at), k=length))
+
+
+def gc_fraction(sequence: str) -> float:
+    """Return the fraction of G/C bases in ``sequence`` (case-insensitive).
+
+    Returns 0.0 for an empty sequence.
+
+    >>> gc_fraction("ATGC")
+    0.5
+    """
+    if not sequence:
+        return 0.0
+    seq = sequence.upper()
+    return (seq.count("G") + seq.count("C")) / len(seq)

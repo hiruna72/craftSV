@@ -13,6 +13,7 @@ Three operations are defined here:
 Distribution families supported (matching the mechanism YAML spec):
 
     uniform      requires: min, max
+    loguniform   requires: min, max (min > 0)   log-uniform: uniform in log space
     normal       requires: mean, sd   optional: min, max  (used for clamping)
     exponential  requires: mean       optional: max       (used for clamping)
 """
@@ -45,7 +46,7 @@ class DistributionSpec:
     All numeric fields are stored as float internally; ``sample_integer``
     converts the final draw to int.
     """
-    family: Literal["uniform", "normal", "exponential"]
+    family: Literal["uniform", "loguniform", "normal", "exponential"]
     mean:   Optional[float] = None
     sd:     Optional[float] = None
     min:    Optional[float] = None
@@ -61,6 +62,18 @@ class DistributionSpec:
             if self.min > self.max:
                 raise ValueError(
                     f"uniform distribution: min ({self.min}) > max ({self.max})"
+                )
+
+        elif self.family == "loguniform":
+            if self.min is None or self.max is None:
+                raise ValueError("loguniform distribution requires both min and max")
+            if self.min <= 0:
+                raise ValueError(
+                    f"loguniform distribution: min must be > 0, got {self.min}"
+                )
+            if self.min > self.max:
+                raise ValueError(
+                    f"loguniform distribution: min ({self.min}) > max ({self.max})"
                 )
 
         elif self.family == "normal":
@@ -92,6 +105,93 @@ class DistributionSpec:
             max=d.get("max"),
         )
 
+    @classmethod
+    def from_user(cls, value: object, default: dict) -> DistributionSpec:
+        """Build a spec from a user-supplied config value.
+
+        Used for distribution parameters the mechanism YAML marks
+        ``user_overridable``. Accepted forms:
+
+          [min, max]            shorthand; keeps the family declared in the
+                                mechanism YAML (``default``), which must be
+                                uniform or loguniform
+          {family: ..., ...}    full spec (keys: family, mean, sd, min, max)
+
+        If ``default`` declares ``min_allowed``, the result must set ``min`` to
+        at least that value, so no draw can fall below it (e.g. a size of 0 or
+        a negative size from an unbounded normal/exponential).
+
+        Raises ValueError with a user-readable message on anything else.
+        """
+        spec = cls._parse_user(value, default)
+        floor = default.get("min_allowed")
+        if floor is not None and (spec.min is None or spec.min < floor):
+            got = "is not set" if spec.min is None else f"is {spec.min:g}"
+            raise ValueError(
+                f"'min' must be set and >= {floor:g} (it {got}); "
+                f"add e.g. 'min: {floor:g}' to the distribution"
+            )
+        return spec
+
+    @classmethod
+    def _parse_user(cls, value: object, default: dict) -> DistributionSpec:
+        if isinstance(value, DistributionSpec):
+            return value
+
+        if isinstance(value, (list, tuple)):
+            family = default.get("family")
+            if family not in ("uniform", "loguniform"):
+                raise ValueError(
+                    f"shorthand [min, max] is only valid for uniform/loguniform "
+                    f"parameters (this one is {family!r}); use a full "
+                    f"distribution mapping instead"
+                )
+            if len(value) != 2:
+                raise ValueError(
+                    f"shorthand must be [min, max], got {len(value)} values"
+                )
+            return cls(
+                family=family,
+                min=_as_number("min", value[0]),
+                max=_as_number("max", value[1]),
+            )
+
+        if isinstance(value, dict):
+            allowed = {"family", "mean", "sd", "min", "max"}
+            unknown = sorted(set(value) - allowed)
+            if unknown:
+                raise ValueError(
+                    f"unknown distribution key(s) {unknown}; allowed: {sorted(allowed)}"
+                )
+            if "family" not in value:
+                raise ValueError("distribution mapping requires 'family'")
+            if value["family"] not in _FAMILIES:
+                raise ValueError(
+                    f"unknown distribution family {value['family']!r}; "
+                    f"expected one of {list(_FAMILIES)}"
+                )
+            return cls(
+                family=value["family"],
+                **{
+                    k: _as_number(k, value[k])
+                    for k in ("mean", "sd", "min", "max")
+                    if value.get(k) is not None
+                },
+            )
+
+        raise ValueError(
+            f"expected [min, max] or a distribution mapping, got {value!r}"
+        )
+
+
+_FAMILIES = ("uniform", "loguniform", "normal", "exponential")
+
+
+def _as_number(name: str, value: object) -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError(f"'{name}' must be a number, got {value!r}")
+    return float(value)
+
 
 # ---------------------------------------------------------------------------
 # Sampling helpers
@@ -101,6 +201,9 @@ def _draw_float(spec: DistributionSpec, rng: random.Random) -> float:
     """Draw an unclamped float sample from the given distribution."""
     if spec.family == "uniform":
         return rng.uniform(spec.min, spec.max)  # type: ignore[arg-type]
+
+    if spec.family == "loguniform":
+        return math.exp(rng.uniform(math.log(spec.min), math.log(spec.max)))  # type: ignore[arg-type]
 
     if spec.family == "normal":
         return rng.gauss(spec.mean, spec.sd)    # type: ignore[arg-type]
@@ -135,8 +238,9 @@ def sample_float(spec: DistributionSpec, rng: random.Random) -> float:
     True
     """
     raw = _draw_float(spec, rng)
-    return _clamp(raw, spec.min if spec.family != "uniform" else None,
-                       spec.max if spec.family != "uniform" else None)
+    bounded = spec.family in ("uniform", "loguniform")   # draw already in [min, max]
+    return _clamp(raw, None if bounded else spec.min,
+                       None if bounded else spec.max)
 
 
 def sample_integer(spec: DistributionSpec, rng: random.Random) -> int:
@@ -144,7 +248,8 @@ def sample_integer(spec: DistributionSpec, rng: random.Random) -> int:
 
     For uniform distributions ``min`` and ``max`` are inclusive endpoints and
     the draw is exact (no float rounding). For normal and exponential the
-    float sample is rounded to the nearest integer, then clamped.
+    float sample is rounded to the nearest integer, then clamped (loguniform
+    is drawn inside [min, max] and only rounded).
 
     Examples from the mechanism YAML:
 
@@ -163,7 +268,7 @@ def sample_integer(spec: DistributionSpec, rng: random.Random) -> int:
 
     raw = _draw_float(spec, rng)
     clamped = _clamp(raw, spec.min, spec.max)
-    return int(round(clamped))
+    return int(round(clamped))   # loguniform: draw is already within [min, max]
 
 
 def sample_uniform(min: float, max: float, rng: random.Random) -> float:

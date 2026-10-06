@@ -60,6 +60,8 @@ _ID_TAGS: dict[MechanismType, tuple[str, str]] = {
     MechanismType.NAHR_TRANSLOCATION:      ("NAHR",  "BND"),
     MechanismType.TANDEM_REPEAT_EXPANSION:   ("TREXP", "INS"),
     MechanismType.TANDEM_REPEAT_CONTRACTION: ("TRCON", "DEL"),
+    MechanismType.RANDOM_INSERTION:          ("RNDINS", "INS"),
+    MechanismType.RANDOM_DELETION:           ("RNDDEL", "DEL"),
 }
 
 

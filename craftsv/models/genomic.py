@@ -95,6 +95,22 @@ class RepeatLocus:
 
 
 @dataclass(frozen=True)
+class RandomRegion:
+    """A genomic region from which random_insertion / random_deletion sample a position.
+
+    Either a whole chromosome or an interval of the global random_regions_bed.
+    start is 0-based, end is 0-based exclusive.
+    """
+    chrom: str
+    start: int
+    end:   int
+
+    @property
+    def length(self) -> int:
+        return self.end - self.start
+
+
+@dataclass(frozen=True)
 class ElementInfo:
     """A mobile element or segmental duplication instance in the reference."""
     id:         str

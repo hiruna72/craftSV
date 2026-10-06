@@ -164,3 +164,31 @@ class TestDistributionParamsNotChecked:
         required_errors = [e for e in result.errors if e.check == "param_required"]
         names = [e.message for e in required_errors]
         assert not any("poly_a_length" in n or "tsd_length" in n for n in names)
+
+
+class TestRandomMechanisms:
+    def _rnd(self, mtype, **params):
+        return ExplicitEntry(id="craftSV.RNDINS.INS.001", type=mtype,
+                             haplotype=1, **params)
+
+    def test_no_params_valid(self):
+        r = validate_config([self._rnd(MechanismType.RANDOM_INSERTION)])
+        assert not r.issues
+
+    def test_size_and_gc_valid(self):
+        r = validate_config([self._rnd(MechanismType.RANDOM_INSERTION,
+                                       size=[100, 2000], gc=0.5)])
+        assert not r.issues
+
+    def test_bad_size_is_error(self):
+        r = validate_config([self._rnd(MechanismType.RANDOM_INSERTION, size=[2000, 100])])
+        assert r.has_errors
+
+    def test_deletion_inherits_size_parameter(self):
+        # size is declared only in random_insertion.yaml; deletion must see it.
+        r = validate_config([self._rnd(MechanismType.RANDOM_DELETION, size=[100, 2000])])
+        assert not r.issues
+
+    def test_unknown_param_warns(self):
+        r = validate_config([self._rnd(MechanismType.RANDOM_INSERTION, motif="ACGT")])
+        assert [i.check for i in r.issues] == ["param_unknown"]

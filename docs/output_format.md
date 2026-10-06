@@ -79,8 +79,9 @@ reference) at the event site.
 
 | SV class | `ref_span` | Notes |
 |----------|-----------|-------|
-| All insertions (TPRT, TR expansion) | `0` | Point insertion; no reference bases removed. Inserted sequence size = `len(sequence)`. |
+| All insertions (TPRT, TR expansion, random insertion) | `0` | Point insertion; no reference bases removed. Inserted sequence size = `len(sequence)`. |
 | Tandem repeat contraction | deleted bp | `floor(motif_length × delta_copies)`, min 1 |
+| Random deletion | deleted bp | Sampled `size`, bounded by the sampling region |
 | NAHR deletion | deleted bp | Reference bases removed |
 | NAHR inversion / duplication | spanned bp | Reference bases inverted / duplicated |
 | Translocation | `null` | Not applicable |
@@ -143,6 +144,26 @@ All fields from tandem repeat expansion, plus:
 | `delta_copies` | float | Copies removed (`ref_copies − new_copies`) |
 | `deletion_length` | int | Reference bases deleted (`floor(motif_length × delta_copies)`, min 1). Equals `ref_span`. |
 
+### Random insertion (`random_insertion`)
+
+| Key | Type | Description |
+|-----|------|-------------|
+| `mechanism` | string | `"random_insertion"` |
+| `length` | int | Inserted length in bp (equals `len(sequence)`) |
+| `gc_requested` | float | Target GC fraction of the inserted sequence (`gc` parameter) |
+| `gc_observed` | float | Realised GC fraction of `sequence` |
+| `region_start`, `region_end` | int | Sampling region the position was drawn from (0-based half-open): a whole chromosome, or a `random_regions_bed` interval |
+
+### Random deletion (`random_deletion`)
+
+| Key | Type | Description |
+|-----|------|-------------|
+| `mechanism` | string | `"random_deletion"` |
+| `length` | int | Deleted length in bp (equals `ref_span`) |
+| `region_start`, `region_end` | int | Sampling region the deleted span lies inside |
+
+Failed random SVs carry `reason` `max_attempts_exceeded: N draws (a regions too small for the minimum size, b blocked by reserved intervals)`, or `no_regions_for_random_sampling` when no usable region exists (e.g. `random_regions_bed` has no interval on an allowed chromosome).
+
 ---
 
 ## VCF (`truth.vcf` / `truth.vcf.gz`)
@@ -165,8 +186,22 @@ Phased diploid, single sample column (`SAMPLE`):
 ### ALT alleles
 
 For insertions with a stored sequence: `REF_base + inserted_sequence` (non-symbolic, full
-sequence in the ALT field). `REF_base` is `ref_base_at_nick` from metadata — the single
-reference base at the EN nick position. Symbolic fallback when no sequence is stored:
+sequence in the ALT field). `REF_base` is always the reference base at `POS`
+(0-based `position`), taken from:
+
+1. `ref_base_at_nick` in the metadata (TPRT: the base at the EN nick), else
+2. the reference genome, when `craftsv run` writes the VCF (tandem repeat expansion,
+   `random_insertion`), else
+3. `N` — only when no genome is available (`craftsv generate-vcf` run without `-g`) or the
+   insertion sits at the very end of a contig.
+
+`craftsv generate-vcf -g reference.fa` supplies the genome, so it writes the same records as
+`craftsv run` (real `REF` bases, deletion `REF`/`ALT` sequences, `##contig` lengths). Without
+`-g` it prints a warning and writes `N` / `<DEL>` placeholders. It refuses a reference that
+lacks a contig used by the JSON, or whose contigs are shorter than the SV positions.
+
+VCF files written by craftSV before v0.5.0 have `REF = N` for tandem repeat expansion
+insertions. Symbolic fallback when no sequence is stored:
 
 | Version | Fallback ALT |
 |---------|-------------|

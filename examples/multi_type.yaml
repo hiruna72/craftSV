@@ -7,7 +7,8 @@
 #
 # NOTE: retrotransposition_alu, retrotransposition_l1, retrotransposition_sva,
 #       tandem_repeat_expansion, and tandem_repeat_contraction are fully
-#       implemented. NAHR types are stubs (Cycle 11).
+#       implemented. NAHR types are stubs (Cycle 11). random_insertion and
+#       random_deletion are control mechanisms (v0.5.0).
 #       See `craftsv list-mechanisms` for current status.
 #
 # Usage:
@@ -41,6 +42,13 @@ on_capacity_exceeded: reduce
 # Restrict EN site selection to specific genomic intervals (optional).
 # Standard BED format (0-based half-open). AND-combined with all other filters.
 # allowed_regions_bed: /path/to/centromeres.bed
+
+# Restrict random_insertion / random_deletion to specific genomic intervals
+# (optional). Standard BED (0-based half-open); intervals are weighted by
+# length and positions are sampled inside them. Applies to ALL random_*
+# entries; independent of allowed_regions_bed (EN sites). Omit to sample from
+# the whole genome (restricted by allowed_chromosomes).
+# random_regions_bed: /path/to/regions.bed
 
 svs:
   # --- TPRT (target-primed reverse transcription) ---
@@ -104,3 +112,21 @@ svs:
   - type: tandem_repeat_contraction
     count: 10
     haplotype: random
+
+  # --- Random insertion / deletion (negative controls) ---
+  # Model no biology: random sequence at a random position / random deletion.
+  # Size IS a user parameter here: log-uniform [50, 10000] bp by default;
+  # override with `size: [min, max]` (log-uniform) or a full distribution
+  # mapping. `gc` sets the GC fraction of inserted sequence (default 0.41).
+  # No N-awareness: T2T-CHM13 is recommended; on GRCh38 sites may hit N bases.
+
+  - type: random_insertion
+    count: 10
+    haplotype: random
+    size: [100, 5000]
+    gc: 0.41
+
+  - type: random_deletion
+    count: 10
+    haplotype: random
+    size: [100, 5000]

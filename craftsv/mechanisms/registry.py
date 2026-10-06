@@ -63,19 +63,24 @@ class OperationRegistry:
             scale_int,
             select_crossover,
             subtract_float,
+            region_usable_span,
+            sample_position_in_region,
             subtract_int,
         )
         from craftsv.mechanisms.primitives.genome_scanning import (
             scan_element_pairs,
             scan_motif,
+            select_random_region,
             select_repeat_locus,
         )
         from craftsv.mechanisms.primitives.sequence_ops import (
             concatenate,
             extract_at_site,
+            gc_fraction,
             invert_5prime_segment,
             load_consensus,
             repeat_base,
+            random_sequence,
             repeat_unit,
             replicate_with_errors,
             reverse_complement,
@@ -94,6 +99,8 @@ class OperationRegistry:
         reg.register("extract_at_site",       extract_at_site)
         reg.register("invert_5prime_segment", invert_5prime_segment)
         reg.register("load_consensus",        load_consensus)
+        reg.register("gc_fraction",           gc_fraction)
+        reg.register("random_sequence",       random_sequence)
         reg.register("repeat_base",           repeat_base)
         reg.register("repeat_unit",           repeat_unit)
         reg.register("replicate_with_errors", replicate_with_errors)
@@ -114,6 +121,8 @@ class OperationRegistry:
         reg.register("scale_int",             scale_int)
         reg.register("subtract_float",        subtract_float)
         reg.register("subtract_int",          subtract_int)
+        reg.register("region_usable_span",    region_usable_span)
+        reg.register("sample_position_in_region", sample_position_in_region)
         reg.register("insert_at_locus",       insert_at_locus)
         reg.register("select_crossover",      select_crossover)
 
@@ -121,5 +130,6 @@ class OperationRegistry:
         reg.register("scan_motif",            scan_motif)
         reg.register("scan_element_pairs",    scan_element_pairs)
         reg.register("select_repeat_locus",   select_repeat_locus)
+        reg.register("select_random_region",  select_random_region)
 
         return reg

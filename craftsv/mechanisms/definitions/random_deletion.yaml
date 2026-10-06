@@ -1,0 +1,65 @@
+mechanism: random_deletion
+version: "1.0"
+inherits: random_insertion
+description: >
+  Random deletion at a random position. A control mechanism: it models no
+  biological process, so the breakpoints carry no microhomology, no repeat
+  context and no junction features. Detection tools and annotators should
+  report a deletion with no mechanism-specific classification.
+
+  Inherits from random_insertion, replacing the length and position steps
+  and the output block (same pattern as tandem_repeat_contraction). The
+  sequence steps inherited from the insertion still run but their results are
+  not used.
+
+  Size: drawn from the same `size` distribution (default log-uniform
+  [50, 10000] bp, user-overridable), with its maximum lowered to the usable
+  span of the chosen region, so the deleted interval always fits inside the
+  region. With the global `random_regions_bed` the whole deleted span
+  therefore stays inside one BED interval. Consequence: in short regions the
+  realised size distribution is truncated and skews smaller than the nominal
+  one. For whole-genome sampling the truncation has no effect. The
+  coordinator rejects regions whose usable span is below the minimum of
+  `size`, drawing another region.
+
+  No N-awareness: the span may include N bases in assemblies that contain
+  them (e.g. GRCh38). T2T-CHM13 is recommended.
+
+  The `gc` parameter is inherited but unused (no sequence is inserted).
+
+  Output: a deletion of `length` bp starting at `position`. VCF POS is the
+  1-based anchor base immediately before the deletion; REF is anchor + deleted
+  bases; ALT is the anchor base.
+
+additional_steps:
+  - name: length
+    operation: identity
+    input:
+      sample_from: ${parameters.size}
+      max: ${usable_span}
+    description: >
+      Deleted length in bp: drawn from the size distribution with its maximum
+      lowered to usable_span, so the span fits inside the region.
+
+  - name: position
+    operation: sample_position_in_region
+    region_start: ${target_region.start}
+    region_end: ${target_region.end}
+    span: ${length}
+    description: >
+      0-based start of the deleted span, drawn uniformly so that
+      [position, position + length) lies inside the region. At least 1 so a
+      reference anchor base exists. Always satisfiable because length is
+      bounded by usable_span.
+
+output:
+  type: deletion
+  chrom:    ${target_region.chrom}
+  position: ${position}
+  ref_span: ${length}
+  sequence: ""
+  metadata:
+    mechanism:     random_deletion
+    length:        ${length}
+    region_start:  ${target_region.start}
+    region_end:    ${target_region.end}

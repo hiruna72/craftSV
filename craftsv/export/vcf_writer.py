@@ -9,9 +9,14 @@ ALT alleles for insertions
 --------------------------
 When the inserted sequence is stored in the JSON (all placed SVs), the full
 sequence is written as a non-symbolic ALT: REF_anchor + inserted_sequence.
-The REF anchor is tsd_sequence[0], which is the reference base at the EN
-cleavage site.  Symbolic alleles (<INS>, <INS:ME:ALU>, …) are used only as
-a fallback when no sequence is present.
+The REF anchor is the reference base at POS, taken in order from:
+  1. metadata ref_base_at_nick (TPRT: the base at the EN nick)
+  2. the genome, when one is supplied to write_vcf() (TR expansion, random
+     insertion, and any other mechanism that records no anchor)
+  3. tsd_sequence[0] (older JSON), then "N" when nothing else is available
+     (no genome, or an insertion at the very end of a contig).
+Symbolic alleles (<INS>, <INS:ME:ALU>, …) are used only as a fallback when
+no sequence is present.
 
 ALT alleles for deletions
 --------------------------
@@ -232,6 +237,18 @@ def _record_to_vcf_lines(rec: dict, vcf_version: str, *, genome=None) -> list[st
     return []
 
 
+def _reference_base(genome, chrom: str, pos0: int) -> str | None:
+    """Return the reference base at 0-based *pos0*, or None if it cannot be read.
+
+    None (→ the caller's "N" fallback) covers an insertion placed at the very
+    end of a contig, where no base exists at `position`.
+    """
+    try:
+        return genome.fetch(chrom, pos0, pos0 + 1) or None
+    except (ValueError, KeyError):
+        return None
+
+
 def _single_locus_line(rec: dict, vcf_version: str, *, genome=None) -> str:
     chrom     = rec["chrom"]
     vcf_pos   = rec["position"] + 1      # 0-based → 1-based (insertions)
@@ -252,6 +269,11 @@ def _single_locus_line(rec: dict, vcf_version: str, *, genome=None) -> str:
             # for antisense the TSD is upstream so tsd_sequence[0] is wrong.
             # ref_base_at_nick is always the 1-bp reference base at the nick.
             ref_base = meta.get("ref_base_at_nick")
+            if not ref_base and genome is not None:
+                # No recorded anchor (TR expansion, random insertion): the VCF
+                # REF must still be the reference base at POS, i.e. 0-based
+                # base `position`.
+                ref_base = _reference_base(genome, chrom, rec["position"])
             if not ref_base:
                 tsd_seq  = meta.get("tsd_sequence") or ""
                 ref_base = tsd_seq[0] if tsd_seq else "N"

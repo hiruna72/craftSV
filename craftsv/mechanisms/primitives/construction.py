@@ -8,6 +8,8 @@ All functions here are stubs. Full implementation is part of Cycle 3
 
 from __future__ import annotations
 
+import random
+
 from craftsv.models.genomic import Alignment, CrossoverPoint, DeletionInterval, ElementPair, Locus
 
 
@@ -114,3 +116,36 @@ def divide_float(value: float, divisor: float) -> float:
     if float(divisor) == 0.0:
         raise ValueError(f"divide_float: divisor is 0")
     return float(value) / float(divisor)
+
+
+def region_usable_span(region_start: int, region_end: int) -> int:
+    """Return the bases of a region available for a span: end - max(start, 1).
+
+    Position 0 is excluded because a deletion needs an anchor base before the
+    span. Used by random_deletion to bound the sampled size.
+    """
+    return int(region_end) - max(int(region_start), 1)
+
+
+def sample_position_in_region(
+    region_start: int,
+    region_end:   int,
+    span:         int,
+    rng:          random.Random,
+) -> int:
+    """Draw a 0-based start so that [start, start + span) lies inside the region.
+
+    start is at least 1 (anchor base before a deletion) and, for span 0
+    (insertion), at most region_end - 1. Uniform over the valid starts.
+
+    Raises ValueError if the region has no valid start for this span; the
+    coordinator and the size bound in random_deletion prevent that.
+    """
+    lo = max(int(region_start), 1)
+    hi = int(region_end) - max(int(span), 1)
+    if hi < lo:
+        raise ValueError(
+            f"sample_position_in_region: no valid start for span {span} in "
+            f"region [{region_start}, {region_end})"
+        )
+    return rng.randint(lo, hi)

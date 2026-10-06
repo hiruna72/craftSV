@@ -1,0 +1,109 @@
+mechanism: random_insertion
+version: "1.0"
+description: >
+  Random-sequence insertion at a random position. A control mechanism: it
+  models no biological process, so the inserted sequence carries none of the
+  hallmarks of the other mechanisms (no TSD, no poly-A tail, no repeat
+  structure). Detection tools and annotators should report an insertion with
+  no mobile-element or tandem-repeat classification.
+
+  Unlike the biological mechanisms, size IS a user parameter: there is no
+  process to derive it from. The default is log-uniform over [50, 10000] bp
+  and may be overridden per SV entry (see `size`).
+
+  Site selection: the coordinator supplies a region drawn from the allowed
+  chromosomes (length-weighted) or, when the global config option
+  `random_regions_bed` is set, from the BED intervals (length-weighted). The
+  insertion position is then drawn uniformly inside that region. The BED
+  applies to all random_insertion and random_deletion entries in the run and
+  is independent of `allowed_regions_bed` (EN sites) and the TR catalog. No N-awareness: sites may fall on N bases in
+  assemblies that contain them (e.g. GRCh38). T2T-CHM13 is recommended.
+
+  The inserted sequence has independent bases at the requested GC fraction.
+  No CpG depletion or dinucleotide structure is modelled. This is a negative
+  control for repeat annotation, not a model of real unique-sequence
+  insertions.
+
+  Output: a sequence insertion; ref_span is 0. VCF REF is the single
+  reference base at `position`; ALT is REF + the inserted sequence.
+
+parameters:
+  size:
+    type: distribution
+    family: loguniform
+    min: 50
+    max: 10000
+    user_overridable: true
+    min_allowed: 1
+    description: >
+      Inserted length in bp. Default log-uniform [50, 10000]. Config accepts
+      the shorthand `size: [min, max]` (log-uniform) or a full distribution
+      dict (family, min, max, mean, sd). A user value must set min >= 1
+      (min_allowed), so normal/exponential overrides need an explicit min.
+  gc:
+    type: float
+    default: 0.41
+    description: >
+      Target GC fraction of the inserted sequence, in [0, 1]. Default 0.41
+      (approximate human genome average). Bases are drawn independently.
+
+steps:
+  - name: target_region
+    operation: select_random_region
+    description: >
+      Coordinator pre-populates this step with a RandomRegion (chrom, start,
+      end; 0-based half-open) drawn from the allowed chromosomes or BED
+      intervals. The select_random_region operation is a pass-through; the
+      executor never calls it directly.
+
+  - name: usable_span
+    operation: region_usable_span
+    region_start: ${target_region.start}
+    region_end: ${target_region.end}
+    description: >
+      Bases in the region available for a span: region_end - max(region_start, 1)
+      (position 0 has no anchor base). Unused for insertions, which never
+      need to fit; the deletion mechanism bounds its size with it.
+
+  - name: length
+    operation: sample_integer
+    spec: ${parameters.size}
+    description: Inserted length in bp, drawn from the size distribution.
+
+  - name: inserted_sequence
+    operation: random_sequence
+    length: ${length}
+    gc: ${parameters.gc}
+    description: >
+      Random sequence of the requested length; each base is G/C with
+      probability gc (split equally) and A/T otherwise.
+
+  - name: position
+    operation: sample_position_in_region
+    region_start: ${target_region.start}
+    region_end: ${target_region.end}
+    span: 0
+    description: >
+      0-based insertion position drawn uniformly within the region, at most
+      region_end - 1. The lower bound of 1 is shared with random_deletion,
+      where position 0 would leave no anchor base before the span. The
+      coordinator skips regions with no such position (usable_span < 1).
+
+  - name: observed_gc
+    operation: gc_fraction
+    sequence: ${inserted_sequence}
+    description: Realised GC fraction of the inserted sequence (for metadata).
+
+output:
+  type: insertion
+  chrom:    ${target_region.chrom}
+  position: ${position}
+  ref_span: 0
+  sequence: ${inserted_sequence}
+  metadata:
+    mechanism:     random_insertion
+    length:        ${length}
+    gc_requested:  ${parameters.gc}
+    gc_observed:   ${observed_gc}
+    region_start:  ${target_region.start}
+    region_end:    ${target_region.end}

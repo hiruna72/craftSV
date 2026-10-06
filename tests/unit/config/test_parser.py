@@ -272,3 +272,39 @@ svs:
         svs = "  - type: tandem_repeat_contraction\n    count: 1\n"
         entries = expand_config(self._tr_cfg(tmp_path, svs))
         assert entries[0].id.startswith("craftSV.TRCON.DEL.")
+
+
+class TestRandomIds:
+    def _cfg(self, tmp_path, svs_block):
+        fa = tmp_path / "g.fa"; fa.touch()
+        p = _write_config(tmp_path, f"""\
+genome:
+  path: {fa}
+  build: unknown
+  index_dir: {tmp_path}/idx
+output_dir: {tmp_path}/out
+seed: 7
+svs:
+{svs_block}""")
+        return load_config(p)
+
+    def test_insertion_tag(self, tmp_path):
+        entries = expand_config(self._cfg(tmp_path, "  - type: random_insertion\n    count: 2\n"))
+        assert [e.id for e in entries] == ["craftSV.RNDINS.INS.001", "craftSV.RNDINS.INS.002"]
+
+    def test_deletion_tag(self, tmp_path):
+        entries = expand_config(self._cfg(tmp_path, "  - type: random_deletion\n    count: 1\n"))
+        assert entries[0].id == "craftSV.RNDDEL.DEL.001"
+
+    def test_params_survive_expansion(self, tmp_path):
+        svs = "  - type: random_insertion\n    count: 1\n    size: [100, 2000]\n    gc: 0.5\n"
+        entry = expand_config(self._cfg(tmp_path, svs))[0]
+        assert entry.params == {"size": [100, 2000], "gc": 0.5}
+
+    def test_params_round_trip_through_expanded_yaml(self, tmp_path):
+        import yaml
+        from craftsv.cli import _entries_to_yaml
+        svs = "  - type: random_deletion\n    count: 1\n    size: [100, 2000]\n"
+        entries = expand_config(self._cfg(tmp_path, svs))
+        back = yaml.safe_load(_entries_to_yaml(entries))["svs"][0]
+        assert back["id"] == "craftSV.RNDDEL.DEL.001" and back["size"] == [100, 2000]

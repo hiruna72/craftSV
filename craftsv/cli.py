@@ -20,8 +20,9 @@ Commands
       Print all available mechanism types with implementation status and
       required parameters.
 
-  craftsv generate-vcf -i INPUT_JSON -o OUTPUT_VCF [--vcf-version 4.2|4.3]
-      Write a VCF from an existing craftsv_output.json.
+  craftsv generate-vcf -i INPUT_JSON -o OUTPUT_VCF [-g REFERENCE_FASTA] [--vcf-version 4.2|4.3]
+      Write a VCF from an existing craftsv_output.json. Pass the reference
+      (-g) to get real REF bases and contig lengths, as `craftsv run` writes.
 
   craftsv generate-bed -i INPUT_JSON -o OUTPUT_BASE
       Write per-haplotype VISOR BED files from an existing craftsv_output.json.
@@ -59,6 +60,7 @@ from craftsv.mechanisms.executor import MechanismExecutor
 from craftsv.mechanisms.registry import OperationRegistry
 from craftsv.placement.coordinator import place_svs
 from craftsv.placement.feasibility import FeasibilityError, assess_feasibility
+from craftsv.placement.random_regions import build_random_region_pool
 
 
 # ---------------------------------------------------------------------------
@@ -156,6 +158,35 @@ def _entries_to_yaml(entries: list) -> str:
         ]
     }
     return yaml.dump(data, sort_keys=False, allow_unicode=True)
+
+
+def _load_random_pool(config, entries: list, genome, allowed_chroms):
+    """Build the random_* sampling pool when the config uses those mechanisms.
+
+    Returns None when no random_insertion / random_deletion entries exist.
+    Whole chromosomes are used unless config.random_regions_bed is set.
+    """
+    from craftsv.placement.feasibility import _RANDOM_TYPES
+    if not any(e.type in _RANDOM_TYPES for e in entries):
+        return None
+    with _stage("Building random sampling regions"):
+        bed = (parse_bed_regions(config.random_regions_bed)
+               if config.random_regions_bed is not None else None)
+        pool = build_random_region_pool(
+            {c: genome.chromosome_length(c) for c in genome.chromosomes},
+            allowed_chroms=allowed_chroms,
+            bed_regions=bed,
+        )
+        source = "BED" if bed is not None else "whole chromosomes"
+        print(f"  {len(pool):,} region(s), {pool.total_bases:,} bp ({source}) ",
+              end="", flush=True, file=sys.stderr)
+    for note in pool.notes:
+        print(f"  warning: {note}", file=sys.stderr)
+    if pool.total_bases == 0:
+        print("  warning: no usable regions for random_insertion / random_deletion "
+              "(check random_regions_bed and allowed_chromosomes); these SVs will "
+              "fail placement.", file=sys.stderr)
+    return pool
 
 
 # ---------------------------------------------------------------------------
@@ -261,6 +292,8 @@ def _cmd_run(args: argparse.Namespace) -> int:
                 end="", flush=True, file=sys.stderr,
             )
 
+    random_pool = _load_random_pool(config, entries, genome, allowed_chroms)
+
     # 5. Feasibility
     try:
         with _stage("Feasibility check"):
@@ -305,6 +338,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
             tr_loci=tr_loci,
             allowed_chroms=allowed_chroms,
             allowed_regions=allowed_regions,
+            random_pool=random_pool,
         )
     n_hap1 = sum(1 for r in result.placed if r.entry.haplotype == 1)
     n_hap2 = sum(1 for r in result.placed if r.entry.haplotype == 2)
@@ -461,6 +495,8 @@ def _cmd_validate(args: argparse.Namespace) -> int:
                 end="", flush=True, file=sys.stderr,
             )
 
+    random_pool = _load_random_pool(config, entries, genome, allowed_chroms)
+
     # 5. Feasibility report
     try:
         with _stage("Feasibility check"):
@@ -478,10 +514,14 @@ def _cmd_validate(args: argparse.Namespace) -> int:
 
     print("\nFeasibility report:", file=sys.stderr)
     for cap in feasibility.classes:
-        status = "OK" if not cap.is_over_capacity else f"REDUCED ({cap.reduction} dropped)"
+        if not cap.checked:
+            status, avail = "not checked", "n/a"
+        else:
+            status = "OK" if not cap.is_over_capacity else f"REDUCED ({cap.reduction} dropped)"
+            avail  = str(cap.available)
         print(
             f"  {cap.label:<20}  requested={cap.requested:>4}  "
-            f"available={cap.available:>6}  adjusted={cap.adjusted:>4}  {status}",
+            f"available={avail:>6}  adjusted={cap.adjusted:>4}  {status}",
             file=sys.stderr,
         )
     for issue in feasibility.issues.warnings:
@@ -551,6 +591,8 @@ _MECHANISM_STATUS: dict[str, tuple[str, list[str]]] = {
     "retrotransposition_sva":    ("live",  ["subfamily"]),
     "tandem_repeat_expansion":   ("live",  []),
     "tandem_repeat_contraction": ("live",  []),
+    "random_insertion":          ("live",  []),
+    "random_deletion":           ("live",  []),
     "nahr_deletion":             ("stub",  []),
     "nahr_inversion":            ("stub",  []),
     "nahr_duplication":          ("stub",  []),
@@ -577,8 +619,68 @@ def _cmd_list_mechanisms(_args: argparse.Namespace) -> int:
 # ---------------------------------------------------------------------------
 
 def _cmd_generate_vcf(args: argparse.Namespace) -> int:
-    with _stage(f"Writing VCF (v{args.vcf_version}) → {args.output}"):
-        write_vcf(args.input, args.output, vcf_version=args.vcf_version)
+    genome = None
+    contig_lengths = None
+    if args.genome:
+        from craftsv.export.json_writer import load_json
+        from craftsv.genome.loader import FastaGenome
+
+        genome_path = Path(args.genome)
+        if not genome_path.exists():
+            print(f"Genome FASTA not found: {genome_path}", file=sys.stderr)
+            return 1
+        genome = FastaGenome(genome_path)
+        contig_lengths = {c: genome.chromosome_length(c) for c in genome.chromosomes}
+
+        # A reference that does not match the JSON would otherwise surface as a
+        # bare KeyError / ValueError from the first failed fetch.
+        used: set[str] = set()
+        beyond: list[str] = []
+        for rec in load_json(args.input):
+            if rec.get("status") != "placed":
+                continue
+            if rec.get("chrom"):
+                used.add(rec["chrom"])
+                end = rec["position"] + (rec.get("ref_span") or 0)
+                if end > contig_lengths.get(rec["chrom"], end):
+                    beyond.append(rec["id"])
+            for bp in (rec.get("breakpoint_a"), rec.get("breakpoint_b")):
+                if bp:                      # translocations only; None otherwise
+                    used.add(bp["chrom"])
+        missing = sorted(used - set(contig_lengths))
+        if missing:
+            print(
+                f"Genome {genome_path.name} does not contain contig(s) used in "
+                f"{Path(args.input).name}: {', '.join(missing[:5])}"
+                f"{', ...' if len(missing) > 5 else ''}. "
+                f"Use the reference the SVs were simulated on.",
+                file=sys.stderr,
+            )
+            return 1
+        if beyond:
+            print(
+                f"{len(beyond)} SV(s) lie beyond the end of their contig in "
+                f"{genome_path.name} (e.g. {beyond[0]}). "
+                f"Use the reference the SVs were simulated on.",
+                file=sys.stderr,
+            )
+            return 1
+    else:
+        print(
+            "  warning: no --genome given: insertion REF is written as 'N' and "
+            "deletions use symbolic <DEL>, which fails `bcftools norm --check-ref`. "
+            "Pass the simulation reference with -g/--genome for a valid VCF.",
+            file=sys.stderr,
+        )
+
+    try:
+        with _stage(f"Writing VCF (v{args.vcf_version}) → {args.output}"):
+            write_vcf(args.input, args.output, vcf_version=args.vcf_version,
+                      contig_lengths=contig_lengths, genome=genome)
+    except ValueError as exc:
+        print(f"Cannot write VCF with this reference: {exc}. "
+              f"Use the reference the SVs were simulated on.", file=sys.stderr)
+        return 1
     with _stage(f"VCF   → {args.output}.gz  (bgzip + tabix)"):
         bgzip_and_index(args.output)
     return 0
@@ -687,6 +789,12 @@ def _build_parser() -> argparse.ArgumentParser:
         "--vcf-version", default="4.2", choices=["4.2", "4.3"],
         dest="vcf_version",
         help="VCF format version (default: 4.2).",
+    )
+    p_vcf.add_argument(
+        "-g", "--genome", default=None, metavar="FASTA",
+        help="Reference FASTA the SVs were simulated on. Gives real REF bases "
+             "for insertions/deletions and contig lengths in the header, as "
+             "`craftsv run` writes. Without it REF is 'N' / <DEL>.",
     )
     p_vcf.set_defaults(func=_cmd_generate_vcf)
 

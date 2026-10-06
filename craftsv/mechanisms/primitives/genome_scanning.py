@@ -17,7 +17,7 @@ Design (Model B):
 
 from __future__ import annotations
 
-from craftsv.models.genomic import ElementPair, Locus, MotifSite
+from craftsv.models.genomic import ElementPair, Locus, MotifSite, RandomRegion
 
 
 def scan_motif(
@@ -72,5 +72,16 @@ def select_repeat_locus(
     """
     raise NotImplementedError(
         "select_repeat_locus is a coordinator pass-through. "
+        "Pass candidate= to MechanismExecutor.execute()."
+    )
+
+
+def select_random_region(genome: object, **kwargs) -> RandomRegion:
+    """Semantic label for random-region selection in mechanism YAML.
+
+    Raises if called directly — see scan_motif docstring.
+    """
+    raise NotImplementedError(
+        "select_random_region is a coordinator pass-through. "
         "Pass candidate= to MechanismExecutor.execute()."
     )

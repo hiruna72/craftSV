@@ -311,3 +311,84 @@ class TestCraftSVConfig:
         d["allowed_regions_bed"] = str(tmp_path / "no_such.bed")
         with pytest.raises(ValidationError, match="does not exist"):
             CraftSVConfig(**d)
+
+
+class TestRandomRegionsBed:
+    def _cfg(self, tmp_path, **extra):
+        d = _minimal_cfg(tmp_path, [{"type": "random_insertion", "count": 1}])
+        d.update(extra)
+        return d
+
+    def test_random_types_are_valid_mechanisms(self, tmp_path):
+        cfg = CraftSVConfig(**_minimal_cfg(tmp_path, [
+            {"type": "random_insertion", "count": 2},
+            {"type": "random_deletion",  "count": 3},
+        ]))
+        assert [e.type.value for e in cfg.svs] == ["random_insertion", "random_deletion"]
+
+    def test_defaults_to_none(self, tmp_path):
+        assert CraftSVConfig(**self._cfg(tmp_path)).random_regions_bed is None
+
+    def test_accepts_existing_file(self, tmp_path):
+        bed = tmp_path / "r.bed"
+        bed.write_text("chr1\t0\t1000\n")
+        cfg = CraftSVConfig(**self._cfg(tmp_path, random_regions_bed=str(bed)))
+        assert cfg.random_regions_bed == bed
+
+    def test_rejects_missing_file(self, tmp_path):
+        with pytest.raises(ValidationError, match="random_regions_bed path does not exist"):
+            CraftSVConfig(**self._cfg(tmp_path, random_regions_bed=str(tmp_path / "no.bed")))
+
+    def test_independent_of_allowed_regions_bed(self, tmp_path):
+        bed = tmp_path / "r.bed"; bed.write_text("chr1\t0\t10\n")
+        cfg = CraftSVConfig(**self._cfg(tmp_path, random_regions_bed=str(bed)))
+        assert cfg.allowed_regions_bed is None
+
+    def test_random_mechanisms_need_no_catalog_or_element_db(self, tmp_path):
+        d = self._cfg(tmp_path)
+        d.pop("element_db", None)
+        cfg = CraftSVConfig(**d)
+        assert cfg.repeat_loci_catalog is None and cfg.element_db is None
+
+    def test_size_param_promoted_into_params(self, tmp_path):
+        cfg = CraftSVConfig(**_minimal_cfg(tmp_path, [
+            {"type": "random_deletion", "count": 1, "size": [100, 2000], "gc": 0.5}
+        ]))
+        assert cfg.svs[0].params == {"size": [100, 2000], "gc": 0.5}
+
+
+class TestSimpleEntryHaplotype:
+    """YAML `haplotype: 1` parses as an int and must be accepted."""
+
+    def _entry(self, **kw):
+        return SimpleEntry(type=MechanismType.NAHR_DELETION, count=1, **kw)
+
+    @pytest.mark.parametrize("value, expected", [
+        (1, HaplotypeSpec.ONE), (2, HaplotypeSpec.TWO),
+        ("1", HaplotypeSpec.ONE), ("2", HaplotypeSpec.TWO),
+        ("random", HaplotypeSpec.RANDOM),
+    ])
+    def test_accepted_forms(self, value, expected):
+        assert self._entry(haplotype=value).haplotype == expected
+
+    def test_default_is_random(self):
+        assert self._entry().haplotype == HaplotypeSpec.RANDOM
+
+    @pytest.mark.parametrize("bad", [0, 3, -1, True, False, 1.5, "3", "both", None])
+    def test_rejected_values(self, bad):
+        with pytest.raises(ValidationError):
+            self._entry(haplotype=bad)
+
+    def test_int_haplotype_from_yaml_through_load_and_expand(self, tmp_path):
+        from craftsv.config.parser import expand_config, load_config
+        fa = tmp_path / "g.fa"; fa.touch()
+        cfg = tmp_path / "c.yaml"
+        cfg.write_text(f"""\
+genome: {{path: {fa}, build: unknown, index_dir: {tmp_path}/idx}}
+output_dir: {tmp_path}/out
+svs:
+  - {{type: random_insertion, count: 3, haplotype: 2}}
+  - {{type: random_deletion,  count: 2, haplotype: 1}}
+""")
+        entries = expand_config(load_config(cfg))
+        assert [e.haplotype for e in entries] == [2, 2, 2, 1, 1]

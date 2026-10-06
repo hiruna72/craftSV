@@ -50,7 +50,9 @@ _STEP_META_KEYS = {"name", "operation", "description", "condition",
 # When a candidate is passed to execute(), the first step using one of these
 # operations is treated as a pass-through — its context entry is pre-populated
 # and the registry function is never called.
-_SCANNING_OPERATIONS = {"scan_motif", "scan_element_pairs", "select_repeat_locus"}
+_SCANNING_OPERATIONS = {
+    "scan_motif", "scan_element_pairs", "select_repeat_locus", "select_random_region",
+}
 
 # Matches a string that is entirely a single ${...} reference.
 _REF_RE = re.compile(r"^\$\{([^}]+)\}$")
@@ -294,7 +296,8 @@ class MechanismExecutor:
 
         Special case: a dict with a 'sample_from' key is treated as an
         inline integer sample expression:
-            {sample_from: <DistributionSpec>, max: <optional clamp>}
+            {sample_from: <DistributionSpec>, max: <optional upper clamp>}
+        ``max`` can only lower the distribution's own maximum, never raise it.
         This lets mechanism YAML embed sampling directly in a parameter
         value rather than requiring a separate step.
         """
@@ -306,6 +309,8 @@ class MechanismExecutor:
                 spec = self._resolve_node(node["sample_from"], context, rng)
                 if "max" in node:
                     max_val = float(self._resolve_node(node["max"], context, rng))
+                    if spec.max is not None:
+                        max_val = min(max_val, spec.max)   # clamp: only lowers
                     spec = DistributionSpec(
                         family=spec.family,
                         mean=spec.mean,
@@ -403,9 +408,12 @@ class MechanismExecutor:
     def _coerce_parameters(self, param_specs: dict, user_params: dict) -> dict:
         """Resolve mechanism parameter specs against user-supplied values.
 
-        - Distribution specs (type: distribution) are always taken from the
-          mechanism YAML and converted to DistributionSpec objects. They are
-          intentionally not user-overridable (internal biological decisions).
+        - Distribution specs (type: distribution) are taken from the mechanism
+          YAML and converted to DistributionSpec objects. They are not
+          user-overridable (internal biological decisions) unless the YAML
+          marks the parameter ``user_overridable: true``, in which case a
+          user-supplied value ([min, max] shorthand or a full mapping)
+          replaces it.
         - All other param types (enum, float, bool, range, list) use the
           user-supplied value if present, otherwise the mechanism default.
         """
@@ -417,7 +425,15 @@ class MechanismExecutor:
                 continue
 
             if spec.get("type") == "distribution":
-                result[name] = DistributionSpec.from_dict(spec)
+                if spec.get("user_overridable") and name in user_params:
+                    try:
+                        result[name] = DistributionSpec.from_user(
+                            user_params[name], spec
+                        )
+                    except ValueError as exc:
+                        raise ValueError(f"Parameter '{name}': {exc}") from exc
+                else:
+                    result[name] = DistributionSpec.from_dict(spec)
             else:
                 if name in user_params:
                     result[name] = user_params[name]

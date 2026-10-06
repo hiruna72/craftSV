@@ -206,3 +206,104 @@ class TestInsertionPOSUnaffected:
         write_vcf(json_path, vcf_path)
         pos = int(_vcf_data_lines(vcf_path)[0].split("\t")[1])
         assert pos == 51   # position + 1, unchanged
+
+
+# ---------------------------------------------------------------------------
+# Insertion REF anchor: real reference base, not "N"
+#
+# _CHR1 = "AAAAAGTCGTCAAAA"
+#          012345678901234   (0-based)
+# An insertion at position=6 has VCF POS=7 and REF = base at 0-based 6 = "T".
+# ---------------------------------------------------------------------------
+
+class _StrictGenome:
+    """Like FastaGenome.fetch: raises ValueError when the window leaves the contig."""
+    def fetch(self, chrom: str, start: int, end: int) -> str:
+        if chrom != "chr1":
+            raise KeyError(chrom)
+        if start < 0 or end > len(_CHR1) or start > end:
+            raise ValueError(f"window {start}-{end} outside chr1")
+        return _CHR1[start:end].upper()
+
+
+def _insertion_record(position: int = 6, sequence: str = "GGGG", metadata=None,
+                      mtype: str = "tandem_repeat_expansion") -> dict:
+    return {
+        "id": "craftSV.TREXP.INS.001",
+        "status": "placed",
+        "type": mtype,
+        "sv_type": "insertion",
+        "chrom": "chr1",
+        "position": position,
+        "ref_span": 0,
+        "sequence": sequence,
+        "haplotype": 1,
+        "metadata": {"mechanism": mtype} if metadata is None else metadata,
+    }
+
+
+def _ins_fields(tmp_path, record, genome):
+    json_path = _write_json(tmp_path, record)
+    vcf_path  = tmp_path / "out.vcf"
+    write_vcf(json_path, vcf_path, genome=genome)
+    return _vcf_data_lines(vcf_path)[0].split("\t")
+
+
+class TestInsertionRefAnchor:
+    def test_ref_is_reference_base_at_pos(self, tmp_path):
+        f = _ins_fields(tmp_path, _insertion_record(position=6), _StrictGenome())
+        assert f[1] == "7" and f[3] == "T"          # POS 7 is 0-based base 6
+
+    def test_alt_is_ref_plus_inserted_sequence(self, tmp_path):
+        f = _ins_fields(tmp_path, _insertion_record(position=6, sequence="GGGG"), _StrictGenome())
+        assert f[4] == "TGGGG"
+
+    @pytest.mark.parametrize("pos", range(len(_CHR1)))
+    def test_ref_matches_genome_at_every_position(self, tmp_path, pos):
+        f = _ins_fields(tmp_path, _insertion_record(position=pos), _StrictGenome())
+        assert f[3] == _CHR1[int(f[1]) - 1]
+
+    def test_svlen_and_end_unchanged(self, tmp_path):
+        f = _ins_fields(tmp_path, _insertion_record(position=6, sequence="GGGG"), _StrictGenome())
+        assert "SVLEN=4" in f[7] and "END=7" in f[7]
+
+    def test_no_genome_falls_back_to_n(self, tmp_path):
+        f = _ins_fields(tmp_path, _insertion_record(position=6), None)
+        assert f[3] == "N" and f[4] == "NGGGG"
+
+    def test_insertion_at_contig_end_falls_back_to_n(self, tmp_path):
+        # position == contig length: no base to anchor on; must not crash.
+        f = _ins_fields(tmp_path, _insertion_record(position=len(_CHR1)), _StrictGenome())
+        assert f[3] == "N"
+
+    def test_unknown_contig_falls_back_to_n(self, tmp_path):
+        rec = _insertion_record(position=6)
+        rec["chrom"] = "chrUnknown"
+        f = _ins_fields(tmp_path, rec, _StrictGenome())
+        assert f[3] == "N"
+
+    def test_ref_base_at_nick_still_takes_precedence(self, tmp_path):
+        # TPRT records carry their own anchor; the genome must not override it.
+        rec = _insertion_record(position=6, mtype="retrotransposition_alu",
+                                metadata={"mechanism": "retrotransposition_alu",
+                                          "ref_base_at_nick": "C"})
+        f = _ins_fields(tmp_path, rec, _StrictGenome())
+        assert f[3] == "C"
+
+    def test_tsd_fallback_when_no_genome_and_no_nick_base(self, tmp_path):
+        rec = _insertion_record(position=6, mtype="retrotransposition_alu",
+                                metadata={"mechanism": "retrotransposition_alu",
+                                          "tsd_sequence": "GATTACA"})
+        assert _ins_fields(tmp_path, rec, None)[3] == "G"
+
+    def test_genome_preferred_over_tsd_fallback(self, tmp_path):
+        rec = _insertion_record(position=6, mtype="retrotransposition_alu",
+                                metadata={"mechanism": "retrotransposition_alu",
+                                          "tsd_sequence": "GATTACA"})
+        assert _ins_fields(tmp_path, rec, _StrictGenome())[3] == "T"
+
+    def test_random_insertion_record(self, tmp_path):
+        rec = _insertion_record(position=9, mtype="random_insertion",
+                                metadata={"mechanism": "random_insertion", "length": 4})
+        f = _ins_fields(tmp_path, rec, _StrictGenome())
+        assert f[3] == _CHR1[9] and f[4].startswith(_CHR1[9])

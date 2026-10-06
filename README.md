@@ -92,7 +92,7 @@ craftsv run my_config.yaml
 Example stderr output:
 
 ```
-craftSV 0.4.0
+craftSV 0.5.0
 Loading config ... done (0.03s)
 Loading genome  /data/refs/T2T-CHM13.fa ... done (1.21s)
 Building genome index → /data/refs/craftsv_index ... done (42.3s)
@@ -123,10 +123,12 @@ The genome index and EN sites cache are built once and reused on all subsequent 
 | `truth.h1.bed` | Placed SVs on haplotype 1 in VISOR HACK BED format (6 columns, 1-based closed). |
 | `truth.h2.bed` | Placed SVs on haplotype 2 in VISOR HACK BED format (6 columns, 1-based closed). |
 
-All formats are derived from the JSON. You can regenerate VCF or BED independently:
+All formats are derived from the JSON. You can regenerate VCF or BED independently. Pass the
+reference the SVs were simulated on to `generate-vcf` (`-g`); without it the VCF has placeholder
+`REF` bases (`N`, `<DEL>`) and no contig lengths, which `bcftools norm --check-ref` rejects:
 
 ```bash
-craftsv generate-vcf -i craftsv_output.json -o truth.vcf --vcf-version 4.3
+craftsv generate-vcf -i craftsv_output.json -o truth.vcf -g reference.fa --vcf-version 4.3
 craftsv generate-bed -i craftsv_output.json -o truth
 ```
 
@@ -143,10 +145,41 @@ craftsv list-mechanisms
 | `retrotransposition_sva` | **live** | `subfamily` |
 | `tandem_repeat_expansion` | **live** | `repeat_loci_catalog` (config) |
 | `tandem_repeat_contraction` | **live** | `repeat_loci_catalog` (config) |
+| `random_insertion` | **live** (control) | — |
+| `random_deletion` | **live** (control) | — |
 | `nahr_deletion` | stub (Cycle 11) | — |
 | `nahr_inversion` | stub (Cycle 11) | — |
 | `nahr_duplication` | stub (Cycle 11) | — |
 | `nahr_translocation` | stub (Cycle 11) | — |
+
+### Random insertion / deletion (control mechanisms)
+
+`random_insertion` and `random_deletion` model no biological process. They place a random-sequence insertion or a plain deletion at a random position, so the SV carries none of the hallmarks of the other mechanisms (no TSD, poly-A tail or repeat structure). They are negative controls for callers and annotators: a mobile-element or tandem-repeat classifier should report nothing for them.
+
+Unlike the biological mechanisms, **size is a user parameter**:
+
+| Param | Default | Meaning |
+|-------|---------|---------|
+| `size` | log-uniform `[50, 10000]` bp | `size: [min, max]` (log-uniform), or a mapping with `family` (`uniform`, `loguniform`, `normal`, `exponential`) and `min`/`max`/`mean`/`sd`. `min` must be set and >= 1 (so `normal`/`exponential` need an explicit `min`) |
+| `gc` | `0.41` | GC fraction of the inserted sequence (`random_insertion` only). Bases are independent; no CpG depletion or dinucleotide structure is modelled |
+
+```yaml
+random_regions_bed: /path/to/regions.bed   # optional; omit to sample the whole genome
+
+svs:
+  - type: random_insertion
+    count: 100
+    size: [100, 5000]
+    gc: 0.41
+  - type: random_deletion
+    count: 100
+```
+
+- **Where:** a region is drawn with probability proportional to its length, then the position is drawn uniformly inside it. Regions are whole chromosomes (restricted by `allowed_chromosomes`) or, with `random_regions_bed`, the BED intervals. `random_regions_bed` applies to all random entries and is independent of `allowed_regions_bed` (EN sites) and `repeat_loci_catalog`.
+- **Deletions in a BED:** the whole deleted span stays inside one interval, so the size maximum is lowered to the interval length. In short intervals the realised sizes therefore skew smaller than the nominal distribution; whole-genome sampling is unaffected. Intervals shorter than the minimum `size` are skipped.
+- **No N-awareness:** sampled positions and spans may overlap N bases in assemblies that contain them (e.g. GRCh38). T2T-CHM13 is recommended; GRCh38 is supported with this caveat.
+- **No feasibility check:** `validate` and `run` print a warning instead. Each SV needs about `2 × min_sv_distance` free bases on its haplotype, so a small BED or a large count can leave SVs unplaced. Each SV gets up to 1000 draws; failures are recorded in the JSON as `max_attempts_exceeded` with the number of regions too small and placements blocked by other SVs.
+- **Output:** the JSON metadata records `length`, `gc_requested`, `gc_observed` (insertion) and the sampling `region_start`/`region_end`. The VCF carries the usual `SVTYPE`, `SVLEN`, `END` and `MECHANISM` tags.
 
 **Alu subfamilies available:**
 
@@ -207,7 +240,7 @@ craftsv validate    <config.yaml> [-v|-vv]
 craftsv index       <fasta> --index-dir <dir> [--max-degeneracy N] [--force]
 craftsv expand      <config.yaml> [-o output.yaml]
 craftsv list-mechanisms
-craftsv generate-vcf  -i craftsv_output.json -o truth.vcf [--vcf-version 4.2|4.3]
+craftsv generate-vcf  -i craftsv_output.json -o truth.vcf [-g reference.fa] [--vcf-version 4.2|4.3]
 craftsv generate-bed  -i craftsv_output.json -o truth
 ```
 
@@ -235,6 +268,7 @@ allowed_chromosomes: [chr1, chrX]  # optional; restrict all SVs to these chromos
 min_en_site_quality: 0.833       # optional; minimum EN site score [0.0–1.0]; 1.0=perfect TTTTAA, 0.833≈1 mismatch
 allowed_regions_bed: /path/to/regions.bed  # optional; restrict EN site selection to BED intervals (0-based half-open)
 repeat_loci_catalog: /path/to/tr_catalog.tsv  # required for tandem_repeat_expansion/contraction; generated by tests/scripts/prepare_tr_catalog.py
+random_regions_bed: /path/to/regions.bed  # optional; regions random_insertion/random_deletion sample from (0-based half-open); omit for whole genome
 
 svs:
   - type: retrotransposition_alu
@@ -251,6 +285,14 @@ svs:
     count: 50
     haplotype: random
     min_svlen: 20                # optional; minimum deleted bp (default 1); independent of expansion min_svlen
+
+  - type: random_insertion       # control mechanism; see "Random insertion / deletion"
+    count: 50
+    size: [100, 5000]            # optional; log-uniform [min, max] bp (default [50, 10000])
+    gc: 0.41                     # optional; GC fraction of the inserted sequence
+
+  - type: random_deletion
+    count: 50
 ```
 
 See `examples/` for complete annotated configs.

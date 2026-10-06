@@ -52,14 +52,23 @@ from craftsv.genome.indexer import (
 )
 from craftsv.genome.loader import FastaGenome
 from craftsv.mechanisms.executor import MechanismExecutor
-from craftsv.models.genomic import MotifSite, RepeatLocus
+from craftsv.mechanisms.primitives.stochastic import DistributionSpec
+from craftsv.models.genomic import MotifSite, RandomRegion, RepeatLocus
 from craftsv.models.resolved_sv import ResolvedSV, ResolvedTranslocation
-from craftsv.placement.feasibility import FeasibilityReport, _TPRT_TYPES
+from craftsv.placement.feasibility import FeasibilityReport, _RANDOM_TYPES, _TPRT_TYPES
 from craftsv.placement.interval_tree import IntervalReservation
+from craftsv.placement.random_regions import (
+    RandomRegionPool,
+    RandomRegionSelector,
+    build_random_region_pool,
+)
 
 # Pool key constants for tandem repeat mechanisms.
 _TR_EXPANSION_KEY   = MechanismType.TANDEM_REPEAT_EXPANSION.value    # "tandem_repeat_expansion"
 _TR_CONTRACTION_KEY = MechanismType.TANDEM_REPEAT_CONTRACTION.value  # "tandem_repeat_contraction"
+
+# random_insertion and random_deletion share one region pool.
+_RANDOM_KEY = "random_pool"
 
 
 # ---------------------------------------------------------------------------
@@ -219,6 +228,7 @@ def place_svs(
     tr_loci:          "RepeatLocusArray | FilteredRepeatLocusArray | None" = None,
     allowed_chroms:   list[str] | None                  = None,
     allowed_regions:  list[tuple[str, int, int]] | None = None,
+    random_pool:      RandomRegionPool | None            = None,
 ) -> PlacementResult:
     """Run the scarcity-weighted placement walk.
 
@@ -255,6 +265,11 @@ def place_svs(
     allowed_regions:
         If provided, only EN sites within these BED intervals are used.
         Forwarded to load_en_sites() when en_sites is not pre-loaded.
+    random_pool:
+        Sampling regions for random_insertion / random_deletion (from
+        build_random_region_pool).  When None and random SVs are requested, a
+        whole-genome pool is built from *genome* (restricted by
+        *allowed_chroms*).
 
     Returns
     -------
@@ -264,11 +279,18 @@ def place_svs(
     result    = PlacementResult()
     reserved  = IntervalReservation()
 
+    if random_pool is None and any(e.type in _RANDOM_TYPES for e in entries):
+        random_pool = build_random_region_pool(
+            {c: genome.chromosome_length(c) for c in genome.chromosomes},
+            allowed_chroms=allowed_chroms,
+        )
+
     # Build one candidate selector per site pool.
     selectors = _build_selectors(
         entries, feasibility, index_dir, rng,
         en_sites=en_sites, tr_loci=tr_loci,
         allowed_chroms=allowed_chroms, allowed_regions=allowed_regions,
+        random_pool=random_pool,
     )
 
     # Sort entries by descending scarcity weight.
@@ -278,14 +300,19 @@ def place_svs(
     for i, entry in enumerate(queue, 1):
         selector = selectors.get(_pool_key(entry.type))
         if selector is None:
+            reason = (
+                "no_regions_for_random_sampling"
+                if _pool_key(entry.type) == _RANDOM_KEY
+                else "no_index_for_mechanism"
+            )
             result.failed.append(FailedPlacement(
                 entry=entry,
-                reason="no_index_for_mechanism",
+                reason=reason,
                 candidates_tried=0,
             ))
             _log.debug(
-                "  [%*d/%d] %-32s  FAILED  no_index_for_mechanism  (tried: 0)",
-                len(str(total)), i, total, entry.id,
+                "  [%*d/%d] %-32s  FAILED  %s  (tried: 0)",
+                len(str(total)), i, total, entry.id, reason,
             )
             continue
 
@@ -360,6 +387,8 @@ def _build_queue(
              if c.label == _pool_key(entry.type) or c.label == entry.type.value),
             None,
         )
+        if cap is not None and not cap.checked:
+            return 0.0   # unbounded pool (random_*): never scarce, placed last
         if cap is None or cap.available == 0:
             return float("inf")
         return cap.requested / cap.available
@@ -381,7 +410,8 @@ def _build_selectors(
     tr_loci:         "RepeatLocusArray | FilteredRepeatLocusArray | None" = None,
     allowed_chroms:  list[str] | None                  = None,
     allowed_regions: list[tuple[str, int, int]] | None = None,
-) -> dict[str, RandomSelector]:
+    random_pool:     RandomRegionPool | None            = None,
+) -> dict[str, "RandomSelector | RandomRegionSelector"]:
     """Build one RandomSelector per distinct site pool used by entries.
 
     *en_sites* — if provided, used directly for the TPRT pool instead of
@@ -395,7 +425,7 @@ def _build_selectors(
     same underlying array is shared between both pools — no data is copied.
     """
     pools_needed = {_pool_key(e.type) for e in entries}
-    selectors: dict[str, RandomSelector] = {}
+    selectors: dict[str, "RandomSelector | RandomRegionSelector"] = {}
 
     if "tprt_pool" in pools_needed:
         if en_sites is not None:
@@ -431,6 +461,12 @@ def _build_selectors(
         pool = _TRPool(tr_loci, tr_loci.contraction_indices)
         selectors[_TR_CONTRACTION_KEY] = RandomSelector(pool, rng)
 
+    # Random control pool: shared by random_insertion and random_deletion.
+    # Not created when there are no usable regions; place_svs then records each
+    # random SV as failed with "no_regions_for_random_sampling".
+    if _RANDOM_KEY in pools_needed and random_pool is not None and random_pool.total_bases > 0:
+        selectors[_RANDOM_KEY] = RandomRegionSelector(random_pool, rng)
+
     return selectors
 
 
@@ -438,6 +474,8 @@ def _pool_key(mtype: MechanismType) -> str:
     """Return the site-pool key for a mechanism type."""
     if mtype in _TPRT_TYPES:
         return "tprt_pool"
+    if mtype in _RANDOM_TYPES:
+        return _RANDOM_KEY
     return mtype.value   # each non-TPRT type has its own pool (future)
 
 
@@ -445,9 +483,28 @@ def _pool_key(mtype: MechanismType) -> str:
 # Internal: single SV placement
 # ---------------------------------------------------------------------------
 
+def _min_size(entry: ExplicitEntry, mechanism: dict) -> float:
+    """Smallest size the entry's `size` distribution can produce (1 if unbounded).
+
+    Uses the entry's override when present, else the mechanism default.  A bad
+    override is reported by the config validator and the executor, so it is
+    treated as unbounded here.
+    """
+    spec = mechanism.get("parameters", {}).get("size")
+    if not isinstance(spec, dict):
+        return 1
+    try:
+        user = entry.params.get("size")
+        dist = (DistributionSpec.from_user(user, spec) if user is not None
+                else DistributionSpec.from_dict(spec))
+    except ValueError:
+        return 1
+    return dist.min if dist.min is not None else 1
+
+
 def _place_one(
     entry:           ExplicitEntry,
-    selector:        RandomSelector,
+    selector:        "RandomSelector | RandomRegionSelector",
     reserved:        IntervalReservation,
     genome:          FastaGenome,
     executor:        MechanismExecutor,
@@ -460,8 +517,28 @@ def _place_one(
 ) -> None:
     _w = len(str(queue_total))   # width for zero-padded position counter
     tried = 0
+    n_too_small = 0   # random_*: regions too short for the minimum size / any position
+    n_blocked   = 0   # random_*: placements rejected by reserved intervals
 
     while True:
+        # Pools drawn with replacement (random_*) never run out of candidates,
+        # so they are bounded by a per-SV draw cap instead.
+        max_attempts = getattr(selector, "max_attempts", None)
+        if max_attempts is not None and tried >= max_attempts:
+            reason = (
+                f"max_attempts_exceeded: {tried} draws "
+                f"({n_too_small} regions too small for the minimum size, "
+                f"{n_blocked} blocked by reserved intervals)"
+            )
+            result.failed.append(FailedPlacement(
+                entry=entry, reason=reason, candidates_tried=tried,
+            ))
+            _log.debug(
+                "  [%*d/%d] %-32s  FAILED  %s",
+                _w, queue_pos, queue_total, entry.id, reason,
+            )
+            return
+
         candidate = selector.next()
         if candidate is None:
             result.failed.append(FailedPlacement(
@@ -526,6 +603,18 @@ def _place_one(
                     max_bp = (candidate.ref_copies - candidate.pop_min) * motif_len
                 if max_bp < min_svlen:
                     continue
+        elif isinstance(candidate, RandomRegion):
+            # The position is chosen inside the mechanism, so the reservation
+            # window is checked after execution (see below).  Only the size
+            # can be pre-checked: a deletion must fit inside the region, and an
+            # insertion needs one valid position (e.g. not BED "chr1 0 1",
+            # where position 0 is excluded).
+            usable = candidate.end - max(candidate.start, 1)
+            needed = (_min_size(entry, mechanism)
+                      if entry.type == MechanismType.RANDOM_DELETION else 1)
+            if usable < needed:
+                n_too_small += 1
+                continue
         else:
             # Future: element pair (two-locus). Treat as non-conflicting for now.
             pass
@@ -582,6 +671,27 @@ def _place_one(
                 max(0, candidate.start - min_sv_distance),
                 candidate.end + min_sv_distance,
                 entry.id,
+            )
+        elif isinstance(candidate, RandomRegion):
+            # Post-execute check: the SV's position is known only now.  On a
+            # conflict the result is discarded (nothing was reserved) and a new
+            # region is drawn.
+            win_s = max(0, resolved.position - min_sv_distance)
+            win_e = resolved.position + resolved.ref_span + min_sv_distance
+            if reserved.overlaps(resolved.chrom, entry.haplotype, win_s, win_e):
+                n_blocked += 1
+                if _log.isEnabledFor(logging.DEBUG):
+                    blockers = reserved.conflicts(
+                        resolved.chrom, entry.haplotype, win_s, win_e)
+                    _log.debug(
+                        "  [%*d/%d] %-32s  skip  %s:%d  blocked_by: %s",
+                        _w, queue_pos, queue_total, entry.id,
+                        resolved.chrom, resolved.position,
+                        ",".join(blockers) if blockers else "unknown",
+                    )
+                continue
+            reserved.reserve(
+                resolved.chrom, entry.haplotype, win_s, win_e, entry.id,
             )
 
         result.placed.append(PlacedRecord(

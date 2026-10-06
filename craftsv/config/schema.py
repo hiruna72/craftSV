@@ -70,6 +70,8 @@ class MechanismType(str, Enum):
     NAHR_TRANSLOCATION      = "nahr_translocation"
     TANDEM_REPEAT_EXPANSION   = "tandem_repeat_expansion"
     TANDEM_REPEAT_CONTRACTION = "tandem_repeat_contraction"
+    RANDOM_INSERTION          = "random_insertion"
+    RANDOM_DELETION           = "random_deletion"
 
 
 # ---------------------------------------------------------------------------
@@ -109,6 +111,14 @@ class SimpleEntry(BaseModel):
     # Mechanism-specific parameters — passed through to the mechanism executor.
     # Validated against the mechanism YAML in ConfigValidator.
     params:    dict[str, Any] = Field(default_factory=dict)
+
+    @field_validator("haplotype", mode="before")
+    @classmethod
+    def haplotype_accepts_int(cls, v: Any) -> Any:
+        """YAML `haplotype: 1` parses as an int; accept it as '1' (and 2 as '2')."""
+        if isinstance(v, int) and not isinstance(v, bool) and v in (1, 2):
+            return str(v)
+        return v
 
     @model_validator(mode="before")
     @classmethod
@@ -225,6 +235,13 @@ class CraftSVConfig(BaseModel):
     # The full CHM13 catalog parses in ~5 s; no binary cache is needed.
     repeat_loci_catalog: Path | None = None
 
+    # BED file of regions that random_insertion / random_deletion sample
+    # positions from (intervals weighted by length; 0-based half-open).
+    # Applies to ALL random_* entries in the run. None means whole-genome
+    # sampling (restricted by allowed_chromosomes). Independent of
+    # allowed_regions_bed (EN sites) and repeat_loci_catalog (TR loci).
+    random_regions_bed: Path | None = None
+
     @field_validator("element_db")
     @classmethod
     def element_db_must_exist(cls, v: Path | None) -> Path | None:
@@ -237,6 +254,13 @@ class CraftSVConfig(BaseModel):
     def allowed_regions_bed_must_exist(cls, v: Path | None) -> Path | None:
         if v is not None and not v.exists():
             raise ValueError(f"allowed_regions_bed path does not exist: {v}")
+        return v
+
+    @field_validator("random_regions_bed")
+    @classmethod
+    def random_regions_bed_must_exist(cls, v: Path | None) -> Path | None:
+        if v is not None and not v.exists():
+            raise ValueError(f"random_regions_bed path does not exist: {v}")
         return v
 
     @field_validator("repeat_loci_catalog")

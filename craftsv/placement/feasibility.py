@@ -53,6 +53,13 @@ _TR_EXPANSION_TYPE   = MechanismType.TANDEM_REPEAT_EXPANSION
 _TR_CONTRACTION_TYPE = MechanismType.TANDEM_REPEAT_CONTRACTION
 _TR_TYPES = frozenset({_TR_EXPANSION_TYPE, _TR_CONTRACTION_TYPE})
 
+# Random control mechanisms — positions are sampled at run time from regions,
+# so there is no candidate list to count.  No feasibility check is made.
+_RANDOM_TYPES = frozenset({
+    MechanismType.RANDOM_INSERTION,
+    MechanismType.RANDOM_DELETION,
+})
+
 
 # ---------------------------------------------------------------------------
 # Result types
@@ -65,14 +72,18 @@ class ClassCapacity:
     requested:  int        # total SVs requested
     available:  int        # candidate sites in the index
     adjusted:   int        # count after policy applied (≤ requested)
+    # False when no capacity check is made for this class (random_* mechanisms):
+    # `available` is meaningless, the class is never over capacity, and the
+    # coordinator treats it as unscarce (placed after the checked pools).
+    checked:    bool = True
 
     @property
     def is_over_capacity(self) -> bool:
-        return self.requested > self.available
+        return self.checked and self.requested > self.available
 
     @property
     def reduction(self) -> int:
-        return max(0, self.requested - self.available)
+        return max(0, self.requested - self.available) if self.checked else 0
 
 
 @dataclass
@@ -237,10 +248,30 @@ def assess_feasibility(
                 report=report,
             )
 
+    # --- Random control mechanisms: no feasibility check ---
+    for mtype in (t for t in requested_by_type if t in _RANDOM_TYPES):
+        n = requested_by_type[mtype]
+        report.issues.add(
+            Severity.WARNING,
+            "random_not_checked",
+            f"No feasibility check is made for '{mtype.value}': positions are "
+            f"sampled at run time. Each SV needs about 2 x min_sv_distance free "
+            f"bases on its haplotype, so a small random_regions_bed (or many SVs) "
+            f"can leave some of the {n} SV(s) unplaced; each failure is recorded "
+            f"with its reason."
+        )
+        report.classes.append(ClassCapacity(
+            label=mtype.value,
+            requested=n,
+            available=0,
+            adjusted=n,
+            checked=False,
+        ))
+
     # --- Other mechanism types (stubs — index not yet built) ---
     other_types = [
         t for t in requested_by_type
-        if t not in _TPRT_TYPES and t not in _TR_TYPES
+        if t not in _TPRT_TYPES and t not in _TR_TYPES and t not in _RANDOM_TYPES
     ]
     for mtype in other_types:
         n = requested_by_type[mtype]
