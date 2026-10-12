@@ -9,19 +9,25 @@ coordinator and never call scanning functions directly.
 Index directory layout
 ----------------------
     index_dir/
-        manifest.json       — genome path, build, timestamp, TSV checksums
-        en_sites.tsv        — EN endonuclease candidate sites  (human-readable)
-        en_sites.npz        — compressed numpy archive  (fast-load path)
+        manifest.json       — format version, genome checksum, file checksums
+        en_sites.npz        — EN endonuclease candidate sites  (compressed numpy)
+        en_sites.tsv        — same sites, human-readable  [optional, write_tsv=True]
         element_pairs.tsv   — homologous element pairs for NAHR  [stub]
         repeat_loci.tsv     — repeat loci for tandem expansion   [stub]
 
-Fast-load path
---------------
-en_sites.npz stores six named arrays (positions, chrom_idx, strand,
-degeneracy, score, motif_match) plus a chroms string array.  It is written
-by build_index() alongside the TSV.  load_en_sites() returns an EnSiteArray
-backed by the npz; if the npz is absent or older than the TSV it is
-regenerated automatically (one-time, logged at WARNING level).
+EN sites
+--------
+en_sites.npz is the index: it stores six named arrays (positions, chrom_idx,
+strand, degeneracy, score, motif_match) plus a chroms string array.
+load_en_sites() returns an EnSiteArray backed by it.  en_sites.tsv is an
+optional human-readable copy; nothing reads it.
+
+Freshness
+---------
+The manifest records the sha256 of the genome FASTA and of every index file
+except the optional TSV.  An index is fresh when the format version, the
+genome checksum and the file checksums all match, so a manifest + npz pair
+can be copied between machines and used with the same genome at any path.
 
 EnSiteArray materialises MotifSite objects on demand via __getitem__.
 RandomSelector (coordinator.py) uses lazy Fisher-Yates to draw indices
@@ -36,11 +42,13 @@ All positions are 0-based (BED convention), matching FastaGenome.fetch().
 from __future__ import annotations
 
 import array as _array
+import contextlib
 import csv
 import hashlib
 import json
 import logging
 import datetime
+import zipfile
 from pathlib import Path
 from typing import Iterator
 
@@ -66,6 +74,10 @@ _EN_SITES_NPZ       = "en_sites.npz"
 _ELEMENT_PAIRS_FILE = "element_pairs.tsv"
 _REPEAT_LOCI_FILE   = "repeat_loci.tsv"
 _MANIFEST_FILE      = "manifest.json"
+
+# Bump when the npz layout or manifest schema changes; indexes with a
+# different version are stale.  Manifests written before versioning have none.
+_INDEX_FORMAT_VERSION = 1
 
 _EN_SITES_HEADER      = ["chrom", "position", "strand", "motif_match", "degeneracy", "score"]
 _ELEMENT_PAIRS_HEADER = ["chrom_a", "start_a", "end_a", "chrom_b", "start_b", "end_b",
@@ -416,11 +428,12 @@ def build_index(
     *,
     en_max_degeneracy:  int  = _EN_MAX_DEGENERACY_DEFAULT,
     force:              bool = False,
+    write_tsv:          bool = False,
 ) -> Path:
     """Scan the genome and write index files to *index_dir*.
 
-    Writes en_sites.tsv (human-readable) and en_sites.npz (fast-load) in a
-    single streaming pass over the genome.
+    Writes en_sites.npz in a single streaming pass over the genome, plus
+    en_sites.tsv (human-readable copy) in the same pass if *write_tsv*.
 
     Parameters
     ----------
@@ -432,6 +445,9 @@ def build_index(
         Maximum mismatches from TTTTAA accepted as a valid EN site (default 2).
     force:
         If True, rebuild even when a fresh index already exists.
+    write_tsv:
+        If True, also write en_sites.tsv.  Otherwise a TSV left over from a
+        previous build is removed so it cannot disagree with the npz.
 
     Returns
     -------
@@ -446,80 +462,118 @@ def build_index(
 
     file_meta: dict[str, dict] = {}
 
-    # EN sites — TSV + npz in one pass
-    en_path = index_dir / _EN_SITES_FILE
-    n_en = _write_en_sites(en_path, index_dir / _EN_SITES_NPZ,
-                           _iter_en_sites(genome, en_max_degeneracy))
-    file_meta[_EN_SITES_FILE] = {"checksum": _sha256(en_path), "records": n_en}
+    # EN sites — npz (+ optional TSV) in one pass
+    npz_path = index_dir / _EN_SITES_NPZ
+    tsv_path = index_dir / _EN_SITES_FILE
+    n_en = _write_en_sites(npz_path, _iter_en_sites(genome, en_max_degeneracy),
+                           tsv_path=tsv_path if write_tsv else None)
+    file_meta[_EN_SITES_NPZ] = {"checksum": _sha256(npz_path), "records": n_en}
+    if write_tsv:
+        file_meta[_EN_SITES_FILE] = {"checksum": _sha256(tsv_path), "records": n_en}
+    else:
+        tsv_path.unlink(missing_ok=True)
 
-    # Element pairs — stub
-    ep_path = index_dir / _ELEMENT_PAIRS_FILE
-    _write_tsv(ep_path, _ELEMENT_PAIRS_HEADER, iter([]))
-    file_meta[_ELEMENT_PAIRS_FILE] = {"checksum": _sha256(ep_path), "records": 0}
+    file_meta.update(_write_stub_tsvs(index_dir))
 
-    # Repeat loci — stub
-    rl_path = index_dir / _REPEAT_LOCI_FILE
-    _write_tsv(rl_path, _REPEAT_LOCI_HEADER, iter([]))
-    file_meta[_REPEAT_LOCI_FILE] = {"checksum": _sha256(rl_path), "records": 0}
-
-    # Manifest (covers TSV files only; npz is derived)
-    manifest = {
-        "genome_path":        str(genome.path.resolve()),
-        "genome_build":       genome.build.value,
-        "created_at":         datetime.datetime.utcnow().isoformat(timespec="seconds") + "Z",
-        "en_max_degeneracy":  en_max_degeneracy,
-        "files":              file_meta,
-    }
-    (index_dir / _MANIFEST_FILE).write_text(
-        json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
+    _write_manifest(
+        index_dir, genome,
+        en_max_degeneracy = en_max_degeneracy,
+        created_at        = _utc_now(),
+        file_meta         = file_meta,
     )
-
     return index_dir
+
+
+def refresh_manifest(genome: FastaGenome, index_dir: str | Path) -> Path:
+    """Rewrite the manifest of an existing index without rescanning the genome.
+
+    Trusts the en_sites.npz already in *index_dir* and records its checksum
+    and the checksum of *genome*.  Use this to adopt an index whose manifest
+    predates format versioning (or was built from a copy of *genome* at
+    another path).  en_max_degeneracy and created_at are carried over from the
+    old manifest when present.  An en_sites.tsv is left in place but not listed.
+
+    Raises
+    ------
+    FileNotFoundError
+        If *index_dir* has no en_sites.npz.
+    """
+    index_dir = Path(index_dir)
+    npz_path  = index_dir / _EN_SITES_NPZ
+    if not npz_path.exists():
+        raise FileNotFoundError(f"EN sites index not found: {npz_path}")
+
+    old = _read_manifest(index_dir) or {}
+
+    file_meta: dict[str, dict] = {
+        _EN_SITES_NPZ: {"checksum": _sha256(npz_path),
+                        "records":  _npz_record_count(npz_path)},
+    }
+    file_meta.update(_write_stub_tsvs(index_dir, only_if_missing=True))
+
+    _write_manifest(
+        index_dir, genome,
+        en_max_degeneracy = old.get("en_max_degeneracy", _EN_MAX_DEGENERACY_DEFAULT),
+        created_at        = old.get("created_at", _utc_now()),
+        file_meta         = file_meta,
+    )
+    return index_dir
+
+
+def index_stale_reason(genome: FastaGenome, index_dir: str | Path) -> str | None:
+    """Return why *index_dir* is not a fresh index for *genome*, or None if fresh.
+
+    Fresh means: the manifest has the current format version, its genome
+    checksum matches *genome* (wherever the FASTA lives), and every listed
+    index file except the optional en_sites.tsv exists with a matching
+    checksum.
+    """
+    index_dir = Path(index_dir)
+    if not (index_dir / _MANIFEST_FILE).exists():
+        return "no index manifest"
+    manifest = _read_manifest(index_dir)
+    if manifest is None:
+        return "index manifest is unreadable"
+
+    version = manifest.get("format_version")
+    if version is None:
+        return "index manifest predates format versioning"
+    if version != _INDEX_FORMAT_VERSION:
+        return f"index format version {version}, expected {_INDEX_FORMAT_VERSION}"
+
+    if manifest.get("genome_sha256") != _sha256(genome.path):
+        return f"index was built for a different genome ({manifest.get('genome_path')})"
+
+    files = manifest.get("files", {})
+    if _EN_SITES_NPZ not in files:
+        return f"index manifest does not list {_EN_SITES_NPZ}"
+    for filename, meta in files.items():
+        if filename == _EN_SITES_FILE:
+            continue   # optional human-readable copy; not part of the index
+        fpath = index_dir / filename
+        if not fpath.exists():
+            return f"{filename} is missing"
+        if _sha256(fpath) != meta.get("checksum"):
+            return f"{filename} checksum does not match the manifest"
+    return None
 
 
 def index_is_fresh(genome: FastaGenome, index_dir: str | Path) -> bool:
     """Return True if *index_dir* has a valid, up-to-date index for *genome*."""
-    index_dir     = Path(index_dir)
-    manifest_path = index_dir / _MANIFEST_FILE
-    if not manifest_path.exists():
-        return False
-    try:
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    except (json.JSONDecodeError, OSError):
-        return False
-    if manifest.get("genome_path") != str(genome.path.resolve()):
-        return False
-    for filename, meta in manifest.get("files", {}).items():
-        fpath = index_dir / filename
-        if not fpath.exists():
-            return False
-        if _sha256(fpath) != meta.get("checksum"):
-            return False
-    return True
+    return index_stale_reason(genome, index_dir) is None
 
 
 def index_has_data(index_dir: str | Path) -> bool:
     """Return True if *index_dir* contains an index (regardless of freshness).
 
     Used to decide whether to warn-and-proceed vs. build from scratch when
-    the genome path recorded in the manifest does not match the current config.
+    the index is not fresh for the current genome.
     """
     index_dir = Path(index_dir)
     return (
         (index_dir / _MANIFEST_FILE).exists()
-        and (index_dir / _EN_SITES_FILE).exists()
+        and (index_dir / _EN_SITES_NPZ).exists()
     )
-
-
-def index_stored_genome_path(index_dir: str | Path) -> str | None:
-    """Return the genome path stored in the index manifest, or None."""
-    try:
-        manifest = json.loads(
-            (Path(index_dir) / _MANIFEST_FILE).read_text(encoding="utf-8")
-        )
-        return manifest.get("genome_path")
-    except (json.JSONDecodeError, OSError):
-        return None
 
 
 def parse_bed_regions(bed_path: str | Path) -> list[tuple[str, int, int]]:
@@ -559,8 +613,7 @@ def load_en_sites(
     """Load EN candidate sites from a pre-built index directory.
 
     Returns an EnSiteArray (or FilteredEnSiteArray when any filter is active)
-    backed by en_sites.npz.  If the npz is absent or older than the TSV it is
-    regenerated automatically (one-time operation, logged at WARNING).
+    backed by en_sites.npz.
 
     All active filters are combined with AND logic into a single boolean mask
     before a single ``np.where`` call — no MotifSite objects are materialised
@@ -586,26 +639,10 @@ def load_en_sites(
         :func:`parse_bed_regions`.  ``None`` applies no region filter.
     """
     index_dir = Path(index_dir)
-    tsv_path  = index_dir / _EN_SITES_FILE
     npz_path  = index_dir / _EN_SITES_NPZ
 
-    if not tsv_path.exists():
-        raise FileNotFoundError(f"EN sites index not found: {tsv_path}")
-
-    # Regenerate npz if missing or stale.
-    needs_build = not npz_path.exists()
-    if not needs_build:
-        try:
-            needs_build = tsv_path.stat().st_mtime > npz_path.stat().st_mtime
-        except OSError:
-            needs_build = True
-
-    if needs_build:
-        _log.warning(
-            "en_sites.npz missing or stale — rebuilding from TSV "
-            "(one-time; subsequent loads will be fast)."
-        )
-        _tsv_to_npz(tsv_path, npz_path)
+    if not npz_path.exists():
+        raise FileNotFoundError(f"EN sites index not found: {npz_path}")
 
     array = EnSiteArray(index_dir)
 
@@ -681,11 +718,17 @@ def _mismatch_count(seq: str, ref: str) -> int:
 
 
 # ---------------------------------------------------------------------------
-# EN sites writer — TSV + npz in one streaming pass
+# EN sites writer — npz (+ optional TSV) in one streaming pass
 # ---------------------------------------------------------------------------
 
-def _write_en_sites(tsv_path: Path, npz_path: Path, rows: Iterator[dict]) -> int:
-    """Stream *rows* once: write TSV and collect arrays for the npz.
+def _write_en_sites(
+    npz_path: Path,
+    rows:     Iterator[dict],
+    *,
+    tsv_path: Path | None = None,
+) -> int:
+    """Stream *rows* once: collect arrays for the npz, and write a TSV if
+    *tsv_path* is given.
 
     Uses array.array for memory-efficient collection (~600 MB for 34M sites),
     then converts to numpy and saves compressed.  Returns the record count.
@@ -699,12 +742,16 @@ def _write_en_sites(tsv_path: Path, npz_path: Path, rows: Iterator[dict]) -> int
     chrom_list:   list[str]      = []
     chrom_to_idx: dict[str, int] = {}
 
-    with open(tsv_path, "w", newline="", encoding="utf-8") as fh:
-        writer = csv.DictWriter(fh, fieldnames=_EN_SITES_HEADER,
-                                delimiter="\t", extrasaction="ignore")
-        writer.writeheader()
+    with contextlib.ExitStack() as stack:
+        writer = None
+        if tsv_path is not None:
+            fh = stack.enter_context(open(tsv_path, "w", newline="", encoding="utf-8"))
+            writer = csv.DictWriter(fh, fieldnames=_EN_SITES_HEADER,
+                                    delimiter="\t", extrasaction="ignore")
+            writer.writeheader()
         for row in rows:
-            writer.writerow(row)
+            if writer is not None:
+                writer.writerow(row)
             c = row["chrom"]
             if c not in chrom_to_idx:
                 chrom_to_idx[c] = len(chrom_list)
@@ -721,32 +768,16 @@ def _write_en_sites(tsv_path: Path, npz_path: Path, rows: Iterator[dict]) -> int
     return len(positions)
 
 
-def _tsv_to_npz(tsv_path: Path, npz_path: Path) -> None:
-    """Convert an existing TSV to npz (auto-upgrade for old indexes)."""
-    positions    = _array.array("I")
-    chrom_idxs   = _array.array("H")
-    strands      = _array.array("B")
-    degeneracies = _array.array("B")
-    scores       = _array.array("f")
-    motif_buf    = bytearray()
-    chrom_list:   list[str]      = []
-    chrom_to_idx: dict[str, int] = {}
-
-    with open(tsv_path, newline="", encoding="utf-8") as fh:
-        for row in csv.DictReader(fh, delimiter="\t"):
-            c = row["chrom"]
-            if c not in chrom_to_idx:
-                chrom_to_idx[c] = len(chrom_list)
-                chrom_list.append(c)
-            positions.append(int(row["position"]))
-            chrom_idxs.append(chrom_to_idx[c])
-            strands.append(0 if row["strand"] == "+" else 1)
-            degeneracies.append(int(row["degeneracy"]))
-            scores.append(float(row["score"]))
-            motif_buf += row["motif_match"].encode("ascii")
-
-    _save_npz(npz_path, chrom_list, positions, chrom_idxs,
-              strands, degeneracies, scores, motif_buf)
+def _npz_record_count(npz_path: Path) -> int:
+    """Return the number of EN sites in *npz_path* by reading only the
+    ``positions`` array header (no decompression of the data)."""
+    with zipfile.ZipFile(npz_path) as zf, zf.open("positions.npy") as fh:
+        version = np.lib.format.read_magic(fh)
+        if version == (1, 0):
+            shape, _, _ = np.lib.format.read_array_header_1_0(fh)
+        else:
+            shape, _, _ = np.lib.format.read_array_header_2_0(fh)
+    return int(shape[0])
 
 
 def _save_npz(
@@ -789,9 +820,56 @@ def _write_tsv(path: Path, header: list[str], rows: Iterator[dict]) -> int:
     return count
 
 
+def _write_stub_tsvs(index_dir: Path, *, only_if_missing: bool = False) -> dict[str, dict]:
+    """Write the header-only element_pairs / repeat_loci stubs and return
+    their manifest entries."""
+    file_meta: dict[str, dict] = {}
+    for filename, header in ((_ELEMENT_PAIRS_FILE, _ELEMENT_PAIRS_HEADER),
+                             (_REPEAT_LOCI_FILE,   _REPEAT_LOCI_HEADER)):
+        path = index_dir / filename
+        if not (only_if_missing and path.exists()):
+            _write_tsv(path, header, iter([]))
+        file_meta[filename] = {"checksum": _sha256(path), "records": 0}
+    return file_meta
+
+
+def _write_manifest(
+    index_dir:         Path,
+    genome:            FastaGenome,
+    *,
+    en_max_degeneracy: int,
+    created_at:        str,
+    file_meta:         dict[str, dict],
+) -> None:
+    # genome_path is informational; freshness is decided by genome_sha256.
+    manifest = {
+        "format_version":     _INDEX_FORMAT_VERSION,
+        "genome_path":        str(genome.path.resolve()),
+        "genome_sha256":      _sha256(genome.path),
+        "genome_build":       genome.build.value,
+        "created_at":         created_at,
+        "en_max_degeneracy":  en_max_degeneracy,
+        "files":              file_meta,
+    }
+    (index_dir / _MANIFEST_FILE).write_text(
+        json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
+    )
+
+
+def _read_manifest(index_dir: Path) -> dict | None:
+    try:
+        return json.loads((index_dir / _MANIFEST_FILE).read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return None
+
+
+def _utc_now() -> str:
+    return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def _sha256(path: Path) -> str:
     h = hashlib.sha256()
     with open(path, "rb") as fh:
-        for chunk in iter(lambda: fh.read(1 << 20), b""):
+        for chunk in iter(lambda: fh.read(1 << 24), b""):
             h.update(chunk)
     return h.hexdigest()

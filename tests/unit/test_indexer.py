@@ -5,7 +5,7 @@ Fixtures used:
   simple_test.fa    — chr1, 600 bp, TTTTAA at positions 50, 200, 400
   two_chrom_test.fa — chr1 300 bp (TTTTAA@50) + chr2 300 bp (TTTTAA@150)
 
-All TSV/manifest inspection is done by reading files directly so that the
+All npz/TSV/manifest inspection is done by reading files directly so that the
 tests remain independent of load_en_sites().
 """
 
@@ -13,19 +13,26 @@ from __future__ import annotations
 
 import csv
 import json
+import shutil
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 from craftsv.genome.indexer import (
     _EN_SITES_FILE,
+    _EN_SITES_NPZ,
     _ELEMENT_PAIRS_FILE,
+    _INDEX_FORMAT_VERSION,
     _MANIFEST_FILE,
     _REPEAT_LOCI_FILE,
     build_index,
+    index_has_data,
     index_is_fresh,
+    index_stale_reason,
     load_en_sites,
     parse_bed_regions,
+    refresh_manifest,
 )
 from craftsv.genome.loader import FastaGenome, GenomeBuild
 from craftsv.models.genomic import Strand
@@ -48,8 +55,29 @@ def _read_tsv(path: Path) -> list[dict]:
         return list(csv.DictReader(fh, delimiter="\t"))
 
 
+def _read_sites(index_dir: Path) -> list[dict]:
+    """Read en_sites.npz into one dict per site (same keys as the TSV)."""
+    data   = np.load(index_dir / _EN_SITES_NPZ)
+    chroms = [c.decode("ascii") for c in data["chroms"].tolist()]
+    return [
+        {"chrom":       chroms[int(ci)],
+         "position":    int(pos),
+         "strand":      "+" if st == 0 else "-",
+         "motif_match": mm.decode("ascii"),
+         "degeneracy":  int(dg),
+         "score":       float(sc)}
+        for ci, pos, st, mm, dg, sc in zip(
+            data["chrom_idx"], data["positions"], data["strand"],
+            data["motif_match"], data["degeneracy"], data["score"])
+    ]
+
+
 def _read_manifest(index_dir: Path) -> dict:
     return json.loads((index_dir / _MANIFEST_FILE).read_text())
+
+
+def _write_manifest(index_dir: Path, manifest: dict) -> None:
+    (index_dir / _MANIFEST_FILE).write_text(json.dumps(manifest))
 
 
 # ---------------------------------------------------------------------------
@@ -67,10 +95,32 @@ class TestBuildIndexFiles:
         build_index(FastaGenome(SIMPLE), idx)
         assert (idx / _MANIFEST_FILE).exists()
 
-    def test_creates_en_sites_tsv(self, tmp_path):
+    def test_creates_en_sites_npz(self, tmp_path):
         idx = tmp_path / "idx"
         build_index(FastaGenome(SIMPLE), idx)
-        assert (idx / _EN_SITES_FILE).exists()
+        assert (idx / _EN_SITES_NPZ).exists()
+
+    def test_no_tsv_by_default(self, tmp_path):
+        idx = tmp_path / "idx"
+        build_index(FastaGenome(SIMPLE), idx)
+        assert not (idx / _EN_SITES_FILE).exists()
+        assert _EN_SITES_FILE not in _read_manifest(idx)["files"]
+
+    def test_write_tsv_matches_npz(self, tmp_path):
+        idx = tmp_path / "idx"
+        build_index(FastaGenome(SIMPLE), idx, write_tsv=True)
+        tsv = _read_tsv(idx / _EN_SITES_FILE)
+        npz = _read_sites(idx)
+        assert [(r["chrom"], int(r["position"]), r["strand"]) for r in tsv] == \
+               [(r["chrom"], r["position"], r["strand"]) for r in npz]
+        assert _read_manifest(idx)["files"][_EN_SITES_FILE]["records"] == len(npz)
+
+    def test_rebuild_without_tsv_removes_old_tsv(self, tmp_path):
+        idx = tmp_path / "idx"
+        genome = FastaGenome(SIMPLE)
+        build_index(genome, idx, write_tsv=True)
+        build_index(genome, idx, force=True)
+        assert not (idx / _EN_SITES_FILE).exists()
 
     def test_creates_element_pairs_tsv(self, tmp_path):
         idx = tmp_path / "idx"
@@ -126,21 +176,33 @@ class TestManifest:
         idx = tmp_path / "idx"
         build_index(FastaGenome(SIMPLE), idx)
         m = _read_manifest(idx)
-        assert _EN_SITES_FILE in m["files"]
+        assert _EN_SITES_NPZ in m["files"]
 
     def test_en_sites_record_count_in_manifest(self, tmp_path):
         idx = tmp_path / "idx"
         build_index(FastaGenome(SIMPLE), idx)
         m  = _read_manifest(idx)
-        n_tsv = len(_read_tsv(idx / _EN_SITES_FILE))
-        assert m["files"][_EN_SITES_FILE]["records"] == n_tsv
+        n_sites = len(_read_sites(idx))
+        assert m["files"][_EN_SITES_NPZ]["records"] == n_sites
 
     def test_checksum_present(self, tmp_path):
         idx = tmp_path / "idx"
         build_index(FastaGenome(SIMPLE), idx)
         m = _read_manifest(idx)
-        ck = m["files"][_EN_SITES_FILE]["checksum"]
+        ck = m["files"][_EN_SITES_NPZ]["checksum"]
         assert isinstance(ck, str) and len(ck) == 64   # sha256 hex
+
+    def test_format_version_stored(self, tmp_path):
+        idx = tmp_path / "idx"
+        build_index(FastaGenome(SIMPLE), idx)
+        assert _read_manifest(idx)["format_version"] == _INDEX_FORMAT_VERSION
+
+    def test_genome_checksum_stored(self, tmp_path):
+        import hashlib
+        idx = tmp_path / "idx"
+        build_index(FastaGenome(SIMPLE), idx)
+        expected = hashlib.sha256(SIMPLE.read_bytes()).hexdigest()
+        assert _read_manifest(idx)["genome_sha256"] == expected
 
 
 # ---------------------------------------------------------------------------
@@ -151,14 +213,14 @@ class TestEnSiteContent:
     def test_exact_ttttaa_detected(self, tmp_path):
         idx = tmp_path / "idx"
         build_index(FastaGenome(SIMPLE), idx, en_max_degeneracy=0)
-        rows = _read_tsv(idx / _EN_SITES_FILE)
+        rows = _read_sites(idx)
         motifs = {r["motif_match"] for r in rows}
         assert "TTTTAA" in motifs
 
     def test_position_50_plus_strand_present(self, tmp_path):
         idx = tmp_path / "idx"
         build_index(FastaGenome(SIMPLE), idx, en_max_degeneracy=0)
-        rows = _read_tsv(idx / _EN_SITES_FILE)
+        rows = _read_sites(idx)
         hits = [r for r in rows if r["chrom"] == "chr1"
                 and int(r["position"]) == 50 and r["strand"] == "+"]
         assert hits, "Expected TTTTAA hit at chr1:50 on + strand"
@@ -166,7 +228,7 @@ class TestEnSiteContent:
     def test_position_200_plus_strand_present(self, tmp_path):
         idx = tmp_path / "idx"
         build_index(FastaGenome(SIMPLE), idx, en_max_degeneracy=0)
-        rows = _read_tsv(idx / _EN_SITES_FILE)
+        rows = _read_sites(idx)
         hits = [r for r in rows if r["chrom"] == "chr1"
                 and int(r["position"]) == 200 and r["strand"] == "+"]
         assert hits
@@ -174,7 +236,7 @@ class TestEnSiteContent:
     def test_position_400_plus_strand_present(self, tmp_path):
         idx = tmp_path / "idx"
         build_index(FastaGenome(SIMPLE), idx, en_max_degeneracy=0)
-        rows = _read_tsv(idx / _EN_SITES_FILE)
+        rows = _read_sites(idx)
         hits = [r for r in rows if r["chrom"] == "chr1"
                 and int(r["position"]) == 400 and r["strand"] == "+"]
         assert hits
@@ -182,7 +244,7 @@ class TestEnSiteContent:
     def test_score_1_for_exact_match(self, tmp_path):
         idx = tmp_path / "idx"
         build_index(FastaGenome(SIMPLE), idx, en_max_degeneracy=0)
-        rows = _read_tsv(idx / _EN_SITES_FILE)
+        rows = _read_sites(idx)
         for r in rows:
             assert float(r["score"]) == 1.0
             assert int(r["degeneracy"]) == 0
@@ -190,7 +252,7 @@ class TestEnSiteContent:
     def test_degeneracy_0_means_exact(self, tmp_path):
         idx = tmp_path / "idx"
         build_index(FastaGenome(SIMPLE), idx, en_max_degeneracy=0)
-        rows = _read_tsv(idx / _EN_SITES_FILE)
+        rows = _read_sites(idx)
         for r in rows:
             assert r["motif_match"] == "TTTTAA"
 
@@ -199,8 +261,8 @@ class TestEnSiteContent:
         idx2 = tmp_path / "idx2"
         build_index(FastaGenome(SIMPLE), idx0, en_max_degeneracy=0)
         build_index(FastaGenome(SIMPLE), idx2, en_max_degeneracy=2)
-        n0 = len(_read_tsv(idx0 / _EN_SITES_FILE))
-        n2 = len(_read_tsv(idx2 / _EN_SITES_FILE))
+        n0 = len(_read_sites(idx0))
+        n2 = len(_read_sites(idx2))
         assert n2 >= n0
 
     def test_minus_strand_sites_present(self, tmp_path):
@@ -211,21 +273,21 @@ class TestEnSiteContent:
             fh.write(f">chr1\n{seq}\n")
         idx = tmp_path / "idx"
         build_index(FastaGenome(fa), idx, en_max_degeneracy=0)
-        rows = _read_tsv(idx / _EN_SITES_FILE)
+        rows = _read_sites(idx)
         minus_hits = [r for r in rows if r["strand"] == "-"]
         assert minus_hits, "Expected at least one − strand EN site"
 
     def test_strand_values_valid(self, tmp_path):
         idx = tmp_path / "idx"
         build_index(FastaGenome(SIMPLE), idx, en_max_degeneracy=2)
-        rows = _read_tsv(idx / _EN_SITES_FILE)
+        rows = _read_sites(idx)
         for r in rows:
             assert r["strand"] in ("+", "-")
 
     def test_two_chromosomes_indexed(self, tmp_path):
         idx = tmp_path / "idx"
         build_index(FastaGenome(TWO_CHROM), idx, en_max_degeneracy=0)
-        rows = _read_tsv(idx / _EN_SITES_FILE)
+        rows = _read_sites(idx)
         chroms = {r["chrom"] for r in rows}
         assert "chr1" in chroms
         assert "chr2" in chroms
@@ -233,7 +295,7 @@ class TestEnSiteContent:
     def test_chr2_position_150_present(self, tmp_path):
         idx = tmp_path / "idx"
         build_index(FastaGenome(TWO_CHROM), idx, en_max_degeneracy=0)
-        rows = _read_tsv(idx / _EN_SITES_FILE)
+        rows = _read_sites(idx)
         hits = [r for r in rows if r["chrom"] == "chr2"
                 and int(r["position"]) == 150 and r["strand"] == "+"]
         assert hits
@@ -277,14 +339,22 @@ class TestIndexIsFresh:
         build_index(FastaGenome(SIMPLE), idx)
         assert not index_is_fresh(FastaGenome(TWO_CHROM), idx)
 
-    def test_not_fresh_after_tsv_modified(self, tmp_path):
+    def test_not_fresh_after_npz_modified(self, tmp_path):
         idx = tmp_path / "idx"
         genome = FastaGenome(SIMPLE)
         build_index(genome, idx)
-        # corrupt the TSV
-        with open(idx / _EN_SITES_FILE, "a") as fh:
-            fh.write("extra\n")
+        with open(idx / _EN_SITES_NPZ, "ab") as fh:
+            fh.write(b"extra")
         assert not index_is_fresh(genome, idx)
+        assert "checksum" in index_stale_reason(genome, idx)
+
+    def test_not_fresh_when_npz_missing(self, tmp_path):
+        idx = tmp_path / "idx"
+        genome = FastaGenome(SIMPLE)
+        build_index(genome, idx)
+        (idx / _EN_SITES_NPZ).unlink()
+        assert not index_is_fresh(genome, idx)
+        assert not index_has_data(idx)
 
     def test_not_fresh_bad_manifest_json(self, tmp_path):
         idx = tmp_path / "idx"
@@ -292,6 +362,119 @@ class TestIndexIsFresh:
         build_index(genome, idx)
         (idx / _MANIFEST_FILE).write_text("not json")
         assert not index_is_fresh(genome, idx)
+
+    def test_fresh_for_same_genome_at_other_path(self, tmp_path):
+        idx = tmp_path / "idx"
+        build_index(FastaGenome(SIMPLE), idx)
+        copy = tmp_path / "elsewhere" / "copy.fa"
+        copy.parent.mkdir()
+        shutil.copy(SIMPLE, copy)
+        assert index_is_fresh(FastaGenome(copy), idx)
+
+    def test_not_fresh_for_edited_genome_at_same_path(self, tmp_path):
+        fa = tmp_path / "g.fa"
+        shutil.copy(SIMPLE, fa)
+        idx = tmp_path / "idx"
+        build_index(FastaGenome(fa), idx)
+        fa.write_text(fa.read_text().replace("TTTTAA", "GGGGCC", 1))
+        (tmp_path / "g.fa.fai").unlink(missing_ok=True)
+        reason = index_stale_reason(FastaGenome(fa), idx)
+        assert reason is not None and "different genome" in reason
+
+    def test_fresh_when_optional_tsv_deleted(self, tmp_path):
+        idx = tmp_path / "idx"
+        genome = FastaGenome(SIMPLE)
+        build_index(genome, idx, write_tsv=True)
+        (idx / _EN_SITES_FILE).unlink()
+        assert index_is_fresh(genome, idx)
+
+    def test_not_fresh_without_format_version(self, tmp_path):
+        idx = tmp_path / "idx"
+        genome = FastaGenome(SIMPLE)
+        build_index(genome, idx)
+        m = _read_manifest(idx)
+        del m["format_version"]
+        _write_manifest(idx, m)
+        assert "predates format versioning" in index_stale_reason(genome, idx)
+        assert index_has_data(idx)   # still usable with a warning
+
+    def test_not_fresh_with_other_format_version(self, tmp_path):
+        idx = tmp_path / "idx"
+        genome = FastaGenome(SIMPLE)
+        build_index(genome, idx)
+        m = _read_manifest(idx)
+        m["format_version"] = _INDEX_FORMAT_VERSION + 1
+        _write_manifest(idx, m)
+        assert "format version" in index_stale_reason(genome, idx)
+
+
+# ---------------------------------------------------------------------------
+# refresh_manifest
+# ---------------------------------------------------------------------------
+
+def _make_legacy_index(genome: FastaGenome, idx: Path) -> None:
+    """Build an index, then rewrite its manifest in the pre-versioning shape:
+    no format_version / genome_sha256, a different genome_path, and only the
+    TSV listed under files."""
+    build_index(genome, idx, en_max_degeneracy=1)
+    _write_manifest(idx, {
+        "genome_path":       "/elsewhere/genome.fa",
+        "genome_build":      "unknown",
+        "created_at":        "2026-04-07T05:01:01Z",
+        "en_max_degeneracy": 1,
+        "files": {_EN_SITES_FILE: {"checksum": "0" * 64, "records": 3}},
+    })
+
+
+class TestRefreshManifest:
+    def test_legacy_index_becomes_fresh(self, tmp_path):
+        idx = tmp_path / "idx"
+        genome = FastaGenome(SIMPLE)
+        _make_legacy_index(genome, idx)
+        assert not index_is_fresh(genome, idx)
+        refresh_manifest(genome, idx)
+        assert index_is_fresh(genome, idx)
+
+    def test_npz_not_rewritten(self, tmp_path):
+        idx = tmp_path / "idx"
+        genome = FastaGenome(SIMPLE)
+        _make_legacy_index(genome, idx)
+        before = (idx / _EN_SITES_NPZ).read_bytes()
+        refresh_manifest(genome, idx)
+        assert (idx / _EN_SITES_NPZ).read_bytes() == before
+
+    def test_records_counted_from_npz(self, tmp_path):
+        idx = tmp_path / "idx"
+        genome = FastaGenome(SIMPLE)
+        _make_legacy_index(genome, idx)
+        refresh_manifest(genome, idx)
+        m = _read_manifest(idx)
+        assert m["files"][_EN_SITES_NPZ]["records"] == len(_read_sites(idx))
+
+    def test_carries_over_degeneracy_and_created_at(self, tmp_path):
+        idx = tmp_path / "idx"
+        genome = FastaGenome(SIMPLE)
+        _make_legacy_index(genome, idx)
+        refresh_manifest(genome, idx)
+        m = _read_manifest(idx)
+        assert m["en_max_degeneracy"] == 1
+        assert m["created_at"] == "2026-04-07T05:01:01Z"
+        assert m["genome_path"] == str(SIMPLE.resolve())
+
+    def test_recreates_missing_stubs(self, tmp_path):
+        idx = tmp_path / "idx"
+        genome = FastaGenome(SIMPLE)
+        _make_legacy_index(genome, idx)
+        (idx / _REPEAT_LOCI_FILE).unlink()
+        refresh_manifest(genome, idx)
+        assert (idx / _REPEAT_LOCI_FILE).exists()
+        assert index_is_fresh(genome, idx)
+
+    def test_missing_npz_raises(self, tmp_path):
+        idx = tmp_path / "idx"
+        idx.mkdir()
+        with pytest.raises(FileNotFoundError):
+            refresh_manifest(FastaGenome(SIMPLE), idx)
 
 
 # ---------------------------------------------------------------------------
@@ -303,20 +486,20 @@ class TestForceRebuild:
         idx = tmp_path / "idx"
         genome = FastaGenome(SIMPLE)
         build_index(genome, idx)
-        mtime1 = (idx / _EN_SITES_FILE).stat().st_mtime
+        mtime1 = (idx / _EN_SITES_NPZ).stat().st_mtime
         import time; time.sleep(0.01)
         build_index(genome, idx, force=True)
-        mtime2 = (idx / _EN_SITES_FILE).stat().st_mtime
+        mtime2 = (idx / _EN_SITES_NPZ).stat().st_mtime
         assert mtime2 >= mtime1  # file was rewritten
 
     def test_no_force_skips_rebuild_when_fresh(self, tmp_path):
         idx = tmp_path / "idx"
         genome = FastaGenome(SIMPLE)
         build_index(genome, idx)
-        mtime1 = (idx / _EN_SITES_FILE).stat().st_mtime
+        mtime1 = (idx / _EN_SITES_NPZ).stat().st_mtime
         import time; time.sleep(0.01)
         build_index(genome, idx, force=False)
-        mtime2 = (idx / _EN_SITES_FILE).stat().st_mtime
+        mtime2 = (idx / _EN_SITES_NPZ).stat().st_mtime
         assert mtime2 == mtime1  # file was NOT rewritten
 
 
@@ -349,6 +532,12 @@ class TestLoadEnSites:
     def test_missing_file_raises(self, tmp_path):
         with pytest.raises(FileNotFoundError):
             load_en_sites(tmp_path / "nonexistent")
+
+    def test_loads_without_tsv(self, tmp_path):
+        idx = tmp_path / "idx"
+        build_index(FastaGenome(SIMPLE), idx, en_max_degeneracy=0)
+        assert not (idx / _EN_SITES_FILE).exists()
+        assert len(load_en_sites(idx)) == len(_read_sites(idx))
 
     def test_allowed_chroms_none_returns_all_sites(self, tmp_path):
         idx = tmp_path / "idx"

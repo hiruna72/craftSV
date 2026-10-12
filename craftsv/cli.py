@@ -50,7 +50,7 @@ from craftsv.genome.indexer import (
     build_index,
     index_has_data,
     index_is_fresh,
-    index_stored_genome_path,
+    index_stale_reason,
     load_en_sites,
     parse_bed_regions,
     parse_tr_catalog,
@@ -234,19 +234,8 @@ def _cmd_run(args: argparse.Namespace) -> int:
     if args.reindex:
         with _stage(f"Building genome index → {index_dir}"):
             build_index(genome, index_dir, force=True)
-    elif index_is_fresh(genome, index_dir):
-        print(f"Genome index up-to-date: {index_dir}", file=sys.stderr)
-    elif index_has_data(index_dir):
-        stored = index_stored_genome_path(index_dir) or "unknown"
-        print(
-            f"  warning: index was built for a different genome "
-            f"({stored}) — proceeding with existing index. "
-            f"Use --reindex to rebuild.",
-            file=sys.stderr,
-        )
     else:
-        with _stage(f"Building genome index → {index_dir}"):
-            build_index(genome, index_dir)
+        _ensure_index(genome, index_dir, rebuild_hint="--reindex")
 
     # 4. Load index sites (only pools needed by this config)
     from craftsv.placement.feasibility import _TPRT_TYPES, _TR_TYPES
@@ -437,19 +426,7 @@ def _cmd_validate(args: argparse.Namespace) -> int:
 
     # 3. Build / verify index
     index_dir = Path(config.genome.index_dir)
-    if index_is_fresh(genome, index_dir):
-        print(f"Genome index up-to-date: {index_dir}", file=sys.stderr)
-    elif index_has_data(index_dir):
-        stored = index_stored_genome_path(index_dir) or "unknown"
-        print(
-            f"  warning: index was built for a different genome "
-            f"({stored}) — proceeding with existing index. "
-            f"Use 'craftsv index --force' to rebuild.",
-            file=sys.stderr,
-        )
-    else:
-        with _stage(f"Building genome index → {index_dir}"):
-            build_index(genome, index_dir)
+    _ensure_index(genome, index_dir, rebuild_hint="'craftsv index --force'")
 
     # 4. Load index sites
     from craftsv.placement.feasibility import _TPRT_TYPES, _TR_TYPES
@@ -548,12 +525,36 @@ def _cmd_validate(args: argparse.Namespace) -> int:
 # Subcommand: index
 # ---------------------------------------------------------------------------
 
+def _ensure_index(genome, index_dir: Path, *, rebuild_hint: str) -> None:
+    """Use the index in *index_dir* if fresh, warn and use it if stale, or
+    build it if absent."""
+    reason = index_stale_reason(genome, index_dir)
+    if reason is None:
+        print(f"Genome index up-to-date: {index_dir}", file=sys.stderr)
+    elif index_has_data(index_dir):
+        print(
+            f"  warning: {reason} — proceeding with existing index. "
+            f"Use {rebuild_hint} to rebuild, or 'craftsv index --refresh-manifest' "
+            f"to trust it for this genome.",
+            file=sys.stderr,
+        )
+    else:
+        with _stage(f"Building genome index → {index_dir}"):
+            build_index(genome, index_dir)
+
+
 def _cmd_index(args: argparse.Namespace) -> int:
     """Build (or rebuild) the genome index for a given FASTA file."""
     from craftsv.genome.loader import GenomeBuild
+    from craftsv.genome.indexer import refresh_manifest
 
     fasta_path = Path(args.fasta)
     index_dir  = Path(args.index_dir)
+
+    if args.refresh_manifest and (args.force or args.write_tsv):
+        print("Error: --refresh-manifest cannot be combined with --force or --write-tsv.",
+              file=sys.stderr)
+        return 1
 
     with _stage(f"Loading genome  {fasta_path}"):
         genome = load_genome(
@@ -563,13 +564,23 @@ def _cmd_index(args: argparse.Namespace) -> int:
             rng=random.Random(0),
         )
 
+    if args.refresh_manifest:
+        try:
+            with _stage(f"Refreshing index manifest → {index_dir}"):
+                refresh_manifest(genome, index_dir)
+        except FileNotFoundError as exc:
+            print(f"Error: {exc}", file=sys.stderr)
+            return 1
+        return 0
+
     if not args.force and index_is_fresh(genome, index_dir):
         print(f"Index already up-to-date: {index_dir}", file=sys.stderr)
         print("Use --force to rebuild.", file=sys.stderr)
         return 0
 
     with _stage(f"Building genome index → {index_dir}"):
-        build_index(genome, index_dir, en_max_degeneracy=args.max_degeneracy, force=True)
+        build_index(genome, index_dir, en_max_degeneracy=args.max_degeneracy,
+                    force=True, write_tsv=args.write_tsv)
 
     # Print a brief summary of what was indexed
     from craftsv.genome.indexer import load_en_sites
@@ -771,6 +782,15 @@ def _build_parser() -> argparse.ArgumentParser:
     p_idx.add_argument(
         "--force", action="store_true",
         help="Rebuild even if index is already up-to-date.",
+    )
+    p_idx.add_argument(
+        "--write-tsv", action="store_true", dest="write_tsv",
+        help="Also write en_sites.tsv, a human-readable copy of the EN sites.",
+    )
+    p_idx.add_argument(
+        "--refresh-manifest", action="store_true", dest="refresh_manifest",
+        help="Rewrite the manifest of an existing index for this FASTA, trusting "
+             "the en_sites.npz already there (no genome rescan).",
     )
     p_idx.set_defaults(func=_cmd_index)
 

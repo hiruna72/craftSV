@@ -111,7 +111,7 @@ VISOR BED  → ./my_simulation/truth.h1.bed  ./my_simulation/truth.h2.bed ... do
 Total: 46.4s
 ```
 
-The genome index and EN sites cache are built once and reused on all subsequent runs against the same reference — subsequent runs skip directly to feasibility.
+The genome index is built once and reused on all subsequent runs against the same reference — subsequent runs skip directly to feasibility. The index is `en_sites.npz` plus a `manifest.json` that records the sha256 of the reference FASTA and of the index files. The reference is matched by checksum, not path, so an index directory can be copied to another machine and used with the same FASTA wherever it lives.
 
 
 ## Output files
@@ -237,7 +237,8 @@ The L1 and SVA mechanisms additionally model **5' truncation**: ~85% of insertio
 craftsv --version
 craftsv run         <config.yaml> [--vcf-version 4.2|4.3] [--reindex] [-v|-vv]
 craftsv validate    <config.yaml> [-v|-vv]
-craftsv index       <fasta> --index-dir <dir> [--max-degeneracy N] [--force]
+craftsv index       <fasta> --index-dir <dir> [--max-degeneracy N] [--force] [--write-tsv]
+craftsv index       <fasta> --index-dir <dir> --refresh-manifest
 craftsv expand      <config.yaml> [-o output.yaml]
 craftsv list-mechanisms
 craftsv generate-vcf  -i craftsv_output.json -o truth.vcf [-g reference.fa] [--vcf-version 4.2|4.3]
@@ -246,7 +247,7 @@ craftsv generate-bed  -i craftsv_output.json -o truth
 
 **`-v` / `-vv`** controls log verbosity: `-v` shows per-SV placement progress; `-vv` adds debug detail including skip reasons when a candidate site is blocked.
 
-**`craftsv index`** is useful on HPC clusters where the reference genome is shared: build the index once, point all config files at the same `index_dir`.
+**`craftsv index`** is useful on HPC clusters where the reference genome is shared: build the index once, point all config files at the same `index_dir`. `--write-tsv` also writes `en_sites.tsv`, a human-readable copy of the EN sites that craftSV itself never reads. `--refresh-manifest` rewrites the manifest for the given FASTA without rescanning, trusting the `en_sites.npz` already there. Use it to adopt an index built before craftSV 0.5.0 (whose manifest has no format version or genome checksum; such indexes are used with a warning until refreshed).
 
 **`craftsv expand`** converts a compact config (with `count:`) into a fully explicit per-SV YAML, which can be hand-edited and re-run.
 

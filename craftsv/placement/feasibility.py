@@ -1,7 +1,7 @@
 """
 Pre-placement feasibility assessment.
 
-Reads the genome index (en_sites.tsv and future element_pairs/repeat_loci
+Reads the genome index (en_sites.npz and future element_pairs/repeat_loci
 TSVs) and compares available candidate site counts against requested SV
 counts per mechanism class.  Returns a FeasibilityReport and, depending on
 the on_capacity_exceeded policy, either adjusts counts or raises.

@@ -412,8 +412,44 @@ class TestIndexSubcommand:
         idx = tmp_path / "idx"
         rc = main(["index", str(SIMPLE), "--index-dir", str(idx)])
         assert rc == 0
-        assert (idx / "en_sites.tsv").exists()
+        assert (idx / "en_sites.npz").exists()
         assert (idx / "manifest.json").exists()
+        assert not (idx / "en_sites.tsv").exists()
+
+    def test_index_write_tsv(self, tmp_path):
+        from craftsv.cli import main
+        idx = tmp_path / "idx"
+        rc = main(["index", str(SIMPLE), "--index-dir", str(idx), "--write-tsv"])
+        assert rc == 0
+        assert (idx / "en_sites.tsv").exists()
+
+    def test_index_refresh_manifest(self, tmp_path):
+        import json
+        from craftsv.cli import main
+        from craftsv.genome.indexer import index_is_fresh
+        from craftsv.genome.loader import FastaGenome
+        idx = tmp_path / "idx"
+        main(["index", str(SIMPLE), "--index-dir", str(idx)])
+        m = json.loads((idx / "manifest.json").read_text())
+        del m["format_version"]
+        (idx / "manifest.json").write_text(json.dumps(m))
+        rc = main(["index", str(SIMPLE), "--index-dir", str(idx), "--refresh-manifest"])
+        assert rc == 0
+        assert index_is_fresh(FastaGenome(SIMPLE), idx)
+
+    def test_index_refresh_manifest_without_npz_returns_nonzero(self, tmp_path):
+        from craftsv.cli import main
+        idx = tmp_path / "idx"
+        idx.mkdir()
+        rc = main(["index", str(SIMPLE), "--index-dir", str(idx), "--refresh-manifest"])
+        assert rc != 0
+
+    def test_index_refresh_manifest_with_force_returns_nonzero(self, tmp_path):
+        from craftsv.cli import main
+        idx = tmp_path / "idx"
+        rc = main(["index", str(SIMPLE), "--index-dir", str(idx),
+                   "--refresh-manifest", "--force"])
+        assert rc != 0
 
     def test_index_already_fresh_returns_zero(self, tmp_path):
         from craftsv.cli import main
@@ -428,7 +464,7 @@ class TestIndexSubcommand:
         main(["index", str(SIMPLE), "--index-dir", str(idx)])
         rc = main(["index", str(SIMPLE), "--index-dir", str(idx), "--force"])
         assert rc == 0
-        assert (idx / "en_sites.tsv").exists()
+        assert (idx / "en_sites.npz").exists()
 
     def test_index_custom_degeneracy(self, tmp_path):
         from craftsv.cli import main
