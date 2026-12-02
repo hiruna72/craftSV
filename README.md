@@ -231,6 +231,8 @@ The L1 and SVA mechanisms additionally model **5' truncation**: ~85% of insertio
 
 **Element database format:** one FASTA file per element family (e.g. `SINE_Alu.fa`), with headers `>SubfamilyName Family Accession`. The first whitespace-delimited token is matched. craftSV ships `craftsv/data/element_db/` with built-in consensus sequences sourced from DFAM and RepBase. To use a custom database (e.g. extracted from a full DFAM download via FamDB), point `element_db:` at a directory with the same naming convention.
 
+**Sequence sources and licences:** the bundled Alu and SVA consensus sequences are from [Dfam](https://dfam.org) and the L1 sequences are from [RepBase](https://dfam.org/repbase); both are released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) (RepBase since 25 June 2026). If you use them, please cite Dfam, RepBase and Kojima et al., "Unifying Repbase and Dfam: a new open foundation for transposable element research", *Mobile DNA* (2026), [doi:10.1186/s13100-026-00409-9](https://doi.org/10.1186/s13100-026-00409-9).
+
 ## CLI reference
 
 ```
