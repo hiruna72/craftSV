@@ -1,0 +1,115 @@
+# craftSV — mixed-mechanism benchmark with random indel controls, chr1 only
+#
+# Same Alu/L1/SVA/TR mix as chr1_alu_l1_sva_tr_sv, plus random_insertion and
+# random_deletion (v0.5.0) as negative controls: they carry no TSD, poly-A or
+# repeat structure, so MEI/TR annotators should report nothing for them.
+#
+# The random controls are restricted to non-repetitive sequence: CHM13 minus
+# RepeatMasker, CenSat, SDs, composite/new satellites, telomeres and the TR
+# catalog, padded 50 bp, intervals >= 100 bp
+# (tests/scripts/make_random_regions_bed.sh). Those intervals are short
+# (median ~300 bp, max ~8 kb), so random deletions use size [50, 1000].
+
+genome:
+  path: /home/hirsam/genome/chm13v2.0.fa
+  build: T2T-CHM13
+  index_dir: /home/hirsam/data_craftsv/T2Tchm13/index
+
+element_db: /home/hirsam/craftSV/craftsv/data/element_db
+repeat_loci_catalog: /home/hirsam/data_craftsv/T2Tchm13/repeat_catalogue/chm13.v2.slim.tsv
+
+output_dir: /home/hirsam/data_craftsv/chr1_alu_l1_sva_tr_rand_sv/output_craftsv
+allowed_chromosomes: [chr1]
+random_regions_bed: /home/hirsam/data_craftsv/T2Tchm13/random_regions/chm13v2.0_norepeat_pad50_min100.bed
+min_en_site_quality: 0.833  # at most 1 mismatch
+seed: 42
+
+on_capacity_exceeded: reduce
+
+svs:
+  # AluYa5 — most active young subfamily
+  - type: retrotransposition_alu
+    count: 50
+    haplotype: random
+    subfamily: AluYa5
+
+  # AluYb8 — similarly active to AluYa5
+  - type: retrotransposition_alu
+    count: 50
+    haplotype: random
+    subfamily: AluYb8
+
+  # AluYb9 — closely related to AluYb8, similarly active
+  - type: retrotransposition_alu
+    count: 50
+    haplotype: random
+    subfamily: AluYb9
+
+  # AluYa8 — closely related to AluYa5, similarly active
+  - type: retrotransposition_alu
+    count: 50
+    haplotype: random
+    subfamily: AluYa8
+  # L1HS — youngest, most active; maps to TLDR's L1Ta (full evaluation)
+  - type: retrotransposition_l1
+    count: 30
+    haplotype: random
+    subfamily: L1HS
+
+  # L1PA3 — slightly older; not in TLDR reference (subfamily mismatch expected)
+  - type: retrotransposition_l1
+    count: 20
+    haplotype: random
+    subfamily: L1PA3
+  
+  - type: retrotransposition_sva
+    count: 40
+    haplotype: random
+    subfamily: SVA_D          # youngest; most actively mobile in humans
+  
+  - type: retrotransposition_sva
+    count: 40
+    haplotype: random
+    subfamily: SVA_F
+
+  - type: retrotransposition_sva
+    count: 40
+    haplotype: random
+    subfamily: SVA_E
+
+  - type: retrotransposition_sva
+    count: 25
+    haplotype: random
+    subfamily: SVA_C
+
+  - type: retrotransposition_sva
+    count: 25
+    haplotype: random
+    subfamily: SVA_B
+
+  - type: retrotransposition_sva
+    count: 25
+    haplotype: random
+    subfamily: SVA_A
+
+  - type: tandem_repeat_expansion
+    count: 200
+    haplotype: random
+    min_svlen: 50
+
+  - type: tandem_repeat_contraction
+    count: 100
+    haplotype: random
+    min_svlen: 50
+
+  # Random controls; insertion size defaults to log-uniform [50, 10000] bp
+  - type: random_insertion
+    count: 100
+    haplotype: random
+    gc: 0.41
+
+  # Log-uniform [50, 1000] bp: larger deletions rarely fit in a repeat-free interval
+  - type: random_deletion
+    count: 100
+    haplotype: random
+    size: [50, 1000]

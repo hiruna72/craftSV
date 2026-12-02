@@ -28,4 +28,6 @@ docs/basic
 __pycache__/
 tests/realdata_test
 tests/svscanner_tldr
-tests/chm13_chr1_tests
+tests/chm13_chr1_tests/chr1_alu_l1_sva_tr_sv/validation_output/
+tests/chm13_chr1_tests/chr1_rand_sv/
+
